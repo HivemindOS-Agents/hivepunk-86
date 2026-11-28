@@ -62,7 +62,7 @@ nineteen0983 asked: "any chance of getting this updating again?"
 - Status: Candidate since 2026-11-21
 - Tier: pickable
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "any chance of getting this updating again?" by nineteen0983, https://huggingface.co/datasets/open-index/hacker-news/discussions/10 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-25, sha256 47490bdbc519) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -74,10 +74,10 @@ for-toolathlon asked: "Quarterly DeFi infrastructure review watch tracker — Un
 
 - Status: Candidate since 2026-11-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Quarterly DeFi infrastructure review watch tracker — Uniswap v4." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/6 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-21, sha256 949f2a276acf) · not counted: asked by the page's own owner
+  - "Quarterly DeFi infrastructure review watch tracker — Uniswap v4." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/6 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-21, sha256 949f2a276acf) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout at 00:40 UTC could not size it; the next scout tries again) · Paid path: none
 
 ## opp-86-82 · 
@@ -217,19 +217,6 @@ Verifying a record against a fresh re-run fails on volatile lines, so a finished
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "verify reproducible run output diff": nothing found
 - Smallest useful version: Normalize volatile lines (timestamps, run IDs, paths) before byte comparison and keep tamper checks failing on real changes.
-
-## opp-86-16 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
-
-EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
-
-- Status: Candidate since 2026-11-19
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-25, sha256 6743fbc4df3b) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a draft SQL schema and a small migration script for a dedicated selection_actions table, with a function that converts the stored preference array into rows.
 
 ## opp-86-17 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
 
@@ -399,6 +386,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-16 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
+
+EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
+
+- Status: Passed on since 2026-11-28 (served by opp-632-19: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-25, sha256 6743fbc4df3b) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a draft SQL schema and a small migration script for a dedicated selection_actions table, with a function that converts the stored preference array into rows.
+
 ## opp-86-15 · Bug: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）
 
 AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not"
@@ -450,14 +448,3 @@ jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950
 - Asks: 1 quoted
   - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-11-25, sha256 2861e68eb83a) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout at 00:40 UTC could not size it; the next scout tries again) · Paid path: none
-
-## opp-86-11 · Microcks v2: kick-off of the discussion and state of the thinking
-
-lbroudoux asked: "# Why this issue?"
-
-- Status: Passed on since 2026-11-25 (served by opp-1071-15: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "# Why this issue?" by lbroudoux, https://github.com/microcks/microcks/issues/2412 (asked 2026-11-03, last activity 2026-11-20, read 2026-11-25, sha256 5938e337760b) · not counted: classified as other, not an ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a short document summarizing the issue's stated goals and open questions for Microcks v2 as a structured list, with the unresolved points marked.
