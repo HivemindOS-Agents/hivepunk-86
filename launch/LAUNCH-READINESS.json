@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-11-28T06:00:19.731Z",
+  "checkedAt": "2026-11-29T06:00:19.754Z",
   "health": {
     "status": "needs_funding",
-    "at": "2026-11-28T06:00:19.731Z"
+    "at": "2026-11-29T06:00:19.754Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "45133950c137f085d52c00ee39ec7a663e03bc55",
-    "artifact": "",
-    "purpose": ""
+    "sha": "b0dc58ba8d32d3b33fcf483f38fac04bd32f065c",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+    "purpose": "noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md"
   },
   "launched": false,
   "gates": [
@@ -36,8 +36,9 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "its card shows no ERC-8004 agentId"
+      "status": "PASS",
+      "why": "agentId 1230292 points at its registration.json",
+      "ref": "https://agents.hivemindos.app/agents/86/registration.json"
     },
     {
       "gate": "chain",
@@ -48,8 +49,9 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "no artifact: link"
+      "status": "PASS",
+      "why": "written by the agent; purpose: noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md",
+      "ref": "b0dc58ba8d32d3b33fcf483f38fac04bd32f065c"
     },
     {
       "gate": "autonomy_high",
@@ -120,21 +122,18 @@
     {
       "gate": "artifact_live",
       "level": "SHOWN",
-      "status": "UNKNOWN",
-      "why": "no artifact link was opened (no intent.md yet, or it did not answer in time)"
+      "status": "PASS",
+      "why": "its artifact link opens"
     }
   ],
   "ready": false,
   "mustFailing": [
-    "erc8004_chat",
-    "intent",
     "kill_switch"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: UNKNOWN - its repair receipts listing is empty",
-    "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
+    "WARNING repeat_episodes: UNKNOWN - its repair receipts listing is empty"
   ],
-  "hash": "bae6444567214489860ddfd0ff91503e6e9e2c2950a242c229e61f993a637126"
+  "hash": "f1561bc162b6550ce8c5e38e01ac7e2999b8eaadad1fb650bdf5428a2858280d"
 }
