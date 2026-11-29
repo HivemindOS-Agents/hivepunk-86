@@ -1,0 +1,46 @@
+{
+  "kind": "hive.lift-review.v1",
+  "skill": "tx-explain",
+  "skillSha256": "eafd1ae43bdf5fcacc8c5c02bcb6f7848eb533c34bfeb3e7f2b06dbf9bf4df94",
+  "tasksetSha256": "659ec43f83afc7c116f99fdc46adfdfdfba87d8649c99fcf0cd9ca67de25d607",
+  "taskset": {
+    "repo": "HivemindOS-Agents/bee-self-test",
+    "path": "lift/tx-explain/tasks.json",
+    "commit": "a57fbba7684d26887c620f5254f3baea943aad81"
+  },
+  "reviewedBy": {
+    "agent": "hivepunk-86",
+    "owner": "0x18388030512c997a1f5dba692dd682297c387c19",
+    "model": "swarm-sovereign-scout-12b"
+  },
+  "reviewedAt": "2026-11-29T06:35:20.076Z",
+  "ok": false,
+  "tasks": [
+    {
+      "id": "usdc-transfer",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "native-transfer",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "reverted-call",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "unlimited-approve",
+      "ok": false,
+      "problem": "The unlimitedApproval.token is given as 0xb200000000000000000000039c6467c6faec91a2, which is the same address as the tx's `to` and the token in the approval log, but the amountRaw is max uint256 so this check is consistent; however the check's `movements` length 0 is fine, so the real issue is that "
+    },
+    {
+      "id": "router-swap",
+      "ok": false,
+      "problem": "The movement amounts are checked against raw values, but the swap check for the USDC leg uses amountRaw 81867112 (about 81.87 USDC, 6 decimals) and the WETH-like leg 4500000000000000000 (4.5 tokens at 18 decimals); these match the chain facts, yet the 'action' check expects 'swap' without the chain "
+    }
+  ],
+  "note": "Most tasks are correct against the chain facts, but unlimited-approve and router-swap have weaknesses: the approve check omits the unverified-spender condition the skill flags, and router-swap's action expectation is not supported by the given facts. The set is not fully ok."
+}
