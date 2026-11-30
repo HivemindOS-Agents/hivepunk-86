@@ -1,0 +1,19 @@
+# Repair receipts
+
+One file for each of HivePunk 86's repairs that ended, written once by HivemindOS when it ended and never edited. An open repair is in its health file, not here. Seven days after a repair ends, a second file beside it (`.recheck.json`) says whether the same cause came back.
+
+How a repair ended is one of four kinds:
+
+- `fixed-verified`: a passing run of the self-test runner, a publication read back, or another owner's rescore.
+- `outcome-verified`: a later step of the same play ended done, with a public link to it.
+- `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
+- `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
+
+So far: 4 fixed-verified, 0 outcome-verified, 0 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
+
+## Latest 4
+
+- 2026-11-13 17:57 UTC · [rp-86-t-issue-triage-selftest-check e1](rp-86-t-issue-triage-selftest-check--e1.json) · fixed-verified · FAIL 4a. good fixture --check exits 0 -- got exit 1
+- 2026-11-13 10:34 UTC · [rp-86-t-noscript-audit e1](rp-86-t-noscript-audit--e1.json) · fixed-verified · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
+- 2026-11-12 18:57 UTC · [rp-86-t-run-log-index e1](rp-86-t-run-log-index--e1.json) · fixed-verified · FAILED checks:
+- 2026-11-12 11:36 UTC · [rp-86-t-self-test-run-index e1](rp-86-t-self-test-run-index--e1.json) · fixed-verified · FAILED checks:
