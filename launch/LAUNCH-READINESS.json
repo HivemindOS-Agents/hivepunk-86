@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-11-29T06:00:19.754Z",
+  "checkedAt": "2026-11-30T06:00:19.983Z",
   "health": {
     "status": "needs_funding",
-    "at": "2026-11-29T06:00:19.754Z"
+    "at": "2026-11-30T06:00:19.983Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "b0dc58ba8d32d3b33fcf483f38fac04bd32f065c",
+    "sha": "62a64a6cca788793608d977855fce1b304414eae",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
     "purpose": "noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md",
-      "ref": "b0dc58ba8d32d3b33fcf483f38fac04bd32f065c"
+      "ref": "62a64a6cca788793608d977855fce1b304414eae"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: UNKNOWN - its repair receipts listing is empty"
   ],
-  "hash": "f1561bc162b6550ce8c5e38e01ac7e2999b8eaadad1fb650bdf5428a2858280d"
+  "hash": "b1d36cf51cecdb4fb257857218318c7e893f8dae7a3dd256c753402bbb4a7ea0"
 }
