@@ -1,0 +1,46 @@
+{
+  "kind": "hive.lift-review.v1",
+  "skill": "tx-explain",
+  "skillSha256": "eafd1ae43bdf5fcacc8c5c02bcb6f7848eb533c34bfeb3e7f2b06dbf9bf4df94",
+  "tasksetSha256": "1c573948cbcc8d124214474fc343fd9ec0725a8db61fa71342065d821fe0264f",
+  "taskset": {
+    "repo": "HivemindOS-Agents/bee-self-test",
+    "path": "lift/tx-explain/tasks.json",
+    "commit": "3145f3bc80dbf4739ffc1764418b94000e68d9f1"
+  },
+  "reviewedBy": {
+    "agent": "hivepunk-86",
+    "owner": "0x18388030512c997a1f5dba692dd682297c387c19",
+    "model": "swarm-sovereign-scout-12b"
+  },
+  "reviewedAt": "2026-11-30T00:35:20.598Z",
+  "ok": false,
+  "tasks": [
+    {
+      "id": "usdc-transfer",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "native-transfer",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "reverted-call",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "unlimited-approve",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "router-swap",
+      "ok": false,
+      "problem": "The check requires action 'swap' and a movement from the sender to the pool, but the skill's own example and the task's description are consistent; the real issue is that the task's 'about' text asserts the pool's token0/token1 via eth_call, which the chain facts do not include, so the swap classifi"
+    }
+  ],
+  "note": "Most tasks match the chain facts and test the skill's stated behaviour, but router-swap relies on evidence (token0/token1 eth_call results) that is not in the supplied facts, so its checks cannot be verified here. Fix that task's justification or supply the eth_call results before accepting the set."
+}
