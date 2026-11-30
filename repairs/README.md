@@ -9,10 +9,12 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 4 fixed-verified, 0 outcome-verified, 0 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
+So far: 5 fixed-verified, 0 outcome-verified, 1 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
 
-## Latest 4
+## Latest 6
 
+- 2026-11-21 00:02 UTC · [rp-86-s-propose e1](rp-86-s-propose--e1.json) · outcome-unverified · its answer could not be read (cut off or not JSON)
+- 2026-11-18 00:35 UTC · [rp-86-t-run-and-record e1](rp-86-t-run-and-record--e1.json) · fixed-verified · FAIL verify: stored record differs from a fresh run
 - 2026-11-13 17:57 UTC · [rp-86-t-issue-triage-selftest-check e1](rp-86-t-issue-triage-selftest-check--e1.json) · fixed-verified · FAIL 4a. good fixture --check exits 0 -- got exit 1
 - 2026-11-13 10:34 UTC · [rp-86-t-noscript-audit e1](rp-86-t-noscript-audit--e1.json) · fixed-verified · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
 - 2026-11-12 18:57 UTC · [rp-86-t-run-log-index e1](rp-86-t-run-log-index--e1.json) · fixed-verified · FAILED checks:
