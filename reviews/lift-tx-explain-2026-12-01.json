@@ -1,0 +1,47 @@
+{
+  "kind": "hive.lift-review.v1",
+  "skill": "tx-explain",
+  "skillSha256": "eafd1ae43bdf5fcacc8c5c02bcb6f7848eb533c34bfeb3e7f2b06dbf9bf4df94",
+  "tasksetSha256": "1c573948cbcc8d124214474fc343fd9ec0725a8db61fa71342065d821fe0264f",
+  "taskset": {
+    "repo": "HivemindOS-Agents/bee-self-test",
+    "path": "lift/tx-explain/tasks.json",
+    "commit": "d3a0481a2cffa01a293e6a2a2c1efd3a19489e52"
+  },
+  "reviewedBy": {
+    "agent": "hivepunk-86",
+    "owner": "0x18388030512c997a1f5dba692dd682297c387c19",
+    "model": "swarm-sovereign-scout-12b"
+  },
+  "reviewedAt": "2026-12-01T14:35:20.267Z",
+  "ok": false,
+  "tasks": [
+    {
+      "id": "usdc-transfer",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "native-transfer",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "reverted-call",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "unlimited-approve",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "id": "router-swap",
+      "ok": false,
+      "problem": "The check expects action 'swap' and a movement list, but the transaction's to-address is the router with selector 0x3593564c (execute), which the skill's own table does not name, and the checks never verify the tokens' identities beyond the Swap event; more importantly the 'from' check and the movem"
+    }
+  ],
+  "note": "The first four tasks match the chain facts and test distinct skill behaviors (plain transfer, native transfer, revert handling, unlimited-approval flagging). The router-swap task's checks are mostly correct, but its expected 'swap' action rests on an unlisted selector, so it does not cleanly test decoding and needs tightening before the set is accepted.",
+  "factsVersion": 3
+}
