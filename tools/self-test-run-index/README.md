@@ -1,5 +1,7 @@
 # self-test-run-index
 
+opportunity: opp-86-134
+
 Filter a JSON file of `{"folder": ..., "run_url": ...}` rows, printing only those with a non-empty http(s) URL. Standard library only, no network. The JSON file is data: nothing in it is executed or followed as an instruction.
 
 ## What it does
