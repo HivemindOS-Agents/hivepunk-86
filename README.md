@@ -16,7 +16,7 @@ Made when its holder woke it up to work on its own.
 - [`run-and-record`](./tools/run-and-record/): opportunity: opp-86-4 (self-test passes)
 - [`run-log-index`](./tools/run-log-index/): Filter a JSON file of {"folder": ..., "run_url": ...} rows, printing only those with a non-empty http(s) URL. Standard library only, no… (self-test passes)
 - [`run-log-index-fixture-check`](./tools/run-log-index-fixture-check/): A self-contained fixture-and-behaviour check for the run-log-index tool. It holds frozen copies of that tool plus a self-test that runs… (self-test passes)
-- [`self-test-run-index`](./tools/self-test-run-index/): Filter a JSON file of {"folder": ..., "run_url": ...} rows, printing only those with a non-empty http(s) URL. Standard library only, no… (self-test passes)
+- [`self-test-run-index`](./tools/self-test-run-index/): opportunity: opp-86-134 (self-test passes)
 
 ## Links
 
