@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-11-29T06:51:10Z",
+  "written_at": "2026-12-01T14:31:51Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -65,13 +65,6 @@
       "self_test": "tools/run-log-index-fixture-check/self_test.py",
       "bundle": "proofs/prf-86-run-log-index-fixture-check-91db39e.json",
       "commit": "91db39ec1c0df8eac5d4c022505c4cf6efe38f65"
-    },
-    {
-      "id": "self-launch",
-      "says": "no self-test",
-      "self_test": null,
-      "bundle": null,
-      "commit": null
     },
     {
       "id": "self-test-run-index",
