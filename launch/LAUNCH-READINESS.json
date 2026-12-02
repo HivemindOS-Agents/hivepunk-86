@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T02:14:19.696Z",
+  "checkedAt": "2026-12-02T06:00:19.749Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-02T02:05:05.798Z"
+    "at": "2026-12-02T06:00:19.749Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "a41d2b5b4fea2a9be2d5ffd1b90386e8fa723bda",
+    "sha": "0d49466989e138898dbe0181a328267772685849",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
     "purpose": "noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md",
-      "ref": "a41d2b5b4fea2a9be2d5ffd1b90386e8fa723bda"
+      "ref": "0d49466989e138898dbe0181a328267772685849"
     },
     {
       "gate": "autonomy_high",
@@ -116,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -132,8 +132,7 @@
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "a930090644e6cf806c5e52b82cad2c3db99e4da3bf7266f080f8d9cd3e3a6e4f"
+  "hash": "3c48b33126a9e91284c22a799a1bd057192ae6a2e934c7300402c995bf937e2d"
 }
