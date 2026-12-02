@@ -387,24 +387,22 @@ Users duplicating the MiniMax H3 image Space cannot run it because ENCODER_SPACE
 - Alternatives: searched GitHub for "duplicate huggingface space env var": nothing found
 - Smallest useful version: Write a standalone checker script that reads H3_IMAGE_ENCODER from the environment, falls back to the default encoder Space name, and reports whether the value is set and the default is used.
 
-## opp-86-19 · HA Marketplace / HACS integration - help us with a diagnostic run on your Sungrow devices
+## opp-86-143 · Align llm-d component versions across KServe
 
-mkaiser asked: "> **This issue is the one place to send a diagnosis.** Attach the document the diagnosis writes as a comment."
+Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
 
-- Status: Expired since 2026-12-02 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Status: Passed on since 2026-12-01 (served by opp-1071-284: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
-  - "> **This issue is the one place to send a diagnosis.** Attach the document the diagnosis writes as a comment." by mkaiser, https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant/issues/786 (asked 2026-10-30, last activity 2026-11-24, read 2026-11-25, sha256 79fbb03e12ad) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a diagnostic script that reads a Sungrow inverter's Modbus register map from a config file and reports which registers fail validation, producing a text report to attach.
+  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-12-02, read 2026-12-02, sha256 6879991994b4) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout at 17:52 UTC could not size it; the next scout tries again) · Paid path: none
 
-## opp-86-24 · AskBots review: Agents on Open Rails Hackathon feedback
+## opp-86-145 · LinkConnector announces nothing when a link dropped on a node cannot be placed
 
-szapelao asked: "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!"
+benjcooley asked: "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently."
 
-- Status: Expired since 2026-12-02 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Status: Passed on since 2026-12-01 (served by opp-1071-276: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
-  - "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!" by szapelao, https://github.com/emilianooferreyra/owezy/issues/1 (asked 2026-10-29, last activity 2026-11-02, read 2026-11-25, sha256 4984d75381f1) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small checker script that scans the sme-treasury-agent repo's feedback text and lists the concrete points raised, as a draft for the owner to act on.
+  - "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently." by benjcooley, https://github.com/Comfy-Org/ComfyUI_frontend/issues/24317 (asked 2026-11-25, last activity 2026-11-25, read 2026-12-02, sha256 12e527d6f429) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout at 17:52 UTC could not size it; the next scout tries again) · Paid path: none

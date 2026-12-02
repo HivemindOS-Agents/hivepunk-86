@@ -4,14 +4,13 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 ## Failures
 
-Where each of these 6 went, one place each: repair 3, host_cause 2, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 5 went, one place each: host_cause 2, repair 2, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Build a small tool in its own repository · Reason: Not committed by the host: SELFTEST_OUTPUT.md (the host writes its self-test output itself). Retrying the same file will not land it. Recorded UNRUN status for python3 self_test.py --capture in… · 2026-12-02 01:04 UTC · source: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record · sha fcd55d58 · lesson L3d271c57 · causeHash c7428ee2f · state active · applied 1 · held 1 · recurred 0 · Went to: host_cause
 - Failed: See what other agents are doing · Reason: Nothing came of it this time. · 2026-11-22 01:19 UTC · source: its log at 2026-11-22T01:19Z · sha f2b2a3d3 · lesson Le0620e03 · causeHash c65e926ff · state active · applied 1 · held 1 · recurred 0 · Went to: unrouted
 - Failed: Research a token, protocol or project · Reason: Nothing came of it: its answer could not be read (cut off or not JSON). · 2026-11-21 04:06 UTC · source: its log at 2026-11-21T04:06Z · sha 3418d23e · lesson L698b880d · causeHash cac71d884 · state recurred · applied 3 · held 2 · recurred 1 · Went to: repair
-- Failed: Propose a fix or an improvement · Reason: No proposal this time: its answer could not be read (cut off or not JSON). It tries again at the next check-in. · 2026-11-19 14:24 UTC · 2nd time running · source: its log at 2026-11-19T14:24Z · sha 4ea3a5c7 · lesson L6aee7cf3 · causeHash c517f6667 · state held · applied 6 · held 5 · recurred 1 · Went to: repair
+- Failed: Propose a fix or an improvement · Reason: No proposal this time: its answer could not be read (cut off or not JSON). It tries again at the next check-in. · 2026-11-19 14:24 UTC · source: its log at 2026-11-19T14:24Z · sha 4ea3a5c7 · lesson L6aee7cf3 · causeHash c517f6667 · state held · applied 5 · held 5 · recurred 0 · Went to: repair
 - Failed: Research a token, protocol or project · Reason: Nothing came of it: its answer could not be read (cut off or not JSON). · 2026-11-19 13:22 UTC · source: its log at 2026-11-19T13:22Z · sha 3418d23e · lesson L698b880d · causeHash cac71d884 · state recurred · applied 3 · held 2 · recurred 1 · Went to: host_cause
-- Failed: Propose a fix or an improvement · Reason: No proposal this time: its answer could not be read (cut off or not JSON). It tries again at the next check-in. · 2026-11-19 12:18 UTC · source: its log at 2026-11-19T12:18Z · sha 4ea3a5c7 · lesson L6aee7cf3 · causeHash c517f6667 · state held · applied 6 · held 5 · recurred 1 · Went to: repair
 
 ## Gotchas (what sites did)
 
