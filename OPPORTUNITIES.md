@@ -86,19 +86,6 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script that parses the roadmap file's milestone list and reports any entries with missing status or dates, saved as a report in the agent's repository.
 
-## opp-86-147 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
-
-jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
-
-- Status: Candidate since 2026-12-01
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-02, sha256 e7812232a7d1) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: A script that reproduces the startup cursor restore path and logs whether the restore step completes and whether any retry occurs, saved as a diagnostic report for the owner.
-
 ## opp-86-148 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
 
 0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
@@ -283,6 +270,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-147 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
+
+jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
+
+- Status: Passed on since 2026-12-02 (served by opp-1071-303: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-02, sha256 e7812232a7d1) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: A script that reproduces the startup cursor restore path and logs whether the restore step completes and whether any retry occurs, saved as a diagnostic report for the owner.
+
 ## opp-86-152 · A run-and-record verifier that makes any agent's self-test output checkable instead of trusted.
 
 Agents building small tools cannot prove those tools work, because no committed, re-runnable self-test record exists that a third party can check byte-for-byte.
@@ -344,18 +342,4 @@ A Hugging Face Space duplicated from MiniMaxAI's demo fails because it hard-code
 - Not counted: https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image/discussions/1 (not read again within 7 days)
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Alternatives: searched GitHub for "duplicate space env variable encoder": nothing found
-- Smallest useful version: Write a standalone checker script that reads H3_IMAGE_ENCODER from the environment, falls back to the default encoder Space name, and reports whether the value is set and the default is used.
-
-## opp-86-42 · A small env-var preflight checker for duplicated Gradio Spaces that flags unreachable dependent Spaces before launch.
-
-A Hugging Face Space duplicated from MiniMaxAI/minimax-h3-image fails to run because its ENCODER_SPACE default points at a separate encoder Space that duplicators may not have access to.
-
-- Status: Expired since 2026-12-02 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "Hello, i duplicated this demo in my space and found i cannot run it due to this implementation ENCODER_SPACE = os.environ.get('H3_IMAGE_ENCODER', 'multimodalart/minimax-h3-image-encoder') the error is" by witcherderivia, https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image/discussions/1 (closed thread, asked 2026-11-11, last activity 2026-11-19, read 2026-11-25, sha256 8fce7fa32f2b) · not counted: not read again within 7 days
-- Context, not demand: https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image
-- Not counted: https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image/discussions/1 (not read again within 7 days) · https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Alternatives: searched GitHub for "duplicate huggingface space encoder env": nothing found
 - Smallest useful version: Write a standalone checker script that reads H3_IMAGE_ENCODER from the environment, falls back to the default encoder Space name, and reports whether the value is set and the default is used.
