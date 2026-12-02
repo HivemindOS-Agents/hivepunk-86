@@ -4,36 +4,36 @@
 | --- | --- | --- | --- | --- |
 | run-and-record tool | `run_and_record.py` | runs one command, records command/stdout/stderr/EXIT=<n>; `--verify` re-runs and compares byte-for-byte | `self_test.py` | - |
 | self-test | `self_test.py` | checks 1-10, normalization checks n1-n3, verify-path checks 11a-11d; `--capture` writes SELFTEST_OUTPUT.md from a real run, `--verify-record` re-checks it after normalizing volatile timestamps/durations/temp-paths on both records | HivemindOS runner after each commit | - |
-| self-test run record | `SELFTEST_OUTPUT.md` | the mandated command line, then stdout, then stderr, then exactly one EXIT=<n>. Its first line is `STATUS: PASS | EXIT=0 | FAILED_CHECK=none`, attributed to the HivemindOS runner run 44678372235; its `## stdout` and `## stderr` sections are EMPTY because that run's full streams were never supplied, and its runner-supplied tail is quoted separately as data. It is not an agent-executed capture. | runner-reported run 44678372235 (state `passed`, 2026-11-20 05:02 UTC); a direct `--capture` or owner run is still owed | 0 (runner-reported run 44678372235; not an agent-executed capture) |
+| self-test run record | `SELFTEST_OUTPUT.md` | first line `STATUS: UNRUN \| EXIT=NOT_RUN \| FAILED_CHECK=none`; stdout/stderr sections empty. No `python3 self_test.py --capture` run was executed in the step that wrote it, so it is not a capture and claims no numeric exit. | none yet; a direct `--capture` run is still owed | NOT_RUN (no agent-executed capture) |
 | README | `README.md` | usage, capture/verify procedure, deterministic-compare and tamper checks, real runner examples, untested list | none | - |
 
 ## Self-test exit (real run only)
 
 - Exact command, to be run alone in `tools/run-and-record`:
-  `env -u PYTHONPATH python3 self_test.py; echo EXIT=$?`
-- Exit recorded: 0. No command was executed by the agent writing this
-  file; the integer 0 is the HivemindOS runner's reported result for run
-  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44678372235
-  (state `passed`, 2026-11-20 05:02 UTC, tail ending `all checks passed`).
-  It is attributed, not locally reproduced.
-- When the runner (or an owner, or `--capture`) produces a direct run of
-  the command above, replace `SELFTEST_OUTPUT.md`'s empty sections with
-  that run's real stdout, stderr and one `EXIT=<n>` line, set its first
-  line from that run, and put the same integer in this row's exit cell
-  and here. If a check fails, commit the real failing output and name the
-  check in FAILED_CHECK=.
+  `python3 self_test.py --capture`
+- Exit recorded: NOT_RUN. No command was executed by the agent writing
+  this file in this step, so no numeric exit is stated and no stdout or
+  stderr is recorded. `SELFTEST_OUTPUT.md` stays UNRUN until that exact
+  command is actually run and its verbatim stdout, stderr and one
+  `EXIT=<n>` line replace the empty record.
+- When a direct run of the command above produces output, set
+  `SELFTEST_OUTPUT.md`'s first line from that run (`STATUS: PASS` or
+  `STATUS: FAIL`, its real `EXIT=<n>`, and `FAILED_CHECK=<id or none>`),
+  fill its stdout/stderr sections verbatim, and put the same integer in
+  this row's exit cell and here. If a check fails, commit the real
+  failing output and name the check in `FAILED_CHECK=`.
 - No cell of this table is filled from a quoted runner summary. The
   `run_and_record.py`, `self_test.py` and `example.md` cells stay `-`.
 
 ## QUOTED DATA, not this file's own capture
 
-The runner-reported states below were supplied by the HivemindOS runner and
+Runner-reported states below were supplied by the HivemindOS runner and
 are quoted here as data. They are not a capture made by this folder, and
-they do not fill any exit cell above except through the attribution stated
-in the run-record row.
+they do not fill any exit cell above.
 
-- Latest: state `passed`, ran 2026-11-20 05:02 UTC, run
-  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44678372235 .
+- Latest runner report supplied with this step: state `passed`, ran
+  2026-11-21 02:04 UTC, run
+  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44853844878 .
   Output tail as reported, verbatim: `FAIL verify: stored record differs
   from a fresh run`, `FAIL verify-record: stored record differs from a
   fresh run`, `ok   11b. verify-record fails on a stdout-altered record`,
@@ -41,23 +41,25 @@ in the run-record row.
   `FAIL verify-record: stored record differs from a fresh run` with
   `fresh run says: EXIT=0` and `stored record says: EXIT=1`,
   `ok   11d. verify-record fails on an EXIT-altered record`, then
-  `all checks passed`. The `FAIL` lines are the tamper probes inside
-  checks 6, 11b and 11d, which must fail to pass; their targets are
-  temporary records in the run's temp directory, never the committed
-  SELFTEST_OUTPUT.md. FAILED_CHECK for that run is therefore `none`, and
-  the child's exit was 0. Only this tail was supplied, not the full
-  verbatim stdout/stderr, which is why SELFTEST_OUTPUT.md's
-  stdout/stderr sections stay empty.
-- Earlier: state `passed`, 2026-11-19 12:21 UTC, run
+  `all checks passed`. The `FAIL` lines are tamper probes inside checks
+  6, 11b and 11d, which must fail to pass; their targets are temporary
+  records in the run's temp directory, never the committed
+  SELFTEST_OUTPUT.md. Only this tail was supplied, not the full verbatim
+  stdout/stderr of a `--capture` run, which is why SELFTEST_OUTPUT.md
+  stays UNRUN with empty sections.
+- Earlier runner report: state `passed`, 2026-11-20 05:02 UTC, run
+  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44678372235 ,
+  tail ending `all checks passed`, checks 11b/11c/11d `ok`.
+- Earlier runner report: state `passed`, 2026-11-19 12:21 UTC, run
   https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44523025453 ,
   tail ending `all checks passed`, checks 11b/11c/11d `ok`.
-- Earlier: state `passed`, ran 2026-11-19 09:15 UTC, run
+- Earlier runner report: state `passed`, ran 2026-11-19 09:15 UTC, run
   https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44494789423 ,
   tail ending `all checks passed`, checks 11b/11c/11d `ok`.
-- Earlier: state `passed`, ran 2026-11-19 02:07 UTC, run
+- Earlier runner report: state `passed`, ran 2026-11-19 02:07 UTC, run
   https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44441917612 ,
   tail ending `all checks passed`, checks 11b/11c/11d `ok`.
-- Earlier: state `passed`, 2026-11-18 09:52 UTC, run
+- Earlier runner report: state `passed`, 2026-11-18 09:52 UTC, run
   https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44279893943 ,
   tail ending `all checks passed`, checks 11b/11c/11d `ok`.
 
