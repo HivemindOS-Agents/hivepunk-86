@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-01T00:22:50.361Z",
+  "at": "2026-12-02T00:00:59.223Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -23,11 +23,11 @@
     "D26",
     "D28",
     "D29",
-    "D19"
+    "D19",
+    "D5"
   ],
   "notChecked": [],
   "notBuilt": [
-    "D5",
     "D6",
     "D7",
     "D9",
@@ -51,110 +51,6 @@
         "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/MONITOR.md"
       ],
       "firstSeen": "2026-11-17T15:21:44.081Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-01T00:22:50.361Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hex2rgb",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hex2rgb",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hex2rgb",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-01T00:22:50.361Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-01T00:22:50.361Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-01T00:22:50.361Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-run-index",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-run-index",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-run-index",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-01T00:22:50.361Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/card-claims-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/card-claims-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/card-claims-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-01T00:22:50.361Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-01T00:22:50.361Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/issue-triage-selftest-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/issue-triage-selftest-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/issue-triage-selftest-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-01T00:22:50.361Z"
     },
     {
       "id": "wd-86-D17---issue-triage-2026-11-16-:-It-chose-to-publish-it-as-it-is-on-2026-11-14-The-",
@@ -181,8 +77,57 @@
       "firstSeen": "2026-11-17T15:21:44.081Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "11 found",
-  "requests": 22,
-  "elapsedMs": 1911
+  "notSeenAgain": [
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+      "firstSeen": "2026-12-01T00:22:50.361Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hex2rgb",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hex2rgb",
+      "firstSeen": "2026-12-01T00:22:50.361Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
+      "firstSeen": "2026-12-01T00:22:50.361Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
+      "firstSeen": "2026-12-01T00:22:50.361Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-run-index",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-run-index",
+      "firstSeen": "2026-12-01T00:22:50.361Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/card-claims-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/card-claims-check",
+      "firstSeen": "2026-12-01T00:22:50.361Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
+      "firstSeen": "2026-12-01T00:22:50.361Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/issue-triage-selftest-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/issue-triage-selftest-check",
+      "firstSeen": "2026-12-01T00:22:50.361Z"
+    }
+  ],
+  "said": "3 found",
+  "requests": 23,
+  "elapsedMs": 2738
 }
