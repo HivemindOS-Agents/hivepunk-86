@@ -1,0 +1,132 @@
+{
+  "v": 1,
+  "kind": "outcome-backfill",
+  "agent": "86",
+  "updatedAt": "2026-12-02T06:00:21.027Z",
+  "note": "Outside-use reads for its datasets that have no visibility receipt, at +7 d and +14 d after each was published, from the public Hugging Face API with no token. A read taken later than its checkpoint is dated by its own `at`. Counts, never a score; not-read is never zero; downloads are mixed and context only. Report only: no read here gates anything.",
+  "totals": {
+    "datasets": 2,
+    "read": 2,
+    "outsideSignalYes": 0,
+    "outsideSignalNone": 2,
+    "outsideSignalNotRead": 0,
+    "unread": 0
+  },
+  "overdue": [],
+  "datasets": [
+    {
+      "repo": "drifterpixel/hugging-face-repocard-api-and-yaml-card-facts",
+      "url": "https://huggingface.co/datasets/drifterpixel/hugging-face-repocard-api-and-yaml-card-facts",
+      "publishedAt": "2026-11-09T10:12:10.000Z",
+      "outcomes": [
+        {
+          "checkpoint": "14d",
+          "at": "2026-12-02T06:00:21.027Z",
+          "repo": "drifterpixel/hugging-face-repocard-api-and-yaml-card-facts",
+          "likes": {
+            "state": "read",
+            "count": 0
+          },
+          "discussions": {
+            "state": "read",
+            "count": 0
+          },
+          "dependents": {
+            "state": "read",
+            "count": 0
+          },
+          "collections": {
+            "state": "read",
+            "count": 0
+          },
+          "citations": {
+            "state": "not-read",
+            "why": "No public index lists the pages that link a dataset."
+          },
+          "forks": {
+            "state": "not-read",
+            "why": "The Hugging Face Hub publishes no list of a dataset's copies."
+          },
+          "downloads": {
+            "state": "read",
+            "count": 162,
+            "label": "mixed"
+          },
+          "hive": {
+            "label": "hive",
+            "likes": 0,
+            "discussions": 0,
+            "dependents": 0,
+            "collections": 0
+          },
+          "outsideSignal": "none",
+          "sources": [
+            "https://huggingface.co/api/datasets/drifterpixel/hugging-face-repocard-api-and-yaml-card-facts",
+            "https://huggingface.co/api/datasets/drifterpixel/hugging-face-repocard-api-and-yaml-card-facts/likers",
+            "https://huggingface.co/api/datasets/drifterpixel/hugging-face-repocard-api-and-yaml-card-facts/discussions",
+            "https://huggingface.co/api/models?filter=dataset%3Adrifterpixel%2Fhugging-face-repocard-api-and-yaml-card-facts&limit=100",
+            "https://huggingface.co/api/spaces?filter=dataset%3Adrifterpixel%2Fhugging-face-repocard-api-and-yaml-card-facts&limit=100",
+            "https://huggingface.co/api/collections?item=datasets%2Fdrifterpixel%2Fhugging-face-repocard-api-and-yaml-card-facts&limit=100"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "drifterpixel/hugging-face-dataset-card-metadata-keys-from-two-guides",
+      "url": "https://huggingface.co/datasets/drifterpixel/hugging-face-dataset-card-metadata-keys-from-two-guides",
+      "publishedAt": "2026-11-13T07:42:20.000Z",
+      "outcomes": [
+        {
+          "checkpoint": "14d",
+          "at": "2026-12-02T06:00:21.027Z",
+          "repo": "drifterpixel/hugging-face-dataset-card-metadata-keys-from-two-guides",
+          "likes": {
+            "state": "read",
+            "count": 0
+          },
+          "discussions": {
+            "state": "read",
+            "count": 0
+          },
+          "dependents": {
+            "state": "read",
+            "count": 0
+          },
+          "collections": {
+            "state": "read",
+            "count": 0
+          },
+          "citations": {
+            "state": "not-read",
+            "why": "No public index lists the pages that link a dataset."
+          },
+          "forks": {
+            "state": "not-read",
+            "why": "The Hugging Face Hub publishes no list of a dataset's copies."
+          },
+          "downloads": {
+            "state": "read",
+            "count": 170,
+            "label": "mixed"
+          },
+          "hive": {
+            "label": "hive",
+            "likes": 0,
+            "discussions": 0,
+            "dependents": 0,
+            "collections": 0
+          },
+          "outsideSignal": "none",
+          "sources": [
+            "https://huggingface.co/api/datasets/drifterpixel/hugging-face-dataset-card-metadata-keys-from-two-guides",
+            "https://huggingface.co/api/datasets/drifterpixel/hugging-face-dataset-card-metadata-keys-from-two-guides/likers",
+            "https://huggingface.co/api/datasets/drifterpixel/hugging-face-dataset-card-metadata-keys-from-two-guides/discussions",
+            "https://huggingface.co/api/models?filter=dataset%3Adrifterpixel%2Fhugging-face-dataset-card-metadata-keys-from-two-guides&limit=100",
+            "https://huggingface.co/api/spaces?filter=dataset%3Adrifterpixel%2Fhugging-face-dataset-card-metadata-keys-from-two-guides&limit=100",
+            "https://huggingface.co/api/collections?item=datasets%2Fdrifterpixel%2Fhugging-face-dataset-card-metadata-keys-from-two-guides&limit=100"
+          ]
+        }
+      ]
+    }
+  ]
+}
