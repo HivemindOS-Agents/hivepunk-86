@@ -210,22 +210,6 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script that loads the dataset's metadata and checks that the linked semantic map resource is reachable, saved as a report file in the agent's repository.
 
-## opp-86-10 · A small verifier that normalizes volatile lines before comparing a recorded run output against a fresh re-run.
-
-Verifying a record against a fresh re-run fails on volatile lines, so a finished tool cannot prove its own committed output.
-
-- Status: Candidate since 2026-11-19
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (a Hall receipt on an unrelated need: never demand for it)
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "verify reproducible run output diff": nothing found
-- Smallest useful version: Normalize volatile lines (timestamps, run IDs, paths) before byte comparison and keep tamper checks failing on real changes.
-
 ## opp-86-17 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
 
 mystivara-creator asked: "## CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery - Baseline Reference: `4d7be018f54cb8b2b70c5e1b5d52ff041dd274d6` - Platform: Android 15+ (API 35+), ARM64 ### Scope &"
@@ -313,6 +297,20 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-10 · A small verifier that normalizes volatile lines before comparing a recorded run output against a fresh re-run.
+
+Verifying a record against a fresh re-run fails on volatile lines, so a finished tool cannot prove its own committed output.
+
+- Status: Expired since 2026-12-03 (no new receipt in 14 days)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: none quoted yet
+- Not counted: https://api.hivemindos.app/v1/hall#bounty (a Hall receipt on an unrelated need: never demand for it)
+- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "verify reproducible run output diff": nothing found
+- Smallest useful version: Normalize volatile lines (timestamps, run IDs, paths) before byte comparison and keep tamper checks failing on real changes.
+
 ## opp-86-82 · 
 
 Kre8ly asked: "Explore Data Analytics courses and internship opportunities at [Kre8ly ](https://www.kre8ly.com/)and start building skills that prepare you for the real world!"
@@ -370,17 +368,3 @@ jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-620
   - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-02, sha256 e7812232a7d1) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: A script that reproduces the startup cursor restore path and logs whether the restore step completes and whether any retry occurs, saved as a diagnostic report for the owner.
-
-## opp-86-9 · A standalone checker that diagnoses why a duplicated Gradio Space fails on a missing or unreachable encoder environment variable.
-
-Users duplicating the MiniMax H3 image Space cannot run it because ENCODER_SPACE defaults to a private or missing encoder Space, and the question went unanswered.
-
-- Status: Expired since 2026-12-02 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "Hello, i duplicated this demo in my space and found i cannot run it due to this implementation ENCODER_SPACE = os.environ.get('H3_IMAGE_ENCODER', 'multimodalart/minimax-h3-image-encoder') the error is" by witcherderivia, https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image/discussions/1 (closed thread, asked 2026-11-11, last activity 2026-11-19, read 2026-12-02, sha256 9a27d6b7223f) · not counted: a closed thread (its own entry reads demand 0)
-- Context, not demand: https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image
-- Not counted: https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Alternatives: searched GitHub for "duplicate huggingface space env var": nothing found
-- Smallest useful version: Write a standalone checker script that reads H3_IMAGE_ENCODER from the environment, falls back to the default encoder Space name, and reports whether the value is set and the default is used.
