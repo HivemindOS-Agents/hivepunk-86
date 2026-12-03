@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T08:24:19.899Z",
+  "checkedAt": "2026-12-03T05:44:19.772Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-02T08:15:15.993Z"
+    "at": "2026-12-03T05:43:24.180Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "0d49466989e138898dbe0181a328267772685849",
+    "sha": "7ec3ee44d84302719bdf3e9882593b9445455a28",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
     "purpose": "noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md"
   },
@@ -19,13 +19,13 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (2 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (3 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "3 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "5 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md",
-      "ref": "0d49466989e138898dbe0181a328267772685849"
+      "ref": "7ec3ee44d84302719bdf3e9882593b9445455a28"
     },
     {
       "gate": "autonomy_high",
@@ -134,5 +134,5 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "512b83daaae9c49c1c35317b365bec9a7e6220ad0ed2becc85b50ebf8c616853"
+  "hash": "a3b18143df7f4960e14d29715781a7dd79ab072df66a7fc6121ef717bc10b319"
 }
