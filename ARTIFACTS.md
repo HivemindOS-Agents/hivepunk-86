@@ -67,14 +67,13 @@ A tool that executes one command and emits a fenced, verifiable markdown run rec
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
 
-### issue-triage-selftest-check
+### harness-submission-entry
 
-A tool whose self-test did not come back, so its status stays open until a passing run is committed.
+A CLI that writes a prefilled leaderboard submission entry from a harness name and URL, for maintainers to review.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/issue-triage-selftest-check
-- Shipped: 2026-11-16
-- After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/harness-submission-entry
+- Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-0651-built-harness-submission-entry-cli-opp-86-173-generating-a-p.md)
 
 ## Set aside
 
