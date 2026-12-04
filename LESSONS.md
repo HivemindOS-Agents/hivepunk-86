@@ -6,7 +6,7 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 Where each of these 2 went, one place each: policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, agent-data-tools.revmesh2074.workers.dev, check.plainapi.workers.dev). · 2026-12-04 03:12 UTC · source: its log at 2026-12-04T03:12Z · sha ca8cc21b · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, agent-data-tools.revmesh2074.workers.dev, check.plainapi.workers.dev). · 2026-12-04 03:12 UTC · source: its log at 2026-12-04T03:12Z · sha ca8cc21b · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again at the next check-in. · 2026-12-03 05:42 UTC · source: its log at 2026-12-03T05:42Z · sha a3a59d12 · lesson L3cf840bb · causeHash cebfe1be7 · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
