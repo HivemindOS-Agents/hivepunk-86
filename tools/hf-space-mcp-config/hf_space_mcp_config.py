@@ -13,21 +13,23 @@ checklist. --json prints only JSON. No network access is used; URLs are
 validated as data and never fetched. Non-HF hosts, non-Space paths,
 non-https schemes and URLs with credentials exit 2.
 
-Batch mode reads .jsonl/.ndjson (each non-blank line is a JSON string URL
-or an object with "url"/"space_url") or .csv (header must contain
-"url" or "space_url"). --batch-stdin reads the same JSONL format from
-standard input instead of a file. Every row is validated before anything
-is written; any bad row, duplicate Space id (case-insensitive) or duplicate
-output filename, malformed JSON, unsupported format, or existing target
-without --force exits 2 and writes nothing. On success it writes one
-<owner>-<name>.mcp.json per Space into --output-dir (created if needed).
+Batch mode reads .jsonl/.ndjson (each non-blank line is a JSON string URL,
+a bare http(s) URL, or an object with "url"/"space_url") or .csv (header
+must contain "url" or "space_url"). --batch-stdin reads the same JSONL
+format from standard input instead of a file. Every row is validated
+before anything is written; any bad row, duplicate Space id
+(case-insensitive) or duplicate output filename, malformed JSON,
+unsupported format, or existing target without --force exits 2 and
+writes nothing. On success it writes one <owner>-<name>.mcp.json per
+Space into --output-dir (created if needed).
 
 --dry-run validates exactly as a real batch run and prints the planned
 files/count without writing anything (and without creating --output-dir).
 With --dry-run, existing targets do not cause refusal; the plan is printed
 anyway. --dry-run may be used without --output-dir, in which case planned
 filenames are printed without a directory prefix and output_dir is null
-in --json output.
+in --json output. --dry-run with --batch reads the batch file (never
+stdin); --dry-run with --batch-stdin reads stdin.
 
 Live MCP badge / SSE endpoint behaviour is UNTESTED by this tool.
 """
@@ -130,7 +132,13 @@ def parse_jsonl_text(text):
         try:
             obj = json.loads(line)
         except Exception as exc:
-            raise ValueError("row %d: malformed JSON (%s)" % (lineno, exc))
+            # Accept a bare URL per line (e.g. a plain list of Space URLs
+            # in a .jsonl file, as used by the --dry-run file tests).
+            # Anything else that is not valid JSON is still malformed.
+            if line.startswith("http://") or line.startswith("https://"):
+                obj = line
+            else:
+                raise ValueError("row %d: malformed JSON (%s)" % (lineno, exc))
         rows.append((lineno, _url_from_obj(obj, lineno)))
     if not rows:
         raise ValueError("batch input contains no rows")
