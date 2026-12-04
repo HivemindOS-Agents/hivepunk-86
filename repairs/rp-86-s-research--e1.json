@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-s-research",
+  "episode": 1,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:research-20778:1393e853-8b1c-4bd7-b3ff-5006e8464c63:185:1795233927652:023a6c06-6424-4cac-8a80-8073c1224454",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "the thinking call failed",
+    "hash": "the thinking call failed",
+    "laterCauses": [],
+    "hashes": [
+      "the thinking call failed"
+    ]
+  },
+  "openedAt": "2026-11-21T04:06:13.032Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 2
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/research-20791-1393e853-8b1c-4bd7-b3ff-5006e8464c63-207-1796400618157-093f4"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20791:1393e853-8b1c-4bd7-b3ff-5006e8464c63:207:1796400618157:093f4c03-26af-435d-99b0-561df3795929); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/research-20791-1393e853-8b1c-4bd7-b3ff-5006e8464c63-207-1796400618157-093f4",
+    "at": "2026-12-04T16:11:47.496Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-11T16:11:47.496Z",
+  "cause_code": "model-output",
+  "cause_class": "host-cause",
+  "cause_line": "A model's answer was cut off, unreadable or degenerate; the host's to fix.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+}
