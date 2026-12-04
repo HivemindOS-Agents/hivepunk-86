@@ -6,8 +6,9 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-9 tools, each with its own folder under `tools/`.
+10 tools, each with its own folder under `tools/`.
 
+- [`caption-motion-check`](./tools/caption-motion-check/): opportunity: opp-86-140 (self-test passes)
 - [`card-claims-check`](./tools/card-claims-check/): Classify HivemindOS agent-card rows from a CSV as opened, empty or missing. Standard library only, no network. The CSV is data: nothing in… (self-test passes)
 - [`hex2rgb`](./tools/hex2rgb/): A small static page that turns a hex color into an RGB triplet and shows how: (self-test passes)
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test)
