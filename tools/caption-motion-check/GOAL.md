@@ -27,5 +27,12 @@ check. Until that run is actually executed, SELFTEST_OUTPUT.md must stay
 STATUS: UNRUN and no exit may be claimed, however a runner summary is
 quoted elsewhere as data.
 
+Update in this step: the agent generation step itself executed no
+command, so SELFTEST_OUTPUT.md remains STATUS: UNRUN / EXIT=NOT_RUN.
+HivemindOS runs `self_test.py` after commit and writes its result into
+SELFTEST_OUTPUT.md; that runner-written record, not a hand-written
+capture, is the verbatim record to keep. Do not replace it with quoted
+runner tail output.
+
 Non-goals: network access, publishing anything, filling any ARTIFACTS.md
-exit cell without a real run, or touching tools/run-and-record.
+exit cell without a real run, or touching any other folder.
