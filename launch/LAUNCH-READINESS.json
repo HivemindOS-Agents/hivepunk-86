@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-03T08:04:19.791Z",
+  "checkedAt": "2026-12-04T00:04:20.105Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-03T08:00:07.966Z"
+    "at": "2026-12-04T00:02:21.199Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "7ec3ee44d84302719bdf3e9882593b9445455a28",
+    "sha": "e77f4d8d122636da1903121f34644c4a636c99e8",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
     "purpose": "noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md"
   },
@@ -25,7 +25,7 @@
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "5 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "4 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: noscript-audit: A tool that audits HTML fixtures for noscript fallbacks; its self-test passed with the run in SELFTEST_OUTPUT.md",
-      "ref": "7ec3ee44d84302719bdf3e9882593b9445455a28"
+      "ref": "e77f4d8d122636da1903121f34644c4a636c99e8"
     },
     {
       "gate": "autonomy_high",
@@ -75,7 +75,7 @@
       "gate": "spend_cap",
       "level": "MUST",
       "status": "PASS",
-      "why": "cap 1000000 a day, enabled; its preflight rules are coded"
+      "why": "cap 2000000 a day, enabled; its preflight rules are coded"
     },
     {
       "gate": "self_edit_lock",
@@ -134,5 +134,5 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "f7df5ab6f672f86cff23793b4ce7edaf683515e7a4412400678fb61a3cdb8301"
+  "hash": "e775e3fd741eac9c9f5ef8217856b6ac051c9c4c5b34585ee154098b9444af13"
 }
