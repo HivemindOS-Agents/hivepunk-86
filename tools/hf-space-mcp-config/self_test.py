@@ -27,7 +27,9 @@ def check(label, cond, extra=""):
 
 
 def run_cli(args, stdin_text=None):
-    return subprocess.run([sys.executable, CLI] + args, input=stdin_text, capture_output=True, text=True, cwd=HERE)
+    # Always give a real (possibly empty) stdin pipe so --batch file mode
+    # can never accidentally read the parent's stdin / empty stdin.
+    return subprocess.run([sys.executable, CLI] + args, input=stdin_text if stdin_text is not None else "", capture_output=True, text=True, cwd=HERE)
 
 
 def expect_error(label, url):
@@ -54,6 +56,12 @@ check("subdomain slugifies underscore/dot", m.space_subdomain("My_Owner", "a.b_c
 cl = m.build_checklist(cfg)
 check("checklist mentions badge and UNTESTED", "MCP badge" in cl and "UNTESTED" in cl)
 check("deterministic config", json.dumps(m.build_config(VALID), sort_keys=True) == json.dumps(cfg, sort_keys=True))
+check("bare URL JSONL line accepted", m.parse_jsonl_text(VALID + "\n") == [(1, VALID)])
+check("quoted URL JSONL line accepted", m.parse_jsonl_text(json.dumps(VALID) + "\n") == [(1, VALID)])
+try:
+    m.parse_jsonl_text("{not json}\n"); check("malformed JSON still rejected", False)
+except ValueError:
+    check("malformed JSON still rejected", True)
 
 r = run_cli([VALID]); check("CLI valid exits 0 with JSON", r.returncode == 0 and '"mcpServers"' in r.stdout, r.stderr)
 r = run_cli([VALID, "--json"]); check("CLI --json prints only JSON", r.returncode == 0 and json.loads(r.stdout) == cfg)
@@ -100,6 +108,9 @@ with tempfile.TemporaryDirectory() as td:
     check("--batch-stdin writes files from stdin JSONL", ok, r.stderr + r.stdout)
     if ok:
         check("--batch-stdin file content", json.loads(open(os.path.join(outd, "drifterpixel-my-space.mcp.json")).read()) == cfg)
+    bare_out = os.path.join(td, "out-bare")
+    r = run_cli(["--batch-stdin", "--output-dir", bare_out], stdin_text=VALID + "\n" + VALID2 + "\n")
+    check("--batch-stdin accepts bare URL lines", r.returncode == 0 and len(os.listdir(bare_out)) == 2, r.stderr + r.stdout)
     r = run_cli(["--batch-stdin", "--output-dir", outd], stdin_text=stdin_text); check("--batch-stdin refuses existing without --force (exit 2)", r.returncode == 2)
     r = run_cli(["--batch-stdin", "--output-dir", outd, "--force"], stdin_text=stdin_text); check("--batch-stdin overwrites with --force", r.returncode == 0)
     outd2 = os.path.join(td, "out2")
@@ -108,7 +119,6 @@ with tempfile.TemporaryDirectory() as td:
     check("--batch-stdin bad row exits 2 writes nothing (incl good row)", r.returncode == 2 and not os.path.exists(outd2), r.stderr)
     dup_stdin = VALID + "\n" + "https://huggingface.co/spaces/DRIFTERPIXEL/MY-SPACE\n"
     r = run_cli(["--batch-stdin", "--output-dir", os.path.join(td, "out3")], stdin_text=dup_stdin)
-    # MY-SPACE is a different slug segment but same id case-insensitively -> duplicate id rejection
     check("--batch-stdin duplicate (case-insensitive) exits 2 writes nothing", r.returncode == 2 and not os.path.exists(os.path.join(td, "out3")), r.stderr)
     r = run_cli(["--batch-stdin", "--output-dir", os.path.join(td, "out4")], stdin_text="{bad\n")
     check("--batch-stdin malformed JSON exits 2 writes nothing", r.returncode == 2 and not os.path.exists(os.path.join(td, "out4")))
@@ -119,7 +129,7 @@ with tempfile.TemporaryDirectory() as td:
     r = run_cli(["--batch-stdin", "some.jsonl", "--output-dir", os.path.join(td, "out6")], stdin_text=stdin_text)
     check("--batch-stdin with positional exits 2", r.returncode == 2)
 
-# v3: --dry-run
+# v3: --dry-run (FAIL 41: --batch file must be read, not empty stdin)
 with tempfile.TemporaryDirectory() as td:
     inp = os.path.join(td, "rows.jsonl"); open(inp, "w").write(VALID + "\n" + VALID2 + "\n")
     outd = os.path.join(td, "out")
@@ -143,7 +153,6 @@ with tempfile.TemporaryDirectory() as td:
     check("--dry-run (stdin) bad row exits 2 writes nothing", r.returncode == 2 and not os.path.exists(os.path.join(td, "out4")))
     r = run_cli(["--batch", inp, "--output-dir", outd, "--dry-run", "--force"])
     check("--dry-run with --force exits 2", r.returncode == 2)
-    # dry-run over existing targets should still print plan (no refusal), and not modify
     os.makedirs(outd); keep = os.path.join(outd, "drifterpixel-my-space.mcp.json"); open(keep, "w").write("ORIGINAL")
     r = run_cli(["--batch", inp, "--output-dir", outd, "--dry-run"])
     check("--dry-run over existing files exits 0 and leaves them untouched", r.returncode == 0 and open(keep).read() == "ORIGINAL", r.stdout + r.stderr)
