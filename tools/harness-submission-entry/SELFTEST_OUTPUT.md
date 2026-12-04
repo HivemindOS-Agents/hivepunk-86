@@ -3,20 +3,20 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-04T11:31:51Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47325980801
-- Tested commit: b6a3c7327a0a4e61154261f7aed1f5697d9a1da1
+- Ran: 2026-12-04T14:39:38Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47356219132
+- Tested commit: ff1b28d20acdeb6b776115917ae1f47c76b5418d
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok   14. check_entry_text accepts a generated entry
-ok   15. --check on generated entry exits 0
-ok   16. --check rejects a slug that does not match the name (exit 2)
-ok   17. --check --json rejects a missing required field (exit 2, JSON errors)
-ok   18. check_entry_text rejects a bad-scheme URL
-ok   19. --check on a missing file exits 2
+ok   24. --batch exits 2 on a bad-URL row and writes nothing (incl. the good row)
+ok   25. --batch exits 2 on malformed JSONL and writes nothing
+ok   26. --batch exits 2 on a CSV row missing url and writes nothing
+ok   27. --batch refuses existing targets without --force (exit 2)
+ok   28. --batch overwrites with --force (exit 0)
+ok   29. --batch without --output-dir exits 2
 all checks passed
 ~~~
