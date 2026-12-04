@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-03T00:37:56.406Z",
+  "at": "2026-12-04T00:01:05.023Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -56,21 +56,8 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "build-tool",
-      "detail": "Its health reads ok while its repair of build-tool is PARKED and nothing closed it.",
+      "detail": "Its health reads ok while its repair of build-tool is ESCALATED and nothing closed it.",
       "evidence": [],
-      "firstSeen": "2026-12-03T00:37:56.406Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
       "firstSeen": "2026-12-03T00:37:56.406Z"
     },
     {
@@ -100,19 +87,13 @@
   ],
   "notSeenAgain": [
     {
-      "id": "wd-86-D0-monitor-flags",
-      "check": "D0",
-      "subject": "bee-scouts MONITOR.md",
-      "firstSeen": "2026-11-17T15:21:44.081Z"
-    },
-    {
-      "id": "wd-86-D17---issue-triage-2026-11-16-:-It-chose-to-publish-it-as-it-is-on-2026-11-14-The-",
-      "check": "D17",
-      "subject": "ARTIFACTS.md",
-      "firstSeen": "2026-11-17T15:21:44.081Z"
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
+      "firstSeen": "2026-12-03T00:37:56.406Z"
     }
   ],
-  "said": "5 found",
+  "said": "4 found",
   "requests": 23,
-  "elapsedMs": 3625
+  "elapsedMs": 5615
 }
