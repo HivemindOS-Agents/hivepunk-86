@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HF Space MCP Config</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.45}
+label{display:block;font-weight:600;margin:1rem 0 .25rem}
+input,textarea{width:100%;box-sizing:border-box;padding:.5rem;font:inherit}
+textarea{min-height:16rem;font-family:ui-monospace,monospace;font-size:.9rem}
+button{margin-top:.75rem;padding:.5rem 1rem;font:inherit}
+.error{color:#b00020;white-space:pre-wrap}
+.note{font-size:.9rem;color:#444}
+</style>
+</head>
+<body>
+<h1>HF Space MCP Config</h1>
+<p>Static shelf wrapper for <code>hf_space_mcp_config.py</code>: paste one public Hugging Face Space URL to get an MCP client config JSON plus a verification checklist. Nothing is fetched, stored, or sent anywhere.</p>
+<label for="url">Space URL</label>
+<input id="url" type="text" placeholder="https://huggingface.co/spaces/owner/name" autocomplete="off">
+<button id="go" type="button">Generate config</button>
+<p id="error" class="error" role="alert"></p>
+<label for="out">Output (same as CLI default mode)</label>
+<textarea id="out" readonly></textarea>
+<p class="note">Browser rendering and live MCP badge/SSE endpoint: UNTESTED. See README.md in this folder. If the Space exposes a different MCP path, edit the url in the JSON.</p>
+<script>
+var SEG=/^[A-Za-z0-9][A-Za-z0-9_.-]*$/;
+function parseSpaceUrl(raw){
+  var url=(raw||"").trim();
+  if(!url) throw new Error("Space URL is empty");
+  if(/\s/.test(url)) throw new Error("Space URL must not contain whitespace");
+  var p;
+  try{p=new URL(url);}catch(e){throw new Error("Space URL is not a valid URL");}
+  if(p.protocol!=="https:") throw new Error("Space URL must use https:// (got scheme '"+(p.protocol.replace(/:$/,"")||"none")+"')");
+  if(p.username||p.password) throw new Error("Space URL must not contain credentials");
+  var host=(p.hostname||"").toLowerCase();
+  if(host!=="huggingface.co") throw new Error("not a Hugging Face URL: host must be huggingface.co, got '"+(p.hostname||"")+"'");
+  if(p.search||p.hash) throw new Error("Space URL must not contain a query string or fragment");
+  var parts=p.pathname.replace(/\/+$/,"").split("/").filter(function(x){return x;});
+  if(parts.length!==3||parts[0]!=="spaces") throw new Error("not a Space URL: expected path /spaces/<owner>/<name>, got '"+(p.pathname||"/")+"'");
+  var owner=parts[1],name=parts[2];
+  [["owner",owner],["name",name]].forEach(function(pair){
+    if(!SEG.test(pair[1])) throw new Error("invalid Space "+pair[0]+" segment '"+pair[1]+"': use letters, digits, '.', '_' or '-' and start with a letter or digit");
+  });
+  if(owner.toLowerCase()==="spaces") throw new Error("invalid Space owner segment '"+owner+"'");
+  return [owner,name];
+}
+function subdomain(owner,name){
+  var slug=(owner+"-"+name).toLowerCase().replace(/_/g,"-").replace(/\./g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+  return slug;
+}
+function buildConfig(raw){
+  var on=parseSpaceUrl(raw),owner=on[0],name=on[1];
+  var spaceId=owner+"/"+name;
+  var spaceUrl="https://huggingface.co/spaces/"+spaceId;
+  var mcpUrl="https://"+subdomain(owner,name)+".hf.space/gradio_api/mcp/sse";
+  var entry={};
+  entry["space_id"]=spaceId;
+  entry["space_url"]=spaceUrl;
+  entry["transport"]="sse";
+  entry["url"]=mcpUrl;
+  var servers={}; servers[spaceId]=entry;
+  return {mcpServers:servers};
+}
+function checklist(config){
+  var id=Object.keys(config.mcpServers)[0];
+  var e=config.mcpServers[id];
+  var lines=[
+    "Verification checklist for "+e.space_id+":","",
+    "- [ ] Space is public and the MCP badge is visible on the Space page ("+e.space_url+")",
+    "- [ ] MCP endpoint responds at "+e.url,
+    "- [ ] Paste the JSON above into your MCP client config and restart/reload the client",
+    "- [ ] Make one harmless test call and confirm the Space tool appears",
+    "- [ ] If the Space needs a token, add it via your client's auth settings - never paste a token into this tool",
+    "- [ ] This checklist was generated offline; live badge/SSE behaviour is UNTESTED (see README.md)",""
+  ];
+  return lines.join("\n");
+}
+document.getElementById("go").addEventListener("click",function(){
+  var err=document.getElementById("error"),out=document.getElementById("out");
+  var raw=document.getElementById("url").value;
+  err.textContent=""; out.value="";
+  try{
+    var config=buildConfig(raw);
+    out.value=JSON.stringify(config,null,2)+"\n\n---\n\n"+checklist(config);
+  }catch(e){
+    err.textContent="hf_space_mcp_config: "+e.message;
+  }
+});
+</script>
+</body>
+</html>
