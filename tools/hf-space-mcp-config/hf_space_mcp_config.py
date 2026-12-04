@@ -4,8 +4,9 @@
 Usage:
   python3 hf_space_mcp_config.py https://huggingface.co/spaces/<owner>/<name>
   python3 hf_space_mcp_config.py https://huggingface.co/spaces/<owner>/<name> --json
-  python3 hf_space_mcp_config.py --batch rows.jsonl --output-dir out [--force] [--json]
-  python3 hf_space_mcp_config.py --batch rows.csv --output-dir out [--force] [--json]
+  python3 hf_space_mcp_config.py --batch rows.jsonl --output-dir out [--force] [--json] [--dry-run]
+  python3 hf_space_mcp_config.py --batch rows.csv --output-dir out [--force] [--json] [--dry-run]
+  python3 hf_space_mcp_config.py --batch-stdin --output-dir out [--force] [--json] [--dry-run] < rows.jsonl
 
 Default single mode prints the JSON config followed by a verification
 checklist. --json prints only JSON. No network access is used; URLs are
@@ -14,15 +15,24 @@ non-https schemes and URLs with credentials exit 2.
 
 Batch mode reads .jsonl/.ndjson (each non-blank line is a JSON string URL
 or an object with "url"/"space_url") or .csv (header must contain
-"url" or "space_url"). Every row is validated before anything is
-written; any bad row, duplicate Space id (case-insensitive) or duplicate
+"url" or "space_url"). --batch-stdin reads the same JSONL format from
+standard input instead of a file. Every row is validated before anything
+is written; any bad row, duplicate Space id (case-insensitive) or duplicate
 output filename, malformed JSON, unsupported format, or existing target
 without --force exits 2 and writes nothing. On success it writes one
 <owner>-<name>.mcp.json per Space into --output-dir (created if needed).
 
+--dry-run validates exactly as a real batch run and prints the planned
+files/count without writing anything (and without creating --output-dir).
+With --dry-run, existing targets do not cause refusal; the plan is printed
+anyway. --dry-run may be used without --output-dir, in which case planned
+filenames are printed without a directory prefix and output_dir is null
+in --json output.
+
 Live MCP badge / SSE endpoint behaviour is UNTESTED by this tool.
 """
 import csv
+import io
 import json
 import os
 import re
@@ -111,22 +121,29 @@ def _url_from_obj(obj, lineno):
     raise ValueError("row %d: JSONL line must be a string URL or an object with 'url'/'space_url'" % lineno)
 
 
-def load_batch_rows(path):
-    """Return [(line_number, raw_url)] or raise ValueError/OSError."""
-    ext = os.path.splitext(path)[1].lower()
+def parse_jsonl_text(text):
     rows = []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+        except Exception as exc:
+            raise ValueError("row %d: malformed JSON (%s)" % (lineno, exc))
+        rows.append((lineno, _url_from_obj(obj, lineno)))
+    if not rows:
+        raise ValueError("batch input contains no rows")
+    return rows
+
+
+def load_batch_rows(path):
+    ext = os.path.splitext(path)[1].lower()
     if ext in (".jsonl", ".ndjson"):
         with open(path, encoding="utf-8") as fh:
-            for lineno, line in enumerate(fh, 1):
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    obj = json.loads(line)
-                except Exception as exc:
-                    raise ValueError("row %d: malformed JSON (%s)" % (lineno, exc))
-                rows.append((lineno, _url_from_obj(obj, lineno)))
-    elif ext == ".csv":
+            return parse_jsonl_text(fh.read())
+    if ext == ".csv":
+        rows = []
         with open(path, newline="", encoding="utf-8") as fh:
             reader = csv.DictReader(fh)
             if not reader.fieldnames:
@@ -149,18 +166,13 @@ def load_batch_rows(path):
                 if value is None or str(value).strip() == "":
                     raise ValueError("row %d: missing URL in column %r" % (lineno, column))
                 rows.append((lineno, str(value)))
-    else:
-        raise ValueError("unsupported batch format %r: use .jsonl/.ndjson or .csv" % ext)
-    if not rows:
-        raise ValueError("batch input contains no rows")
-    return rows
+        if not rows:
+            raise ValueError("batch input contains no rows")
+        return rows
+    raise ValueError("unsupported batch format %r: use .jsonl/.ndjson or .csv" % ext)
 
 
 def plan_batch(rows):
-    """Validate all rows; return planned outputs or raise ValueError.
-
-    Each plan: {space_id, filename, content}. Raises before any write.
-    """
     planned = []
     seen_ids = {}
     seen_files = {}
@@ -183,23 +195,38 @@ def plan_batch(rows):
     return planned
 
 
-def run_batch(batch_path, output_dir, force):
-    if not output_dir:
-        print("hf_space_mcp_config: --batch requires --output-dir DIR", file=sys.stderr)
-        return 2
-    if os.path.exists(output_dir) and not os.path.isdir(output_dir):
+def run_batch(batch_path=None, output_dir=None, force=False, dry_run=False, stdin_text=None, use_stdin=False):
+    if use_stdin:
+        if stdin_text is None:
+            stdin_text = sys.stdin.read()
+        try:
+            rows = parse_jsonl_text(stdin_text)
+            planned = plan_batch(rows)
+        except ValueError as exc:
+            print("hf_space_mcp_config: batch-stdin: " + str(exc), file=sys.stderr)
+            return 2
+    else:
+        if not dry_run and not output_dir:
+            print("hf_space_mcp_config: --batch requires --output-dir DIR", file=sys.stderr)
+            return 2
+        try:
+            rows = load_batch_rows(batch_path)
+            planned = plan_batch(rows)
+        except ValueError as exc:
+            print("hf_space_mcp_config: batch: " + str(exc), file=sys.stderr)
+            return 2
+        except OSError as exc:
+            print("hf_space_mcp_config: batch: cannot read %r: %s" % (batch_path, exc), file=sys.stderr)
+            return 2
+    if output_dir and os.path.exists(output_dir) and not os.path.isdir(output_dir):
         print("hf_space_mcp_config: --output-dir %r exists and is not a directory" % output_dir, file=sys.stderr)
         return 2
-    try:
-        rows = load_batch_rows(batch_path)
-        planned = plan_batch(rows)
-    except ValueError as exc:
-        print("hf_space_mcp_config: batch: " + str(exc), file=sys.stderr)
+    if use_stdin and not dry_run and not output_dir:
+        print("hf_space_mcp_config: --batch-stdin requires --output-dir DIR (or use --dry-run)", file=sys.stderr)
         return 2
-    except OSError as exc:
-        print("hf_space_mcp_config: batch: cannot read %r: %s" % (batch_path, exc), file=sys.stderr)
-        return 2
-    targets = [os.path.join(output_dir, p["filename"]) for p in planned]
+    targets = [os.path.join(output_dir, p["filename"]) if output_dir else p["filename"] for p in planned]
+    if dry_run:
+        return planned, targets
     if not force:
         existing = [t for t in targets if os.path.exists(t)]
         if existing:
@@ -220,8 +247,10 @@ def main(argv):
     args = list(argv[1:])
     as_json = False
     force = False
+    dry_run = False
     batch_path = None
     output_dir = None
+    use_stdin = False
     positional = []
     i = 0
     while i < len(args):
@@ -230,6 +259,10 @@ def main(argv):
             as_json = True
         elif a == "--force":
             force = True
+        elif a == "--dry-run":
+            dry_run = True
+        elif a == "--batch-stdin":
+            use_stdin = True
         elif a == "--batch":
             i += 1
             if i >= len(args):
@@ -248,17 +281,35 @@ def main(argv):
         else:
             positional.append(a)
         i += 1
-    if output_dir is not None and batch_path is None:
-        print("hf_space_mcp_config: --output-dir is only valid with --batch", file=sys.stderr)
+    if batch_path is not None and use_stdin:
+        print("hf_space_mcp_config: --batch and --batch-stdin are mutually exclusive", file=sys.stderr)
         return 2
-    if batch_path is not None:
+    if output_dir is not None and batch_path is None and not use_stdin:
+        print("hf_space_mcp_config: --output-dir is only valid with --batch or --batch-stdin", file=sys.stderr)
+        return 2
+    if force and dry_run:
+        print("hf_space_mcp_config: --force has no effect with --dry-run (nothing is written)", file=sys.stderr)
+        return 2
+    if batch_path is not None or use_stdin:
         if positional:
-            print("hf_space_mcp_config: --batch takes no positional URL argument", file=sys.stderr)
+            print("hf_space_mcp_config: batch modes take no positional URL argument", file=sys.stderr)
             return 2
-        result = run_batch(batch_path, output_dir, force)
+        result = run_batch(batch_path=batch_path, output_dir=output_dir, force=force, dry_run=dry_run, use_stdin=use_stdin)
         if isinstance(result, int):
             return result
         planned, targets = result
+        if dry_run:
+            if as_json:
+                summary = {"count": len(planned), "dry_run": True, "output_dir": output_dir, "files": [os.path.basename(t) for t in targets], "space_ids": [p["space_id"] for p in planned]}
+                sys.stdout.write(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+            else:
+                for plan, target in zip(planned, targets):
+                    sys.stdout.write("would write %s -> %s\n" % (plan["space_id"], target))
+                if output_dir:
+                    sys.stdout.write("dry-run: would write %d config file(s) to %s (nothing written)\n" % (len(planned), output_dir))
+                else:
+                    sys.stdout.write("dry-run: would write %d config file(s) (nothing written)\n" % len(planned))
+            return 0
         if as_json:
             summary = {"count": len(planned), "output_dir": output_dir, "files": [os.path.basename(t) for t in targets], "space_ids": [p["space_id"] for p in planned]}
             sys.stdout.write(json.dumps(summary, indent=2, sort_keys=True) + "\n")
@@ -269,7 +320,8 @@ def main(argv):
         return 0
     if len(positional) != 1:
         print("usage: python3 hf_space_mcp_config.py https://huggingface.co/spaces/<owner>/<name> [--json]", file=sys.stderr)
-        print("   or: python3 hf_space_mcp_config.py --batch rows.jsonl|rows.csv --output-dir DIR [--force] [--json]", file=sys.stderr)
+        print("   or: python3 hf_space_mcp_config.py --batch rows.jsonl|rows.csv --output-dir DIR [--force] [--json] [--dry-run]", file=sys.stderr)
+        print("   or: python3 hf_space_mcp_config.py --batch-stdin --output-dir DIR [--force] [--json] [--dry-run] < rows.jsonl", file=sys.stderr)
         return 2
     try:
         config = build_config(positional[0])
