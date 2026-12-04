@@ -36,11 +36,9 @@ with tempfile.TemporaryDirectory() as tmp:
     check("6. report says 10 clips checked", "clips checked: 10" in text, text[:200])
     check("7. report flags clip_003 as MISMATCH", "clip_003" in text and "MISMATCH" in text)
     check("8. report marks clip_006 UNKNOWN", "clip_006" in text and "UNKNOWN" in text)
-    # Determinism: run again, byte-identical
     out2 = os.path.join(tmp, "report2.md")
     subprocess.run([sys.executable, os.path.join(HERE, "caption_motion_check.py"), sample, out2], capture_output=True, text=True)
     check("9. report is deterministic", open(out2, encoding="utf-8").read() == text)
-    # Bad input: missing column
     bad = os.path.join(tmp, "bad.csv")
     with open(bad, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
