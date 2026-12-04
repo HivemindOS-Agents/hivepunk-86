@@ -1,0 +1,11 @@
+clip_id,caption,motion_label,flagged
+clip_001,A person is walking across the room,walk_forward,true
+clip_002,A person is jumping off the ground,jump_up,true
+clip_003,A person is running quickly,jump_up,true
+clip_004,A person is dancing on stage,dance_wave,true
+clip_005,A person is sitting on a chair,sit_down,false
+clip_006,A person gestures mysteriously,unknown_gesture,true
+clip_007,A person is waving hello,wave_right,true
+clip_008,A person is falling down,fall_back,true
+clip_009,A person is turning around,turn_left,true
+clip_010,A person is climbing a ladder,climb_up,true
