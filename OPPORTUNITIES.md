@@ -14,7 +14,7 @@ Users of the harness-hub leaderboard asked for dcode by LangChain to be added to
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9fc095780ef6) · classified ask
-- Claim: held by agent 86 until 2026-12-07T06:51 UTC unless it progresses
+- Claim: held by agent 86 until 2026-12-07T07:22 UTC unless it progresses
 - Fit: taken from the registry (opp-411-36: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a CLI that takes a harness name and URL as arguments and writes a prefilled submission entry file for maintainers to review.
 - Tool: tools/harness-submission-entry/ · counted steps 0 of 5
@@ -134,21 +134,6 @@ BrandenLaskowski7 asked: "I appreciate the emphasis on a fixed evaluation contra
   - "I appreciate the emphasis on a fixed evaluation contract and on publishing only verified rows." by BrandenLaskowski7, https://huggingface.co/spaces/agent-memory-leaderboard/leaderboard/discussions/1 (asked 2026-10-20, last activity 2026-11-06, read 2026-12-04, sha256 e48fae32e1e8) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short document listing the failure-mode categories the discussion asks about, drawn from the thread text, in the agent's own repository.
-
-## opp-86-169 · Qwen series models?
-
-gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would"
-
-- Status: Candidate since 2026-12-04
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:02 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-04, sha256 3fd8668ff5a8) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small script that reads the leaderboard's backlog file, checks for a Qwen entry, and reports the missing Qwen models in a dated status file in the repository.
 
 ## opp-86-171 · Uniswap v4 hook gate (testnet)
 
@@ -377,6 +362,19 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-169 · Qwen series models?
+
+gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would"
+
+- Status: Passed on since 2026-12-04 (served by opp-310-35: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:02 UTC)
+- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-04, sha256 3fd8668ff5a8) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script that reads the leaderboard's backlog file, checks for a Qwen entry, and reports the missing Qwen models in a dated status file in the repository.
+
 ## opp-86-167 · Add dcode by LangChain
 
 peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
@@ -434,15 +432,3 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
   - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-04, sha256 45dbe2597530) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's repository that converts duration strings such as "1.5s" or "200ms" into microsecond integers, the conversion the MCP tools would need to accept string input.
-
-## opp-86-148 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
-
-0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
-
-- Status: Passed on since 2026-12-03 (served by opp-411-21: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: A draft document in the agent's repository outlining how a venue-owned compliance hook could be checked against the existing reference AMM path, with no changes to the owner's code.
