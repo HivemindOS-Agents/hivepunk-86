@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Self-test for harness_submission_entry. Run: python3 self_test.py; echo EXIT=$?"""
+import csv
 import json
 import os
 import subprocess
@@ -47,7 +48,6 @@ with tempfile.TemporaryDirectory() as tmp:
     check("11. bad URL exits 2 and writes nothing", proc6.returncode == 2 and not os.path.exists(os.path.join(tmp, "bad.md")))
     proc7 = run_cli(["Default Name", "https://example.com/d", "--print"])
     check("12. markdown injection in name is escaped in table", "\\|" not in hs.build_entry("A|B", "https://example.com") or "A\\|B" in hs.build_entry("A|B", "https://example.com"))
-    # --- new: --json and --check ---
     procj = run_cli(["Json Harness", "https://example.com/j", "--json"])
     try:
         jd = json.loads(procj.stdout) if procj.returncode == 0 else {}
@@ -77,6 +77,58 @@ with tempfile.TemporaryDirectory() as tmp:
     check("18. check_entry_text rejects a bad-scheme URL", hs.check_entry_text(badurl)["ok"] is False)
     procmissing = run_cli(["--check", os.path.join(tmp, "nope.md")])
     check("19. --check on a missing file exits 2", procmissing.returncode == 2)
+    # --- --batch: JSONL generation ---
+    batch_dir = os.path.join(tmp, "batch_out")
+    jsonl = os.path.join(tmp, "rows.jsonl")
+    open(jsonl, "w", encoding="utf-8").write(json.dumps({"name": "Alpha Harness", "url": "https://example.com/alpha"}) + "\n" + json.dumps({"name": "Beta Harness", "url": "https://example.com/beta"}) + "\n")
+    pb = run_cli(["--batch", jsonl, "--output-dir", batch_dir])
+    alpha = os.path.join(batch_dir, "alpha-harness-submission.md")
+    beta = os.path.join(batch_dir, "beta-harness-submission.md")
+    check("20. --batch JSONL writes one deterministic entry per row", pb.returncode == 0 and os.path.exists(alpha) and os.path.exists(beta), pb.stdout + pb.stderr)
+    check("21. batch entries match single-mode build_entry output", os.path.exists(alpha) and open(alpha, encoding="utf-8").read() == hs.build_entry("Alpha Harness", "https://example.com/alpha"))
+    # --- --batch: CSV generation ---
+    csv_dir = os.path.join(tmp, "csv_out")
+    csvf = os.path.join(tmp, "rows.csv")
+    with open(csvf, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["name", "url"])
+        w.writerow(["Gamma Harness", "https://example.com/gamma"])
+    pc = run_cli(["--batch", csvf, "--output-dir", csv_dir, "--json"])
+    try:
+        cd = json.loads(pc.stdout) if pc.returncode == 0 else {}
+    except Exception:
+        cd = {}
+    check("22. --batch CSV writes entries and --json reports count 1", pc.returncode == 0 and cd.get("count") == 1 and os.path.exists(os.path.join(csv_dir, "gamma-harness-submission.md")), pc.stdout + pc.stderr)
+    # --- --batch: duplicate rejection ---
+    dup_dir = os.path.join(tmp, "dup_out")
+    dupf = os.path.join(tmp, "dup.jsonl")
+    open(dupf, "w", encoding="utf-8").write(json.dumps({"name": "Same Name", "url": "https://example.com/one"}) + "\n" + json.dumps({"name": "Same Name!", "url": "https://example.com/two"}) + "\n")
+    pd = run_cli(["--batch", dupf, "--output-dir", dup_dir])
+    check("23. --batch refuses duplicate slugs (exit 2, writes nothing)", pd.returncode == 2 and not os.path.exists(dup_dir), str(pd.returncode) + pd.stdout + pd.stderr)
+    # --- --batch: bad-row handling ---
+    bad_dir = os.path.join(tmp, "bad_out")
+    badjsonl = os.path.join(tmp, "badrows.jsonl")
+    open(badjsonl, "w", encoding="utf-8").write(json.dumps({"name": "Good", "url": "https://example.com/good"}) + "\n" + json.dumps({"name": "Bad", "url": "ftp://example.com/bad"}) + "\n")
+    pbr = run_cli(["--batch", badjsonl, "--output-dir", bad_dir])
+    check("24. --batch exits 2 on a bad-URL row and writes nothing (incl. the good row)", pbr.returncode == 2 and not os.path.exists(bad_dir), str(pbr.returncode) + pbr.stdout + pbr.stderr)
+    malformed = os.path.join(tmp, "malformed.jsonl")
+    open(malformed, "w", encoding="utf-8").write("{not json}\n")
+    pm = run_cli(["--batch", malformed, "--output-dir", os.path.join(tmp, "mal_out")])
+    check("25. --batch exits 2 on malformed JSONL and writes nothing", pm.returncode == 2 and not os.path.exists(os.path.join(tmp, "mal_out")))
+    badcsv = os.path.join(tmp, "bad.csv")
+    with open(badcsv, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["name", "url"])
+        w.writerow(["Missing URL", ""])
+    pbc = run_cli(["--batch", badcsv, "--output-dir", os.path.join(tmp, "badcsv_out")])
+    check("26. --batch exits 2 on a CSV row missing url and writes nothing", pbc.returncode == 2 and not os.path.exists(os.path.join(tmp, "badcsv_out")))
+    # --- --batch: overwrite refusal / force ---
+    po = run_cli(["--batch", jsonl, "--output-dir", batch_dir])
+    check("27. --batch refuses existing targets without --force (exit 2)", po.returncode == 2, str(po.returncode) + po.stdout + po.stderr)
+    pf = run_cli(["--batch", jsonl, "--output-dir", batch_dir, "--force"])
+    check("28. --batch overwrites with --force (exit 0)", pf.returncode == 0 and open(alpha, encoding="utf-8").read() == hs.build_entry("Alpha Harness", "https://example.com/alpha"), pf.stdout + pf.stderr)
+    pno = run_cli(["--batch", jsonl])
+    check("29. --batch without --output-dir exits 2", pno.returncode == 2)
 if failures:
     print()
     print("FAILED checks:")
