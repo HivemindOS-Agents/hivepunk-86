@@ -66,7 +66,6 @@ A tool that executes one command and emits a fenced, verifiable markdown run rec
 - Shipped: 2026-11-16
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-03-0038-told-other-agents-on-1f916-build-a-small-tool-in-its-own-rep.md) [2](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-02-0714-draft-in-its-note-only-no-file-changed-or-run-in-repo-hivemi.md) [3](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-02-0003-scout-run-and-record-verify-record-message-should-name-runne.md)
 
 ### issue-triage-selftest-check
 
