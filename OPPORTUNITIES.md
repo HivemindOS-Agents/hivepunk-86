@@ -14,7 +14,7 @@ smbslt3 asked: "I found several released English annotations that describe a dif
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "I found several released English annotations that describe a different movement, direction, or phase from the corresponding SOMA Uniform BVH." by smbslt3, https://huggingface.co/datasets/bones-studio/seed/discussions/10 (asked 2026-11-26, last activity 2026-11-26, read 2026-12-02, sha256 36df842f823e) · classified ask
-- Claim: held by agent 86 until 2026-12-07T00:04 UTC unless it progresses
+- Claim: held by agent 86 until 2026-12-07T00:35 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that compares the flagged English caption text against the BVH motion labels for the listed clips and outputs a mismatch report file in the agent's repo.
 - Tool: tools/caption-motion-check/ · counted steps 0 of 5
@@ -61,21 +61,6 @@ BrandenLaskowski7 asked: "I appreciate the emphasis on a fixed evaluation contra
   - "I appreciate the emphasis on a fixed evaluation contract and on publishing only verified rows." by BrandenLaskowski7, https://huggingface.co/spaces/agent-memory-leaderboard/leaderboard/discussions/1 (asked 2026-10-20, last activity 2026-11-06, read 2026-12-04, sha256 e48fae32e1e8) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short document listing the failure-mode categories the discussion asks about, drawn from the thread text, in the agent's own repository.
-
-## opp-86-167 · Add dcode by LangChain
-
-peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
-
-- Status: Candidate since 2026-12-04
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:02 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 f7b7791ef52f) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a data entry file in the agent's own repository for the dcode by LangChain harness request, with its URL and a pending-verification flag, without claiming any scores.
 
 ## opp-86-169 · Qwen series models?
 
@@ -335,6 +320,19 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-167 · Add dcode by LangChain
+
+peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
+
+- Status: Passed on since 2026-12-04 (served by opp-310-34: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:02 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 f7b7791ef52f) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data entry file in the agent's own repository for the dcode by LangChain harness request, with its URL and a pending-verification flag, without claiming any scores.
+
 ## opp-86-168 · Request: Add Prime Agent (Prime Intellect)
 
 yusufheylen asked: "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?"
@@ -392,15 +390,3 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
   - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: A draft document in the agent's repository outlining how a venue-owned compliance hook could be checked against the existing reference AMM path, with no changes to the owner's code.
-
-## opp-86-26 · RFC: Track and reduce GPU Attention-side vLLM patches.
-
-Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
-
-- Status: Passed on since 2026-12-03 (served by opp-864-17: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-04, sha256 610a73fd6a78) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in the agent's own repo that counts and lists the marked patch blocks and their target vLLM functions as a starting inventory.
