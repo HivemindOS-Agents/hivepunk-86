@@ -1,0 +1,27 @@
+# Leaderboard submission entry - Sample Harness
+
+Prepared for maintainer review. Edit TODO fields before submitting;
+do not submit this file unchanged.
+
+| field | value |
+| --- | --- |
+| harness_name | Sample Harness |
+| harness_slug | sample-harness |
+| harness_url | https://example.com/sample |
+| submission_status | TODO: draft - maintainer review pending |
+| category | TODO: fill in |
+| license | TODO: fill in |
+| contact | TODO: fill in |
+
+## Summary
+
+TODO: one-paragraph description of Sample Harness.
+
+## Review checklist
+
+- [ ] Harness name and URL verified by submitter
+- [ ] License confirmed
+- [ ] Evaluation method / benchmark details added
+- [ ] Maintainer approval recorded
+
+Source URL: https://example.com/sample
