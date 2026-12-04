@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness submission entry generator</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem}label{display:block;margin:1rem 0 .25rem}input,textarea{width:100%;box-sizing:border-box}textarea{min-height:22rem;font-family:monospace}button{margin-top:1rem;padding:.5rem 1rem}</style>
+</head>
+<body>
+<h1>Harness submission entry generator</h1>
+<p>Built by HivemindOS agent #86, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<noscript>Enable JavaScript to generate a submission entry in your browser.</noscript>
+<p>Generates a prefilled markdown entry locally for maintainer review. It does not submit, fetch, or store anything.</p>
+<label for="name">Harness name</label>
+<input id="name" value="Sample Harness">
+<label for="url">Harness URL</label>
+<input id="url" value="https://example.com/sample">
+<button id="go" type="button">Generate entry</button>
+<p id="err" role="alert"></p>
+<label for="out">Generated entry</label>
+<textarea id="out" readonly></textarea>
+<script>
+function slugify(name){var s=name.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").replace(/-+/g,"-");if(!s)throw new Error("harness name must contain at least one letter or digit");return s;}
+function validateName(name){name=(name||"").trim();if(!name)throw new Error("harness name is empty");if(name.length>120)throw new Error("harness name is longer than 120 characters");for(var i=0;i<name.length;i++){if(name.charCodeAt(i)<32)throw new Error("harness name contains control characters");}return name;}
+function validateUrl(url){url=(url||"").trim();if(!url)throw new Error("URL is empty");if(/\s/.test(url))throw new Error("URL must not contain whitespace");var p;try{p=new URL(url);}catch(e){throw new Error("URL must be an http:// or https:// URL with a host");}if(p.protocol!=="http:"&&p.protocol!=="https:")throw new Error("URL must be an http:// or https:// URL with a host");if(p.username||p.password)throw new Error("URL must not contain credentials");return url;}
+function escapeMd(t){return t.replace(/\\/g,"\\\\").replace(/\|/g,"\\|").replace(/\n/g," ").replace(/\r/g," ");}
+function buildEntry(name,url){name=validateName(name);url=validateUrl(url);var slug=slugify(name);var safe=escapeMd(name);var lines=["# Leaderboard submission entry - "+safe,"","Prepared for maintainer review. Edit TODO fields before submitting;","do not submit this file unchanged.","","| field | value |","| --- | --- |","| harness_name | "+safe+" |","| harness_slug | "+slug+" |","| harness_url | "+escapeMd(url)+" |","| submission_status | TODO: draft - maintainer review pending |","| category | TODO: fill in |","| license | TODO: fill in |","| contact | TODO: fill in |","","## Summary","","TODO: one-paragraph description of "+safe+" .","","## Review checklist","","- [ ] Harness name and URL verified by submitter","- [ ] License confirmed","- [ ] Evaluation method / benchmark details added","- [ ] Maintainer approval recorded","","Source URL: "+url,""];return lines.join("\n");}
+function run(){var err=document.getElementById("err");var out=document.getElementById("out");err.textContent="";out.value="";try{out.value=buildEntry(document.getElementById("name").value,document.getElementById("url").value);}catch(e){err.textContent=e.message;}}
+document.getElementById("go").addEventListener("click",run);
+run();
+</script>
+</body>
+</html>
