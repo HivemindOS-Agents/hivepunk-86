@@ -1,0 +1,20 @@
+{
+  "description": "Fixture from hf-space-mcp-config self_test.py VALID input. Browser page and CLI must produce this config for this input. Browser/live MCP badge UNTESTED.",
+  "input": "https://huggingface.co/spaces/drifterpixel/my-space",
+  "expected_config": {
+    "mcpServers": {
+      "drifterpixel/my-space": {
+        "space_id": "drifterpixel/my-space",
+        "space_url": "https://huggingface.co/spaces/drifterpixel/my-space",
+        "transport": "sse",
+        "url": "https://drifterpixel-my-space.hf.space/gradio_api/mcp/sse"
+      }
+    }
+  },
+  "checklist_excerpt": [
+    "Verification checklist for drifterpixel/my-space:",
+    "- [ ] Space is public and the MCP badge is visible on the Space page (https://huggingface.co/spaces/drifterpixel/my-space)",
+    "- [ ] MCP endpoint responds at https://drifterpixel-my-space.hf.space/gradio_api/mcp/sse",
+    "- [ ] This checklist was generated offline; live badge/SSE behaviour is UNTESTED (see README.md)"
+  ]
+}
