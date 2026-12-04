@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Self-test for harness_submission_entry. Run: python3 self_test.py; echo EXIT=$?"""
+import json
 import os
 import subprocess
 import sys
@@ -46,6 +47,36 @@ with tempfile.TemporaryDirectory() as tmp:
     check("11. bad URL exits 2 and writes nothing", proc6.returncode == 2 and not os.path.exists(os.path.join(tmp, "bad.md")))
     proc7 = run_cli(["Default Name", "https://example.com/d", "--print"])
     check("12. markdown injection in name is escaped in table", "\\|" not in hs.build_entry("A|B", "https://example.com") or "A\\|B" in hs.build_entry("A|B", "https://example.com"))
+    # --- new: --json and --check ---
+    procj = run_cli(["Json Harness", "https://example.com/j", "--json"])
+    try:
+        jd = json.loads(procj.stdout) if procj.returncode == 0 else {}
+    except Exception:
+        jd = {}
+    check("13. --json alone prints valid JSON data and writes nothing", procj.returncode == 0 and jd.get("harness_slug") == "json-harness" and jd.get("harness_url") == "https://example.com/j" and not os.path.exists(os.path.join(tmp, "json-harness-submission.md")), procj.stdout + procj.stderr)
+    check("14. check_entry_text accepts a generated entry", hs.check_entry_text(text)["ok"] is True, str(hs.check_entry_text(text)))
+    procc = run_cli(["--check", out])
+    check("15. --check on generated entry exits 0", procc.returncode == 0, procc.stdout + procc.stderr)
+    tampered = text.replace("| harness_slug | sample-harness |", "| harness_slug | wrong-slug |", 1)
+    badf = os.path.join(tmp, "bad_slug.md")
+    open(badf, "w", encoding="utf-8").write(tampered)
+    procb = run_cli(["--check", badf])
+    check("16. --check rejects a slug that does not match the name (exit 2)", procb.returncode == 2 and "harness_slug" in (procb.stdout + procb.stderr))
+    missing = text.replace("| license | TODO: fill in |", "", 1)
+    missf = os.path.join(tmp, "missing.md")
+    open(missf, "w", encoding="utf-8").write(missing)
+    procm = run_cli(["--check", missf, "--json"])
+    try:
+        md = json.loads(procm.stdout) if procm.stdout else {}
+    except Exception:
+        md = {}
+    check("17. --check --json rejects a missing required field (exit 2, JSON errors)", procm.returncode == 2 and md.get("ok") is False and any("license" in e for e in md.get("errors", [])), procm.stdout + procm.stderr)
+    badurl = text.replace("https://example.com/sample", "ftp://example.com/sample")
+    urlf = os.path.join(tmp, "bad_url.md")
+    open(urlf, "w", encoding="utf-8").write(badurl)
+    check("18. check_entry_text rejects a bad-scheme URL", hs.check_entry_text(badurl)["ok"] is False)
+    procmissing = run_cli(["--check", os.path.join(tmp, "nope.md")])
+    check("19. --check on a missing file exits 2", procmissing.returncode == 2)
 if failures:
     print()
     print("FAILED checks:")
