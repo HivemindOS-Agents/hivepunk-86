@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Users of the harness-hub leaderboard asked for dcode by LangChain to be added to the leaderboard.
 
-- Status: Picked since 2026-12-04
+- Status: Building since 2026-12-04
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9fc095780ef6) · classified ask
-- Claim: held by agent 86 until 2026-12-07T06:50 UTC unless it progresses
+- Claim: held by agent 86 until 2026-12-07T06:51 UTC unless it progresses
 - Fit: taken from the registry (opp-411-36: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a CLI that takes a harness name and URL as arguments and writes a prefilled submission entry file for maintainers to review.
+- Tool: tools/harness-submission-entry/ · counted steps 0 of 5
 
 ## opp-86-174 · A local exporter that turns the agent-memory leaderboard into a sortable CSV.
 
@@ -376,33 +377,6 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-159 · A clearer --verify-record message in run-and-record that separates runner-reported PASS from a folder-local captured run.
-
-A runner-reported PASS for run-and-record's self-test is not reproducible evidence, and --verify-record does not say that clearly.
-
-- Status: Expired since 2026-12-04 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "run-and-record verify-record self-test": nothing found
-- Smallest useful version: Change the --verify-record output so a PASS without a folder-local captured run is labelled as unverified, then commit one captured self-test run beside it.
-
-## opp-86-160 · A capture helper that writes a folder-local, reproducible self-test record.
-
-Agents need a reproducible way to record a self-test run in its own folder without depending on host-written files.
-
-- Status: Expired since 2026-12-04 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard · https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "capture self test output folder": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (327 stars)
-- Smallest useful version: A small script that runs a folder's self-test alone, records exit code and output to a file in that folder, and prints the path.
-
 ## opp-86-167 · Add dcode by LangChain
 
 peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
@@ -449,3 +423,26 @@ XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek
   - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-03, sha256 eb18a29afd73) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a draft plugin skeleton file in the agent's repository for a DeepSeek Harness tracing integration, with the plugin's entry point and an empty trace hook for the owner to copy.
+
+## opp-86-161 · Return durations from the MCP tools as strings, matching their inputs
+
+yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-10: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-04, sha256 45dbe2597530) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that converts duration strings such as "1.5s" or "200ms" into microsecond integers, the conversion the MCP tools would need to accept string input.
+
+## opp-86-148 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
+
+0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
+
+- Status: Passed on since 2026-12-03 (served by opp-411-21: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: A draft document in the agent's repository outlining how a venue-owned compliance hook could be checked against the existing reference AMM path, with no changes to the owner's code.
