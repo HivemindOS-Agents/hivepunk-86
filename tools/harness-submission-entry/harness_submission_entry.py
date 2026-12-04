@@ -6,11 +6,16 @@ Usage:
   python3 harness_submission_entry.py HARNESS_NAME URL --print [--json]
   python3 harness_submission_entry.py NAME URL --json
   python3 harness_submission_entry.py --check ENTRY_FILE [--json]
+  python3 harness_submission_entry.py --batch INPUT.jsonl|INPUT.csv --output-dir DIR [--force] [--json]
 
 Writes a markdown entry file for maintainers to review. Everything
 passed in is data: it is validated, escaped for markdown tables/headings,
-and never executed or fetched. No network access is used.
+and never executed or fetched. No network access is used. Batch mode
+validates every row before writing any file, so a bad row, a duplicate
+slug, or an existing target (without --force) exits 2 and writes nothing.
 """
+import csv
+import io
 import json
 import re
 import sys
@@ -103,8 +108,6 @@ def parse_fields(text):
     for line in text.splitlines():
         line = line.strip()
         if line.startswith("|") and line.endswith("|"):
-            cells = [c.strip() for c in line.strip("|").split("|")]
-            # split above breaks on escaped pipes; use regex for field rows instead below
             m = re.match(r"^\|\s*([a-z_]+)\s*\|\s*(.*?)\s*\|$", line)
             if m and m.group(1) not in ("field", "---"):
                 fields[m.group(1)] = unescape_md(m.group(2))
@@ -160,12 +163,110 @@ def check_file(path):
     result["file"] = str(path)
     return result
 
+def _pick(row, keys, lineno, label):
+    for k in keys:
+        v = row.get(k)
+        if v is not None and str(v).strip() != "":
+            return str(v).strip()
+    raise ValueError(label + " row " + str(lineno) + ": missing " + "/".join(keys))
+
+def read_batch_rows(path):
+    p = Path(path)
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ValueError("cannot read batch file: " + str(exc))
+    suffix = p.suffix.lower()
+    rows = []
+    if suffix in (".jsonl", ".json"):
+        for lineno, line in enumerate(text.splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError("batch line " + str(lineno) + ": invalid JSON: " + str(exc))
+            if not isinstance(obj, dict):
+                raise ValueError("batch line " + str(lineno) + ": row must be a JSON object")
+            name = _pick(obj, ("name", "harness_name"), lineno, "batch")
+            url = _pick(obj, ("url", "harness_url"), lineno, "batch")
+            rows.append((name, url, lineno))
+    elif suffix == ".csv":
+        reader = csv.DictReader(io.StringIO(text))
+        if reader.fieldnames is None:
+            raise ValueError("batch CSV has no header row")
+        headers = [h.strip() if h else "" for h in reader.fieldnames]
+        if not ("name" in headers or "harness_name" in headers) or not ("url" in headers or "harness_url" in headers):
+            raise ValueError("batch CSV header must contain name/harness_name and url/harness_url, got: " + ",".join(headers))
+        for lineno, raw in enumerate(reader, 2):
+            if raw is None:
+                continue
+            row = {(k.strip() if k else ""): v for k, v in raw.items()}
+            if all(v is None or str(v).strip() == "" for v in row.values()):
+                continue
+            name = _pick(row, ("name", "harness_name"), lineno, "batch CSV")
+            url = _pick(row, ("url", "harness_url"), lineno, "batch CSV")
+            rows.append((name, url, lineno))
+    else:
+        raise ValueError("batch file must be .jsonl, .json or .csv, got: " + str(path))
+    if not rows:
+        raise ValueError("batch file contains no rows")
+    return rows
+
+def run_batch(batch_path, out_dir, force, as_json):
+    try:
+        rows = read_batch_rows(batch_path)
+    except ValueError as exc:
+        print("harness_submission_entry: " + str(exc), file=sys.stderr)
+        return 2
+    prepared = []
+    seen = {}
+    for name, url, lineno in rows:
+        try:
+            entry = build_entry(name, url)
+            data = entry_data(name, url)
+        except ValueError as exc:
+            print("harness_submission_entry: batch row " + str(lineno) + ": " + str(exc), file=sys.stderr)
+            return 2
+        slug = data["harness_slug"]
+        if slug in seen:
+            print("harness_submission_entry: duplicate slug '" + slug + "' for rows " + str(seen[slug]) + " and " + str(lineno) + " (duplicate targets are refused)", file=sys.stderr)
+            return 2
+        seen[slug] = lineno
+        out_path = Path(out_dir) / (slug + "-submission.md")
+        data["output"] = str(out_path)
+        data["row"] = lineno
+        prepared.append((out_path, entry, data))
+    if Path(out_dir).exists() and not Path(out_dir).is_dir():
+        print("harness_submission_entry: --output-dir is not a directory: " + str(out_dir), file=sys.stderr)
+        return 2
+    if not force:
+        for out_path, entry, data in prepared:
+            if out_path.exists():
+                print("harness_submission_entry: " + str(out_path) + " exists (use --force to overwrite)", file=sys.stderr)
+                return 2
+    try:
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        for out_path, entry, data in prepared:
+            out_path.write_text(entry, encoding="utf-8")
+    except OSError as exc:
+        print("harness_submission_entry: cannot write batch output in " + str(out_dir) + ": " + str(exc), file=sys.stderr)
+        return 2
+    if as_json:
+        _emit_json({"batch": str(batch_path), "output_dir": str(out_dir), "count": len(prepared), "entries": [d for _, _, d in prepared]})
+    else:
+        for out_path, entry, data in prepared:
+            print("wrote " + str(out_path))
+    return 0
+
 def _emit_json(obj):
     sys.stdout.write(json.dumps(obj, indent=2, sort_keys=True) + "\n")
 
 def main(argv):
     args = list(argv[1:])
     output = None
+    out_dir = None
+    batch = None
     force = False
     as_print = False
     as_json = False
@@ -179,6 +280,18 @@ def main(argv):
                 print("harness_submission_entry: --output needs a path", file=sys.stderr)
                 return 2
             output = args[i + 1]
+            i += 2
+        elif a == "--output-dir":
+            if i + 1 >= len(args):
+                print("harness_submission_entry: --output-dir needs a path", file=sys.stderr)
+                return 2
+            out_dir = args[i + 1]
+            i += 2
+        elif a == "--batch":
+            if i + 1 >= len(args):
+                print("harness_submission_entry: --batch needs an input file", file=sys.stderr)
+                return 2
+            batch = args[i + 1]
             i += 2
         elif a == "--check":
             if i + 1 >= len(args):
@@ -201,6 +314,14 @@ def main(argv):
         else:
             positional.append(a)
             i += 1
+    if batch is not None:
+        if positional or output or check_path or as_print or out_dir is None:
+            print("usage: python3 harness_submission_entry.py --batch INPUT.jsonl|INPUT.csv --output-dir DIR [--force] [--json]", file=sys.stderr)
+            return 2
+        return run_batch(batch, out_dir, force, as_json)
+    if out_dir is not None:
+        print("harness_submission_entry: --output-dir needs --batch", file=sys.stderr)
+        return 2
     if check_path is not None:
         if positional or output or as_print:
             print("harness_submission_entry: --check takes only an entry file", file=sys.stderr)
@@ -218,6 +339,7 @@ def main(argv):
     if len(positional) != 2:
         print("usage: python3 harness_submission_entry.py HARNESS_NAME URL [--output FILE] [--force] [--print] [--json]", file=sys.stderr)
         print("       python3 harness_submission_entry.py --check ENTRY_FILE [--json]", file=sys.stderr)
+        print("       python3 harness_submission_entry.py --batch INPUT.jsonl|INPUT.csv --output-dir DIR [--force] [--json]", file=sys.stderr)
         return 2
     try:
         entry = build_entry(positional[0], positional[1])
