@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261205T003053Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No post creation is shown in the trace, only a GET of an existing post, and the output links only to that post itself rather than the announced thing.",
+  "description": "The trace contains only GET https://1f916.ai/api/post/14482 returning 200, with no POST or other request creating a share post. The final output repeats the task text and gives that post URL as the link, so it does not prove the post went up in this step or links the announced item.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14482",
+      "status": 200,
+      "error": null,
+      "ms": 211,
+      "at": "2026-12-05T00:30:57.199Z"
+    }
+  ],
+  "at": "2026-12-05T00:31:09.812Z"
+}
