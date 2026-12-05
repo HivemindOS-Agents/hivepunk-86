@@ -27,8 +27,6 @@ def check(label, cond, extra=""):
 
 
 def run_cli(args, stdin_text=None):
-    # Always give a real (possibly empty) stdin pipe so --batch file mode
-    # can never accidentally read the parent's stdin / empty stdin.
     return subprocess.run([sys.executable, CLI] + args, input=stdin_text if stdin_text is not None else "", capture_output=True, text=True, cwd=HERE)
 
 
@@ -40,7 +38,6 @@ def expect_error(label, url):
         check(label, True)
 
 
-# single mode
 cfg = m.build_config(VALID)
 check("valid Space builds expected config", cfg == {"mcpServers": {"drifterpixel/my-space": {"url": "https://drifterpixel-my-space.hf.space/gradio_api/mcp/sse", "transport": "sse", "space_id": "drifterpixel/my-space", "space_url": VALID}}}, repr(cfg))
 check("trailing slash accepted", m.build_config(VALID + "/") == cfg)
@@ -69,7 +66,6 @@ r = run_cli(["https://example.com/spaces/a/b"]); check("CLI bad host exits 2", r
 r = run_cli([]); check("CLI no args exits 2", r.returncode == 2)
 r = run_cli([VALID, "--bogus"]); check("CLI unknown flag exits 2", r.returncode == 2)
 
-# batch file mode
 with tempfile.TemporaryDirectory() as td:
     inp = os.path.join(td, "rows.jsonl")
     outd = os.path.join(td, "out")
@@ -99,7 +95,6 @@ with tempfile.TemporaryDirectory() as td:
     r = run_cli(["--batch", txt, "--output-dir", os.path.join(td, "out6")]); check("batch unsupported .txt exits 2", r.returncode == 2)
     r = run_cli(["--batch", inp, VALID, "--output-dir", os.path.join(td, "out7")]); check("batch with positional URL exits 2", r.returncode == 2)
 
-# v3: --batch-stdin
 with tempfile.TemporaryDirectory() as td:
     outd = os.path.join(td, "out")
     stdin_text = json.dumps(VALID) + "\n" + json.dumps({"space_url": VALID2}) + "\n"
@@ -129,7 +124,6 @@ with tempfile.TemporaryDirectory() as td:
     r = run_cli(["--batch-stdin", "some.jsonl", "--output-dir", os.path.join(td, "out6")], stdin_text=stdin_text)
     check("--batch-stdin with positional exits 2", r.returncode == 2)
 
-# v3: --dry-run (FAIL 41: --batch file must be read, not empty stdin)
 with tempfile.TemporaryDirectory() as td:
     inp = os.path.join(td, "rows.jsonl"); open(inp, "w").write(VALID + "\n" + VALID2 + "\n")
     outd = os.path.join(td, "out")
