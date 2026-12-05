@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-04T00:01:05.023Z",
+  "at": "2026-12-05T00:30:02.218Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,24 +41,52 @@
   ],
   "findings": [
     {
-      "id": "wd-86-D2-undelivered:build-tool",
+      "id": "wd-86-D2-undelivered:propose",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
-      "subject": "build-tool",
-      "detail": "Its repair of build-tool has 2 failed attempts, 0 of them after it was delivered.",
+      "subject": "propose",
+      "detail": "Its repair of propose has 2 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
-      "firstSeen": "2026-12-03T00:37:56.406Z"
+      "firstSeen": "2026-12-05T00:30:02.218Z"
     },
     {
-      "id": "wd-86-D2-repair:build-tool",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "build-tool",
-      "detail": "Its health reads ok while its repair of build-tool is ESCALATED and nothing closed it.",
-      "evidence": [],
-      "firstSeen": "2026-12-03T00:37:56.406Z"
+      "id": "wd-86-D8-prf-86-hf-space-mcp-config-f48de1b",
+      "check": "D8",
+      "name": "proof_unsynced",
+      "severity": "report",
+      "subject": "proofs/prf-86-hf-space-mcp-config-f48de1b.json",
+      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/proofs/prf-86-hf-space-mcp-config-f48de1b.json"
+      ],
+      "firstSeen": "2026-12-05T00:30:02.218Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-05T00:30:02.218Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-05T00:30:02.218Z"
     },
     {
       "id": "wd-86-D18-artifacts",
@@ -78,22 +106,31 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/runner: run `python3 self_test\".",
+      "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"py, browser rendering, live badge/SSE behaviour; left for owner/runner to run `python3 self_test\".",
       "evidence": [
-        "step 2026-12-02T01:04Z"
+        "step 2026-12-04T22:25Z",
+        "step 2026-12-04T20:20Z",
+        "step 2026-12-04T19:18Z",
+        "step 2026-12-04T18:15Z"
       ],
       "firstSeen": "2026-12-03T00:37:56.406Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index",
+      "id": "wd-86-D2-undelivered:build-tool",
+      "check": "D2",
+      "subject": "build-tool",
+      "firstSeen": "2026-12-03T00:37:56.406Z"
+    },
+    {
+      "id": "wd-86-D2-repair:build-tool",
+      "check": "D2",
+      "subject": "build-tool",
       "firstSeen": "2026-12-03T00:37:56.406Z"
     }
   ],
-  "said": "4 found",
+  "said": "6 found",
   "requests": 23,
-  "elapsedMs": 5615
+  "elapsedMs": 2673
 }
