@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261205T034047Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only GET user and GET repository calls, with no issue creation request, and the final output states the step was skipped because bee-scouts already had three new issues today.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 156,
+      "at": "2026-12-05T03:40:50.574Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 269,
+      "at": "2026-12-05T03:40:56.301Z"
+    }
+  ],
+  "at": "2026-12-05T03:41:01.953Z",
+  "compared": [],
+  "judgeRunId": "run-judge:86:own-proposal-20261205T034047Z:2026-12-05T03:41:01.953Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
