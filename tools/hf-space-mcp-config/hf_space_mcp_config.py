@@ -134,8 +134,11 @@ def parse_jsonl_text(text):
         except Exception as exc:
             # Accept a bare URL per line (e.g. a plain list of Space URLs
             # in a .jsonl file, as used by the --dry-run file tests).
+            # URL scheme/host are case-insensitive, so accept an
+            # uppercase scheme here; plan_batch still validates it
+            # (https-only, huggingface.co, /spaces/<owner>/<name>).
             # Anything else that is not valid JSON is still malformed.
-            if line.startswith("http://") or line.startswith("https://"):
+            if line.lower().startswith(("http://", "https://")):
                 obj = line
             else:
                 raise ValueError("row %d: malformed JSON (%s)" % (lineno, exc))
