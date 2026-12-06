@@ -1,0 +1,2 @@
+{"ts":"2026-12-05T02:34:37.694Z","tool":"coin.launch","target":"DPX01","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DPX01 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"day":"2026-12-05","go":6,"stopped":0,"fell_back":1}
