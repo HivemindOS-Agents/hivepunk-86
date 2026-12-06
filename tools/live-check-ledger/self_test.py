@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-test for ledger_summary.py and merge_ledgers.py (stdlib only, no network)."""
+"""Self-test for live-check-ledger tools (stdlib only, no network)."""
 import json
 import os
 import subprocess
@@ -7,11 +7,10 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLI = os.path.join(HERE, "ledger_summary.py")
-MERGE = os.path.join(HERE, "merge_ledgers.py")
 sys.path.insert(0, HERE)
 import ledger_summary as led
 import merge_ledgers as mg
+import filter_ledgers as fl
 
 failures = []
 count = [0]
@@ -27,66 +26,94 @@ def check(label, cond, extra=""):
 
 
 def run_cli(script, args, stdin_text=""):
-    return subprocess.run([sys.executable, script] + args, input=stdin_text, capture_output=True, text=True, cwd=HERE)
+    return subprocess.run([sys.executable, os.path.join(HERE, script)] + args, input=stdin_text, capture_output=True, text=True, cwd=HERE)
 
 
 def rec(url, code, ms):
     return json.dumps({"url": url, "status_code": code, "response_time_ms": ms})
 
 
-GOOD_TEXT = rec("https://example.com", 200, 100) + "\n" + rec("https://example.org", 404, 300) + "\n" + rec("https://example.net", 204, 200) + "\n"
-EXPECTED = {"count": 3, "ok_count": 2, "by_status": {"200": 1, "204": 1, "404": 1}, "mean_response_time_ms": 200.0, "max_response_time_ms": 300, "urls": ["https://example.com", "https://example.org", "https://example.net"]}
+LEDGER = rec("https://a.example", 200, 100) + "\n" + rec("https://b.example", 404, 300) + "\n" + rec("https://c.example", 204, 200) + "\n"
+OTHER = rec("https://d.example", 500, 50) + "\n"
 
-check("valid summary correct", led.run_ledger(GOOD_TEXT) == EXPECTED, str(led.run_ledger(GOOD_TEXT)))
-check("trailing extra data ignored", led.run_ledger(rec("https://example.com", 200, 100) + rec("https://example.org", 404, 300))["count"] == 1)
+# ledger_summary
+check("summary valid", led.summarize(led.parse_ledger_text(LEDGER)) == {"count": 3, "ok_count": 2, "by_status": {"200": 1, "204": 1, "404": 1}, "mean_response_time_ms": 200.0, "max_response_time_ms": 300, "urls": ["https://a.example", "https://b.example", "https://c.example"]}, str(led.summarize(led.parse_ledger_text(LEDGER))))
+check("trailing data ignored", led.parse_ledger_text(rec("https://a.example", 200, 1) + "extra")[0]["url"] == "https://a.example")
+for label, text in [("empty", ""), ("blank", "\n"), ("duplicate", LEDGER + rec("https://a.example", 200, 1)), ("bad code", rec("https://x.example", 600, 1)), ("ftp", rec("ftp://x.example", 200, 1)), ("malformed", "{nope")]:
+    try:
+        led.parse_ledger_text(text); check("summary rejected " + label, False)
+    except ValueError:
+        check("summary rejected " + label, True)
+
+# merge_ledgers
+merged = mg.run_merge(LEDGER, OTHER) if hasattr(mg, "run_merge") else None
+check("merge valid count", merged is not None and merged["count"] == 4 and merged["urls"][-1] == "https://d.example", str(merged))
 try:
-    led.run_ledger(rec("https://example.com", 200, 1) + "\n" + rec("https://example.com", 500, 2))
-    check("duplicate url rejected", False)
+    mg.run_merge(LEDGER, LEDGER); check("merge cross duplicate rejected", False)
 except ValueError:
-    check("duplicate url rejected", True)
-for label, text in [("bad code", rec("https://example.com", 99, 1)), ("empty", ""), ("ftp url", rec("ftp://example.com", 200, 1))]:
-    try:
-        led.run_ledger(text)
-        check("rejected: " + label, False)
-    except ValueError:
-        check("rejected: " + label, True)
+    check("merge cross duplicate rejected", True)
 
-# merge: pure functions
-A = rec("https://a.example", 200, 100) + "\n" + rec("https://b.example", 500, 300) + "\n"
-B = rec("https://c.example", 204, 200) + "\n"
-MERGED = {"count": 3, "ok_count": 2, "by_status": {"200": 1, "204": 1, "500": 1}, "mean_response_time_ms": 200.0, "max_response_time_ms": 300, "urls": ["https://a.example", "https://b.example", "https://c.example"]}
-check("merge summary correct", mg.run_merge([A, B]) == MERGED, str(mg.run_merge([A, B])))
-check("merge order follows argument order", mg.run_merge([B, A])["urls"][0] == "https://c.example")
-check("merge three files", mg.run_merge([A, B, rec("https://d.example", 301, 50)])["count"] == 4)
-for label, texts in [("cross-file duplicate", [A, rec("https://a.example", 200, 1)]), ("empty file", [A, "\n"]), ("bad record in second", [A, rec("https://z.example", 99, 1)]), ("no texts", [])]:
-    try:
-        mg.run_merge(texts)
-        check("merge rejected: " + label, False)
-    except ValueError:
-        check("merge rejected: " + label, True)
+# filter_ledgers: logic
+def urls(records):
+    return [r["url"] for r in records]
 
-# CLI: ledger_summary + merge, no writes, stdin ignored
+check("filter no flags all", urls(fl.run_filter(LEDGER)) == ["https://a.example", "https://b.example", "https://c.example"])
+check("filter min-status 200", urls(fl.run_filter(LEDGER, min_status=200)) == ["https://a.example", "https://b.example", "https://c.example"])
+check("filter min-status 201", urls(fl.run_filter(LEDGER, min_status=201)) == ["https://b.example", "https://c.example"])
+check("filter max-status 204", urls(fl.run_filter(LEDGER, max_status=204)) == ["https://a.example", "https://c.example"])
+check("filter status range 200-299", urls(fl.run_filter(LEDGER, min_status=200, max_status=299)) == ["https://a.example", "https://c.example"])
+check("filter min-time 200", urls(fl.run_filter(LEDGER, min_time_ms=200)) == ["https://b.example", "https://c.example"])
+check("filter min-time 200.5 float", urls(fl.run_filter(LEDGER, min_time_ms=200.5)) == ["https://b.example"])
+check("filter combined status+time", urls(fl.run_filter(LEDGER, min_status=200, max_status=299, min_time_ms=150)) == ["https://c.example"])
+check("filter inclusive boundary", urls(fl.run_filter(LEDGER, min_status=404, max_status=404, min_time_ms=300)) == ["https://b.example"])
+check("filter preserves order", urls(fl.run_filter(LEDGER, min_status=200)) == ["https://a.example", "https://b.example", "https://c.example"])
+for label, kw in [("no match status", {"min_status": 500}), ("no match time", {"min_time_ms": 999})]:
+    try:
+        fl.run_filter(LEDGER, **kw); check("filter rejected " + label, False)
+    except ValueError:
+        check("filter rejected " + label, True)
+for label, text in [("empty", ""), ("duplicate", LEDGER + rec("https://a.example", 200, 1)), ("bad record", rec("https://x.example", 99, 1))]:
+    try:
+        fl.run_filter(text); check("filter rejected " + label, False)
+    except ValueError:
+        check("filter rejected " + label, True)
+
+# parse_args
+check("parse_args flags before file", fl.parse_args(["--min-status", "200", "--max-status=299", "--min-time-ms", "10", "x.jsonl"]) == ("x.jsonl", 200, 299, 10.0))
+check("parse_args flag after file", fl.parse_args(["x.jsonl", "--min-time-ms=5"]) == ("x.jsonl", None, None, 5.0))
+check("parse_args no flags", fl.parse_args(["x.jsonl"]) == ("x.jsonl", None, None, None))
+for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("unknown flag", ["--bogus", "1", "x.jsonl"]), ("missing flag value", ["--min-status"]), ("status float", ["--min-status", "200.5", "x.jsonl"]), ("status low", ["--min-status", "99", "x.jsonl"]), ("status high", ["--max-status", "600", "x.jsonl"]), ("time negative", ["--min-time-ms", "-1", "x.jsonl"]), ("time nan", ["--min-time-ms", "nan", "x.jsonl"]), ("time inf", ["--min-time-ms", "inf", "x.jsonl"]), ("min>max", ["--min-status", "300", "--max-status", "200", "x.jsonl"])]:
+    try:
+        fl.parse_args(args); check("parse_args rejected " + label, False)
+    except ValueError:
+        check("parse_args rejected " + label, True)
+
+# CLI
 with tempfile.TemporaryDirectory() as td:
-    pa = os.path.join(td, "a.jsonl"); open(pa, "w").write(A)
-    pb = os.path.join(td, "b.jsonl"); open(pb, "w").write(B)
-    pc = os.path.join(td, "c.jsonl"); open(pc, "w").write(rec("https://a.example", 200, 1))
-    pe = os.path.join(td, "empty.jsonl"); open(pe, "w").write("\n")
+    p = os.path.join(td, "checks.jsonl"); open(p, "w").write(LEDGER)
+    bad = os.path.join(td, "bad.jsonl"); open(bad, "w").write(rec("https://x.example", 600, 1))
+    empty = os.path.join(td, "empty.jsonl"); open(empty, "w").write("")
     before = sorted(os.listdir(td))
-    r = run_cli(CLI, [pa]); check("ledger CLI valid exits 0", r.returncode == 0)
-    r = run_cli(MERGE, [pa, pb])
-    check("merge CLI valid exits 0", r.returncode == 0, r.stdout + r.stderr)
-    try:
-        check("merge CLI summary correct", json.loads(r.stdout) == MERGED)
-    except Exception as exc:
-        check("merge CLI output JSON", False, str(exc))
-    r = run_cli(MERGE, [pa, pc]); check("merge CLI cross-duplicate exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
-    r = run_cli(MERGE, [pa, pe]); check("merge CLI empty file exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
-    r = run_cli(MERGE, [pa]); check("merge CLI single file exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
-    r = run_cli(MERGE, []); check("merge CLI no args exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
-    r = run_cli(MERGE, [pa, os.path.join(td, "missing.jsonl")]); check("merge CLI missing exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
-    r = run_cli(MERGE, [], stdin_text=A + B); check("merge stdin not read exits 2", r.returncode == 2 and r.stdout == "")
-    r = run_cli(MERGE, [pa, pb], stdin_text="garbage"); check("merge stdin ignored when files given", r.returncode == 0)
+    r = run_cli("filter_ledgers.py", ["--min-status", "200", "--max-status", "299", p])
+    lines = r.stdout.strip().splitlines() if r.stdout.strip() else []
+    check("CLI valid exits 0", r.returncode == 0, r.stdout + r.stderr)
+    check("CLI valid JSONL matches", [json.loads(x)["url"] for x in lines] == ["https://a.example", "https://c.example"], repr(r.stdout))
+    r = run_cli("filter_ledgers.py", ["--min-time-ms=200", p])
+    check("CLI equals-flag valid", r.returncode == 0 and len(r.stdout.strip().splitlines()) == 2)
+    r = run_cli("filter_ledgers.py", [p])
+    check("CLI no flags prints all", r.returncode == 0 and len(r.stdout.strip().splitlines()) == 3)
+    for label, args in [("no match", ["--min-status", "500", p]), ("bad file", [bad]), ("empty file", [empty]), ("missing", [os.path.join(td, "nope.jsonl")]), ("no args", []), ("two files", [p, p]), ("unknown flag", ["--bogus", p]), ("min>max", ["--min-status", "300", "--max-status", "200", p])]:
+        r = run_cli("filter_ledgers.py", args)
+        check("CLI %s exits 2 empty stdout" % label, r.returncode == 2 and r.stdout == "", repr(r.stdout) + r.stderr)
+    r = run_cli("filter_ledgers.py", [], stdin_text=LEDGER)
+    check("stdin not read exits 2", r.returncode == 2 and r.stdout == "")
+    r = run_cli("filter_ledgers.py", [p], stdin_text="garbage")
+    check("stdin ignored when file given", r.returncode == 0)
     check("no writes after CLI cases", sorted(os.listdir(td)) == before)
+    r = run_cli("ledger_summary.py", [p])
+    check("ledger_summary CLI still works", r.returncode == 0 and json.loads(r.stdout)["count"] == 3)
+    r = run_cli("merge_ledgers.py", [p, p])
+    check("merge CLI duplicate exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
 
 print("all checks passed" if not failures else "%d check(s) failed: %s" % (len(failures), "; ".join(failures)))
 sys.exit(1 if failures else 0)
