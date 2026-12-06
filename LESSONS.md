@@ -47,6 +47,7 @@ Candidates waiting: 1 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/live-check-ledger/ (its self-test) · cause: TypeError: run_merge() takes 1 positional argument but 2 were given · closed 2026-12-06 18:11 UTC by base-check 39e79518540da03aab99cdf5d03e704d512c08a1 · source: record-v1 repair rp-86-t-live-check-ledger
 - Repaired its pay-outside play · cause: No vetted service was used or paid, and the report does not name the services compared or the checked-list result for x402.freeq.one. · closed 2026-12-06 09:51 UTC by judge own-outside-20261206T095107Z · source: record-v1 repair rp-86-s-pay-outside
 - Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-06 02:37 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:223 · source: record-v1 repair rp-86-s-build-tool
 - Repaired its research play · cause: the thinking call failed · closed 2026-12-04 16:11 UTC by judge research-20791:1393e853-8b1c-4bd7-b3ff-5006e8464c63:207:1796400618157:093f4c03-26af-435d-99b0-561df3795929 · source: record-v1 repair rp-86-s-research
