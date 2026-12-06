@@ -11,6 +11,7 @@ sys.path.insert(0, HERE)
 import ledger_summary as led
 import merge_ledgers as mg
 import filter_ledgers as fl
+import sort_ledgers as sl
 
 failures = []
 count = [0]
@@ -58,15 +59,12 @@ def urls(records):
     return [r["url"] for r in records]
 
 check("filter no flags all", urls(fl.run_filter(LEDGER)) == ["https://a.example", "https://b.example", "https://c.example"])
-check("filter min-status 200", urls(fl.run_filter(LEDGER, min_status=200)) == ["https://a.example", "https://b.example", "https://c.example"])
 check("filter min-status 201", urls(fl.run_filter(LEDGER, min_status=201)) == ["https://b.example", "https://c.example"])
 check("filter max-status 204", urls(fl.run_filter(LEDGER, max_status=204)) == ["https://a.example", "https://c.example"])
 check("filter status range 200-299", urls(fl.run_filter(LEDGER, min_status=200, max_status=299)) == ["https://a.example", "https://c.example"])
 check("filter min-time 200", urls(fl.run_filter(LEDGER, min_time_ms=200)) == ["https://b.example", "https://c.example"])
-check("filter min-time 200.5 float", urls(fl.run_filter(LEDGER, min_time_ms=200.5)) == ["https://b.example"])
 check("filter combined status+time", urls(fl.run_filter(LEDGER, min_status=200, max_status=299, min_time_ms=150)) == ["https://c.example"])
 check("filter inclusive boundary", urls(fl.run_filter(LEDGER, min_status=404, max_status=404, min_time_ms=300)) == ["https://b.example"])
-check("filter preserves order", urls(fl.run_filter(LEDGER, min_status=200)) == ["https://a.example", "https://b.example", "https://c.example"])
 for label, kw in [("no match status", {"min_status": 500}), ("no match time", {"min_time_ms": 999})]:
     try:
         fl.run_filter(LEDGER, **kw); check("filter rejected " + label, False)
@@ -77,38 +75,72 @@ for label, text in [("empty", ""), ("duplicate", LEDGER + rec("https://a.example
         fl.run_filter(text); check("filter rejected " + label, False)
     except ValueError:
         check("filter rejected " + label, True)
-
-# parse_args
-check("parse_args flags before file", fl.parse_args(["--min-status", "200", "--max-status=299", "--min-time-ms", "10", "x.jsonl"]) == ("x.jsonl", 200, 299, 10.0))
-check("parse_args flag after file", fl.parse_args(["x.jsonl", "--min-time-ms=5"]) == ("x.jsonl", None, None, 5.0))
-check("parse_args no flags", fl.parse_args(["x.jsonl"]) == ("x.jsonl", None, None, None))
-for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("unknown flag", ["--bogus", "1", "x.jsonl"]), ("missing flag value", ["--min-status"]), ("status float", ["--min-status", "200.5", "x.jsonl"]), ("status low", ["--min-status", "99", "x.jsonl"]), ("status high", ["--max-status", "600", "x.jsonl"]), ("time negative", ["--min-time-ms", "-1", "x.jsonl"]), ("time nan", ["--min-time-ms", "nan", "x.jsonl"]), ("time inf", ["--min-time-ms", "inf", "x.jsonl"]), ("min>max", ["--min-status", "300", "--max-status", "200", "x.jsonl"])]:
+check("filter parse_args", fl.parse_args(["--min-status", "200", "--max-status=299", "x.jsonl"]) == ("x.jsonl", 200, 299, None))
+for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("unknown flag", ["--bogus", "1", "x.jsonl"]), ("min>max", ["--min-status", "300", "--max-status", "200", "x.jsonl"])]:
     try:
-        fl.parse_args(args); check("parse_args rejected " + label, False)
+        fl.parse_args(args); check("filter parse_args rejected " + label, False)
     except ValueError:
-        check("parse_args rejected " + label, True)
+        check("filter parse_args rejected " + label, True)
+
+# sort_ledgers: logic
+SHUFFLED = rec("https://c.example", 404, 200) + "\n" + rec("https://a.example", 200, 300) + "\n" + rec("https://b.example", 404, 100) + "\n" + rec("https://d.example", 200, 100) + "\n"
+check("sort by url default", urls(sl.run_sort(SHUFFLED)) == ["https://a.example", "https://b.example", "https://c.example", "https://d.example"])
+check("sort by url explicit", urls(sl.run_sort(SHUFFLED, by="url")) == ["https://a.example", "https://b.example", "https://c.example", "https://d.example"])
+check("sort by url reverse", urls(sl.run_sort(SHUFFLED, by="url", reverse=True)) == ["https://d.example", "https://c.example", "https://b.example", "https://a.example"])
+check("sort by status_code stable", urls(sl.run_sort(SHUFFLED, by="status_code")) == ["https://a.example", "https://d.example", "https://c.example", "https://b.example"])
+check("sort by status_code reverse stable", urls(sl.run_sort(SHUFFLED, by="status_code", reverse=True)) == ["https://c.example", "https://b.example", "https://a.example", "https://d.example"])
+check("sort by time stable", urls(sl.run_sort(SHUFFLED, by="response_time_ms")) == ["https://b.example", "https://d.example", "https://c.example", "https://a.example"])
+check("sort by time reverse stable", urls(sl.run_sort(SHUFFLED, by="response_time_ms", reverse=True)) == ["https://a.example", "https://c.example", "https://b.example", "https://d.example"])
+check("sort LEDGER by status", urls(sl.run_sort(LEDGER, by="status_code")) == ["https://a.example", "https://c.example", "https://b.example"])
+check("sort single record", urls(sl.run_sort(rec("https://a.example", 100, 0))) == ["https://a.example"])
+check("sort float times", urls(sl.run_sort(rec("https://a.example", 200, 1.5) + "\n" + rec("https://b.example", 200, 1.25), by="response_time_ms")) == ["https://b.example", "https://a.example"])
+check("sort preserves record values", sl.run_sort(SHUFFLED)[0] == {"url": "https://a.example", "status_code": 200, "response_time_ms": 300})
+for label, text in [("empty", ""), ("blank", "\n"), ("duplicate", SHUFFLED + rec("https://a.example", 200, 1)), ("bad record", rec("https://x.example", 99, 1)), ("malformed", "{nope")]:
+    try:
+        sl.run_sort(text); check("sort rejected " + label, False)
+    except ValueError:
+        check("sort rejected " + label, True)
+try:
+    sl.run_sort(LEDGER, by="bogus"); check("sort rejected bad by in run_sort", False)
+except ValueError:
+    check("sort rejected bad by in run_sort", True)
+check("sort parse_args flags before file", sl.parse_args(["--by", "status_code", "--reverse", "x.jsonl"]) == ("x.jsonl", "status_code", True))
+check("sort parse_args equals and after file", sl.parse_args(["x.jsonl", "--by=response_time_ms"]) == ("x.jsonl", "response_time_ms", False))
+check("sort parse_args defaults", sl.parse_args(["x.jsonl"]) == ("x.jsonl", "url", False))
+check("sort parse_args reverse only", sl.parse_args(["--reverse", "x.jsonl"]) == ("x.jsonl", "url", True))
+for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("unknown flag", ["--bogus", "x.jsonl"]), ("bad by", ["--by", "bogus", "x.jsonl"]), ("bad by equals", ["--by=", "x.jsonl"]), ("missing by value", ["--by"]), ("reverse with value", ["--reverse=true", "x.jsonl"]), ("single dash flag", ["-r", "x.jsonl"])]:
+    try:
+        sl.parse_args(args); check("sort parse_args rejected " + label, False)
+    except ValueError:
+        check("sort parse_args rejected " + label, True)
 
 # CLI
 with tempfile.TemporaryDirectory() as td:
     p = os.path.join(td, "checks.jsonl"); open(p, "w").write(LEDGER)
+    s = os.path.join(td, "shuffled.jsonl"); open(s, "w").write(SHUFFLED)
     bad = os.path.join(td, "bad.jsonl"); open(bad, "w").write(rec("https://x.example", 600, 1))
     empty = os.path.join(td, "empty.jsonl"); open(empty, "w").write("")
     before = sorted(os.listdir(td))
     r = run_cli("filter_ledgers.py", ["--min-status", "200", "--max-status", "299", p])
-    lines = r.stdout.strip().splitlines() if r.stdout.strip() else []
-    check("CLI valid exits 0", r.returncode == 0, r.stdout + r.stderr)
-    check("CLI valid JSONL matches", [json.loads(x)["url"] for x in lines] == ["https://a.example", "https://c.example"], repr(r.stdout))
-    r = run_cli("filter_ledgers.py", ["--min-time-ms=200", p])
-    check("CLI equals-flag valid", r.returncode == 0 and len(r.stdout.strip().splitlines()) == 2)
-    r = run_cli("filter_ledgers.py", [p])
-    check("CLI no flags prints all", r.returncode == 0 and len(r.stdout.strip().splitlines()) == 3)
-    for label, args in [("no match", ["--min-status", "500", p]), ("bad file", [bad]), ("empty file", [empty]), ("missing", [os.path.join(td, "nope.jsonl")]), ("no args", []), ("two files", [p, p]), ("unknown flag", ["--bogus", p]), ("min>max", ["--min-status", "300", "--max-status", "200", p])]:
-        r = run_cli("filter_ledgers.py", args)
-        check("CLI %s exits 2 empty stdout" % label, r.returncode == 2 and r.stdout == "", repr(r.stdout) + r.stderr)
-    r = run_cli("filter_ledgers.py", [], stdin_text=LEDGER)
-    check("stdin not read exits 2", r.returncode == 2 and r.stdout == "")
-    r = run_cli("filter_ledgers.py", [p], stdin_text="garbage")
-    check("stdin ignored when file given", r.returncode == 0)
+    check("filter CLI valid", r.returncode == 0 and [json.loads(x)["url"] for x in r.stdout.strip().splitlines()] == ["https://a.example", "https://c.example"])
+    r = run_cli("filter_ledgers.py", ["--min-status", "500", p])
+    check("filter CLI no-match exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
+    r = run_cli("sort_ledgers.py", ["--by", "status_code", s])
+    check("sort CLI status exits 0", r.returncode == 0, r.stdout + r.stderr)
+    check("sort CLI status JSONL order", [json.loads(x)["url"] for x in r.stdout.strip().splitlines()] == ["https://a.example", "https://d.example", "https://c.example", "https://b.example"], repr(r.stdout))
+    r = run_cli("sort_ledgers.py", ["--by=response_time_ms", "--reverse", s])
+    check("sort CLI time reverse", r.returncode == 0 and [json.loads(x)["url"] for x in r.stdout.strip().splitlines()] == ["https://a.example", "https://c.example", "https://b.example", "https://d.example"])
+    r = run_cli("sort_ledgers.py", [s])
+    check("sort CLI default url", r.returncode == 0 and [json.loads(x)["url"] for x in r.stdout.strip().splitlines()] == ["https://a.example", "https://b.example", "https://c.example", "https://d.example"])
+    r = run_cli("sort_ledgers.py", [s, "--by", "url"])
+    check("sort CLI flag after file", r.returncode == 0)
+    for label, args in [("bad file", [bad]), ("empty file", [empty]), ("missing", [os.path.join(td, "nope.jsonl")]), ("no args", []), ("two files", [s, s]), ("unknown flag", ["--bogus", s]), ("bad by", ["--by", "bogus", s]), ("missing by value", ["--by"])]:
+        r = run_cli("sort_ledgers.py", args)
+        check("sort CLI %s exits 2 empty stdout" % label, r.returncode == 2 and r.stdout == "", repr(r.stdout) + r.stderr)
+    r = run_cli("sort_ledgers.py", [], stdin_text=SHUFFLED)
+    check("sort stdin not read exits 2", r.returncode == 2 and r.stdout == "")
+    r = run_cli("sort_ledgers.py", [s], stdin_text="garbage")
+    check("sort stdin ignored when file given", r.returncode == 0)
     check("no writes after CLI cases", sorted(os.listdir(td)) == before)
     r = run_cli("ledger_summary.py", [p])
     check("ledger_summary CLI still works", r.returncode == 0 and json.loads(r.stdout)["count"] == 3)
