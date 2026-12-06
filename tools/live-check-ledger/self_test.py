@@ -12,6 +12,7 @@ import ledger_summary as led
 import merge_ledgers as mg
 import filter_ledgers as fl
 import sort_ledgers as sl
+import aggregate_ledgers as ag
 
 failures = []
 count = [0]
@@ -114,6 +115,27 @@ for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("un
     except ValueError:
         check("sort parse_args rejected " + label, True)
 
+# aggregate_ledgers: logic
+check("aggregate LEDGER", ag.run_aggregate(LEDGER) == {"count": 3, "by_status": {"200": 1, "204": 1, "404": 1}, "mean_response_time_ms": 200.0, "median_response_time_ms": 200, "min_response_time_ms": 100, "max_response_time_ms": 300}, str(ag.run_aggregate(LEDGER)))
+EVEN = rec("https://a.example", 200, 100) + "\n" + rec("https://b.example", 200, 300) + "\n"
+check("aggregate even median", ag.run_aggregate(EVEN) == {"count": 2, "by_status": {"200": 2}, "mean_response_time_ms": 200.0, "median_response_time_ms": 200.0, "min_response_time_ms": 100, "max_response_time_ms": 300}, str(ag.run_aggregate(EVEN)))
+check("aggregate even odd-sum median", ag.run_aggregate(rec("https://a.example", 200, 1) + "\n" + rec("https://b.example", 200, 2))["median_response_time_ms"] == 1.5)
+check("aggregate single", ag.run_aggregate(rec("https://a.example", 100, 0)) == {"count": 1, "by_status": {"100": 1}, "mean_response_time_ms": 0.0, "median_response_time_ms": 0, "min_response_time_ms": 0, "max_response_time_ms": 0})
+check("aggregate float times", ag.run_aggregate(rec("https://a.example", 200, 1.5) + "\n" + rec("https://b.example", 200, 1.25)) == {"count": 2, "by_status": {"200": 2}, "mean_response_time_ms": 1.375, "median_response_time_ms": 1.375, "min_response_time_ms": 1.25, "max_response_time_ms": 1.5})
+check("aggregate by_status ordering", list(ag.run_aggregate(SHUFFLED)["by_status"].keys()) == ["200", "404"] and ag.run_aggregate(SHUFFLED)["by_status"] == {"200": 2, "404": 2})
+check("aggregate shuffled stats", ag.run_aggregate(SHUFFLED)["median_response_time_ms"] == 150.0 and ag.run_aggregate(SHUFFLED)["mean_response_time_ms"] == 175.0 and ag.run_aggregate(SHUFFLED)["min_response_time_ms"] == 100 and ag.run_aggregate(SHUFFLED)["max_response_time_ms"] == 300)
+for label, text in [("empty", ""), ("blank", "\n"), ("duplicate", LEDGER + rec("https://a.example", 200, 1)), ("bad record", rec("https://x.example", 99, 1)), ("malformed", "{nope"), ("negative time", rec("https://x.example", 200, -1))]:
+    try:
+        ag.run_aggregate(text); check("aggregate rejected " + label, False)
+    except ValueError:
+        check("aggregate rejected " + label, True)
+check("aggregate parse_args", ag.parse_args(["x.jsonl"]) == "x.jsonl")
+for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("unknown flag", ["--bogus", "x.jsonl"]), ("invalid flag", ["--by", "url", "x.jsonl"]), ("single dash", ["-"])]:
+    try:
+        ag.parse_args(args); check("aggregate parse_args rejected " + label, False)
+    except ValueError:
+        check("aggregate parse_args rejected " + label, True)
+
 # CLI
 with tempfile.TemporaryDirectory() as td:
     p = os.path.join(td, "checks.jsonl"); open(p, "w").write(LEDGER)
@@ -121,6 +143,17 @@ with tempfile.TemporaryDirectory() as td:
     bad = os.path.join(td, "bad.jsonl"); open(bad, "w").write(rec("https://x.example", 600, 1))
     empty = os.path.join(td, "empty.jsonl"); open(empty, "w").write("")
     before = sorted(os.listdir(td))
+    r = run_cli("aggregate_ledgers.py", [p])
+    check("aggregate CLI valid", r.returncode == 0 and json.loads(r.stdout) == {"count": 3, "by_status": {"200": 1, "204": 1, "404": 1}, "mean_response_time_ms": 200.0, "median_response_time_ms": 200, "min_response_time_ms": 100, "max_response_time_ms": 300}, r.stdout + r.stderr)
+    r = run_cli("aggregate_ledgers.py", [s])
+    check("aggregate CLI shuffled median", r.returncode == 0 and json.loads(r.stdout)["median_response_time_ms"] == 150.0)
+    for label, args in [("bad file", [bad]), ("empty file", [empty]), ("missing", [os.path.join(td, "nope.jsonl")]), ("no args", []), ("two files", [p, p]), ("unknown flag", ["--bogus", p]), ("invalid flag", ["--by", "url", p])]:
+        r = run_cli("aggregate_ledgers.py", args)
+        check("aggregate CLI %s exits 2 empty stdout" % label, r.returncode == 2 and r.stdout == "", repr(r.stdout) + r.stderr)
+    r = run_cli("aggregate_ledgers.py", [], stdin_text=LEDGER)
+    check("aggregate stdin not read exits 2", r.returncode == 2 and r.stdout == "")
+    r = run_cli("aggregate_ledgers.py", [p], stdin_text="garbage")
+    check("aggregate stdin ignored when file given", r.returncode == 0)
     r = run_cli("filter_ledgers.py", ["--min-status", "200", "--max-status", "299", p])
     check("filter CLI valid", r.returncode == 0 and [json.loads(x)["url"] for x in r.stdout.strip().splitlines()] == ["https://a.example", "https://c.example"])
     r = run_cli("filter_ledgers.py", ["--min-status", "500", p])
