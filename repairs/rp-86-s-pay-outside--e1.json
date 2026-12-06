@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-s-pay-outside",
+  "episode": 1,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261206T074616Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "No vetted service was used or paid, and the report does not name the services compared or the checked-list result for x402.freeq.one.",
+    "hash": "no vetted service was used or paid, and the report does not name the services compared or the checked-list result for x#freeq.one.",
+    "laterCauses": [],
+    "hashes": [
+      "no vetted service was used or paid, and the report does not name the services compared or the checked-list result for x#freeq.one."
+    ]
+  },
+  "openedAt": "2026-12-06T07:46:24.414Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261206T095107Z.judgement.json"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a pay-outside step ended done (own-outside-20261206T095107Z); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261206T095107Z.judgement.json)",
+    "at": "2026-12-06T09:51:34.168Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-13T09:51:34.168Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+}
