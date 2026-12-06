@@ -40,6 +40,7 @@ Candidates waiting: 1 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-06 02:37 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:223 · source: record-v1 repair rp-86-s-build-tool
 - Repaired its research play · cause: the thinking call failed · closed 2026-12-04 16:11 UTC by judge research-20791:1393e853-8b1c-4bd7-b3ff-5006e8464c63:207:1796400618157:093f4c03-26af-435d-99b0-561df3795929 · source: record-v1 repair rp-86-s-research
 - Repaired tools/run-and-record/ (its self-test) · cause: FAIL verify: stored record differs from a fresh run · closed 2026-11-18 00:35 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44208969610 · source: record-v1 repair rp-86-t-run-and-record
 - Repaired tools/issue-triage-selftest-check/ (its self-test) · cause: FAIL 5d. malformed stdout holds only rows with valid URL and folder -- stdout: '[]\n' · closed 2026-11-13 17:57 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43477893047 · source: record-v1 repair rp-86-t-issue-triage-selftest-check
