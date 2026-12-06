@@ -28,7 +28,7 @@ A CLI that generates MCP client config from a Hugging Face Space URL, with batch
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-1815-built-hf-space-mcp-config-cli-generating-mcp-client-config-f.md) [2](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-2020-added-validated-batch-jsonl-csv-mode-to-hf-space-mcp-config-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-2122-wrapped-hf-space-mcp-config-as-static-app-shelf-page-with-sa.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-1815-built-hf-space-mcp-config-cli-generating-mcp-client-config-f.md) [2](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-2020-added-validated-batch-jsonl-csv-mode-to-hf-space-mcp-config-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-2225-not-committed-by-the-host-readme-md-one-step-s-files-are-at-.md)
 
 ### run-and-record
 
@@ -38,7 +38,6 @@ A tool that executes one command and emits a fenced, verifiable markdown run rec
 - Shipped: 2026-11-16
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-1439-added-batch-jsonl-csv-mode-with-duplicate-overwrite-refusal-.md)
 
 ### harness-submission-entry
 
