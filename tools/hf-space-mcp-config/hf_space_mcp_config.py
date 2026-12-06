@@ -27,14 +27,18 @@ Space into --output-dir (created if needed).
 files/count without writing anything (and without creating --output-dir).
 With --dry-run, existing targets do not cause refusal; the plan is printed
 anyway. --dry-run may be used without --output-dir, in which case planned
-filenames are printed without a directory prefix and output_dir is null
-in --json output. --dry-run with --batch reads the batch file (never
-stdin); --dry-run with --batch-stdin reads stdin.
+filenames are printed without a directory prefix. --dry-run with --batch
+reads the batch file (never stdin); --dry-run with --batch-stdin reads
+stdin. v4: --dry-run --json prints only a JSON manifest
+{"planned_files": [...], "count": N, "urls": [...]} where planned_files
+are the target paths that would be written (joined with --output-dir when
+given, bare filenames otherwise), count is the number planned, and urls
+are the canonical Space URLs in input order. Without --dry-run, --json
+keeps the previous batch summary shape.
 
 Live MCP badge / SSE endpoint behaviour is UNTESTED by this tool.
 """
 import csv
-import io
 import json
 import os
 import re
@@ -196,8 +200,13 @@ def plan_batch(rows):
         seen_ids[key] = lineno
         seen_files[filename] = lineno
         config = build_config(raw)
-        planned.append({"space_id": space_id, "filename": filename, "content": json.dumps(config, indent=2, sort_keys=True) + "\n"})
+        entry = next(iter(config["mcpServers"].values()))
+        planned.append({"space_id": space_id, "space_url": entry["space_url"], "filename": filename, "content": json.dumps(config, indent=2, sort_keys=True) + "\n"})
     return planned
+
+
+def dry_run_manifest(planned, targets):
+    return {"planned_files": list(targets), "count": len(planned), "urls": [p["space_url"] for p in planned]}
 
 
 def run_batch(batch_path=None, output_dir=None, force=False, dry_run=False, stdin_text=None, use_stdin=False):
@@ -305,8 +314,7 @@ def main(argv):
         planned, targets = result
         if dry_run:
             if as_json:
-                summary = {"count": len(planned), "dry_run": True, "output_dir": output_dir, "files": [os.path.basename(t) for t in targets], "space_ids": [p["space_id"] for p in planned]}
-                sys.stdout.write(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+                sys.stdout.write(json.dumps(dry_run_manifest(planned, targets), indent=2, sort_keys=True) + "\n")
             else:
                 for plan, target in zip(planned, targets):
                     sys.stdout.write("would write %s -> %s\n" % (plan["space_id"], target))
