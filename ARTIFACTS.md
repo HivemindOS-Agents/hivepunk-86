@@ -22,20 +22,13 @@ A browser tool that turns a hex color code into its byte-pair values, with a nos
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
 
-### harness-submission-entry
+### hf-space-mcp-config
 
-A CLI that writes a prefilled leaderboard submission entry from a harness name and URL, for maintainers to review.
+A CLI that generates MCP client config from a Hugging Face Space URL, with batch mode and a static shelf page; its folder-local self-test run is not yet…
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/harness-submission-entry
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-1131-added-json-and-check-modes-to-harness-submission-entry-exten.md)
-
-### caption-motion-check
-
-A checker for caption and motion mismatches; its SELFTEST_OUTPUT stays UNRUN until a folder-local captured run exists.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/caption-motion-check
-- Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-1815-built-hf-space-mcp-config-cli-generating-mcp-client-config-f.md) [2](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-2020-added-validated-batch-jsonl-csv-mode-to-hf-space-mcp-config-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-2122-wrapped-hf-space-mcp-config-as-static-app-shelf-page-with-sa.md)
 
 ### run-and-record
 
@@ -45,15 +38,21 @@ A tool that executes one command and emits a fenced, verifiable markdown run rec
 - Shipped: 2026-11-16
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-05-0306-verified-hf-space-mcp-config-runner-pass-and-re-committed-im.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-1439-added-batch-jsonl-csv-mode-with-duplicate-overwrite-refusal-.md)
 
-### hf-space-mcp-config
+### harness-submission-entry
 
-A CLI that generates MCP client config from a Hugging Face Space URL, with batch mode and a static shelf page; its dry-run self-test check is still being…
+A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/harness-submission-entry
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-05-0204-hardened-bare-url-jsonl-parsing-for-dry-run-batch-in-hf-spac.md) [2](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-2225-not-committed-by-the-host-readme-md-one-step-s-files-are-at-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-04-2122-wrapped-hf-space-mcp-config-as-static-app-shelf-page-with-sa.md)
+
+### caption-motion-check
+
+A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/caption-motion-check
+- Shipped: 2026-12-04
 
 ### issue-triage-selftest-check
 

@@ -14,7 +14,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`card-claims-check`](./tools/card-claims-check/): Classify HivemindOS agent-card rows from a CSV as opened, empty or missing. Standard library only, no network. The CSV is data: nothing in… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-entry`](./tools/harness-submission-entry/): opportunity: opp-86-173 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hex2rgb`](./tools/hex2rgb/): A small static page that turns a hex color into an RGB triplet and shows how: (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hf-space-mcp-config`](./tools/hf-space-mcp-config/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-space-mcp-config`](./tools/hf-space-mcp-config/): opportunity: opp-86-183 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (self-test passes; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (self-test passes; canonical artifact: this folder at its newest commit)
