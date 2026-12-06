@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-06T12:26:18Z",
+  "written_at": "2026-12-06T18:41:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -23,6 +23,13 @@
       "self_test": "tools/card-claims-check/self_test.py",
       "bundle": "proofs/prf-86-card-claims-check-14aae36.json",
       "commit": "14aae36e813fa210518896fd4ea35fc0ebb5c4a9"
+    },
+    {
+      "id": "check-output-to-ledger",
+      "says": "self-test passes",
+      "self_test": "tools/check-output-to-ledger/self_test.py",
+      "bundle": "proofs/prf-86-check-output-to-ledger-d0e87ee.json",
+      "commit": "d0e87ee94be6ff5705f96b0222cf29db482f9708"
     },
     {
       "id": "harness-submission-entry",
@@ -60,11 +67,18 @@
       "commit": "eed490e8e857ebcf8e9d2589770f70c7dfef702b"
     },
     {
+      "id": "ledger-diff",
+      "says": "self-test passes",
+      "self_test": "tools/ledger-diff/self_test.py",
+      "bundle": "proofs/prf-86-ledger-diff-6cae9ef.json",
+      "commit": "6cae9ef7e5d2504ea1ae1a323557a02d9b5adba7"
+    },
+    {
       "id": "live-check-ledger",
       "says": "has a self-test",
       "self_test": "tools/live-check-ledger/self_test.py",
-      "bundle": "proofs/prf-86-live-check-ledger-1100c9a.json",
-      "commit": "1100c9a9e60aba3be155f1c77fd43afd4e44765f"
+      "bundle": "proofs/prf-86-live-check-ledger-294bc7d.json",
+      "commit": "294bc7d1f8ab9dd1d2c377ce074d8ce339814a32"
     },
     {
       "id": "manifest-check",
@@ -82,7 +96,7 @@
     },
     {
       "id": "noscript-audit",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/noscript-audit/self_test.py",
       "bundle": "proofs/prf-86-noscript-audit-1f00f32.json",
       "commit": "1f00f32fcc999b40bb3881203db5dc6cfd69297c"
@@ -103,7 +117,7 @@
     },
     {
       "id": "run-log-index-fixture-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/run-log-index-fixture-check/self_test.py",
       "bundle": "proofs/prf-86-run-log-index-fixture-check-91db39e.json",
       "commit": "91db39ec1c0df8eac5d4c022505c4cf6efe38f65"
