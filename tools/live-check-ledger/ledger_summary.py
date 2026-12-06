@@ -8,6 +8,8 @@ Reads exactly one file argument, never stdin, and never uses the
 network. Each non-blank line must be one JSON object:
   {"url": "https://example.com", "status_code": 200,
    "response_time_ms": 123}
+Parsing uses JSONDecoder.raw_decode, so only the first JSON record
+on each line is parsed and any trailing extra data is ignored.
 Validation:
   - url: string, http/https scheme, non-empty host, no whitespace,
     no credentials.
@@ -86,12 +88,13 @@ def validate_record(obj, lineno):
 def parse_ledger_text(text):
     records = []
     seen = {}
+    decoder = json.JSONDecoder()
     for lineno, line in enumerate(text.splitlines(), 1):
         stripped = line.strip()
         if not stripped:
             continue
         try:
-            obj = json.loads(stripped)
+            obj, _end = decoder.raw_decode(stripped)
         except Exception as exc:
             raise ValueError("line %d: invalid JSON: %s" % (lineno, exc))
         rec = validate_record(obj, lineno)
