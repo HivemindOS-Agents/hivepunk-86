@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-06T00:00:22Z",
+  "written_at": "2026-12-06T06:12:46Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,7 +33,7 @@
     },
     {
       "id": "hex2rgb",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hex2rgb/self_test.py",
       "bundle": "proofs/prf-86-hex2rgb-d17dd02.json",
       "commit": "d17dd020b289e758a8632b70dc7e96d289b87474"
@@ -42,8 +42,8 @@
       "id": "hf-space-mcp-config",
       "says": "self-test passes",
       "self_test": "tools/hf-space-mcp-config/self_test.py",
-      "bundle": "proofs/prf-86-hf-space-mcp-config-5f504ce.json",
-      "commit": "5f504ce50d3f9db4885b5403b65cbe1deef3a660"
+      "bundle": "proofs/prf-86-hf-space-mcp-config-3555af4.json",
+      "commit": "3555af47ad544840c54a3dc0d4ac6a700e82219b"
     },
     {
       "id": "issue-triage",
@@ -58,6 +58,13 @@
       "self_test": "tools/issue-triage-selftest-check/self_test.py",
       "bundle": "proofs/prf-86-issue-triage-selftest-check-eed490e.json",
       "commit": "eed490e8e857ebcf8e9d2589770f70c7dfef702b"
+    },
+    {
+      "id": "manifest-check",
+      "says": "self-test passes",
+      "self_test": "tools/manifest-check/self_test.py",
+      "bundle": "proofs/prf-86-manifest-check-3113a74.json",
+      "commit": "3113a74a667e9f598bb85a29aee2fb2caedc0187"
     },
     {
       "id": "noscript-audit",
@@ -93,6 +100,13 @@
       "self_test": "tools/self-test-run-index/self_test.py",
       "bundle": "proofs/prf-86-self-test-run-index-9fcdf9e.json",
       "commit": "9fcdf9e7fa3dffb84d9aa56e5f3a21e990aac9f1"
+    },
+    {
+      "id": "space-urls-to-manifest",
+      "says": "self-test passes",
+      "self_test": "tools/space-urls-to-manifest/self_test.py",
+      "bundle": "proofs/prf-86-space-urls-to-manifest-ddacfb2.json",
+      "commit": "ddacfb2ae733d7592710d93e9e593061b7a7f7d7"
     }
   ],
   "abilities": [
