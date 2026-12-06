@@ -4,9 +4,10 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 ## Failures
 
-Where each of these 1 went, one place each: host_cause 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: host_cause 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Added --batch-stdin and --dry-run to hf-space-mcp-config with… · 2026-12-04 22:25 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config · sha 0a509108 · lesson Lbec6cd75 · causeHash c7dabc76d · state settled · applied 3 · worked 3 · recurred 0 · Went to: host_cause
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. v4: --dry-run --json now prints {planned_files,count,urls}… · 2026-12-06 00:02 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config · sha 3fef35b7 · lesson L4845cc17 · causeHash c554028df · state active · applied 0 · worked 0 · recurred 0 · Went to: host_cause
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Added --batch-stdin and --dry-run to hf-space-mcp-config with… · 2026-12-04 22:25 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config · sha 0a509108 · lesson Lbec6cd75 · causeHash c7dabc76d · state settled · applied 4 · worked 4 · recurred 0 · Went to: host_cause
 
 ## Gotchas (what sites did)
 
@@ -30,7 +31,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 
 ## Repairs closed
 
-- Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-04 23:28 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:214 · source: record-v1 repair rp-86-s-build-tool
 - Repaired its research play · cause: the thinking call failed · closed 2026-12-04 16:11 UTC by judge research-20791:1393e853-8b1c-4bd7-b3ff-5006e8464c63:207:1796400618157:093f4c03-26af-435d-99b0-561df3795929 · source: record-v1 repair rp-86-s-research
 - Repaired tools/run-and-record/ (its self-test) · cause: FAIL verify: stored record differs from a fresh run · closed 2026-11-18 00:35 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44208969610 · source: record-v1 repair rp-86-t-run-and-record
 - Repaired tools/issue-triage-selftest-check/ (its self-test) · cause: FAIL 5d. malformed stdout holds only rows with valid URL and folder -- stdout: '[]\n' · closed 2026-11-13 17:57 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43477893047 · source: record-v1 repair rp-86-t-issue-triage-selftest-check
