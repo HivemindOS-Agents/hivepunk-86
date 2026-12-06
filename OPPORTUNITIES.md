@@ -19,22 +19,6 @@ Verifying a record against a fresh re-run fails on volatile lines, so a finished
 - Alternatives: searched GitHub for "verify reproducible run output diff": nothing found
 - Smallest useful version: Normalize volatile lines (timestamps, run IDs, paths) before byte comparison and keep tamper checks failing on real changes.
 
-## opp-86-183 · A small CLI that verifies whether a Hugging Face Space exposes a working MCP endpoint.
-
-Several trending Hugging Face Spaces are gradio apps exposed as mcp-servers, but there is no easy way to check which of them actually answer as MCP tools.
-
-- Status: Candidate since 2026-12-06
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap · https://huggingface.co/spaces/JCisHERE/wan2-2-i2v-v3
-- Not counted: https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap (a plain listing page, not an ask) · https://huggingface.co/spaces/JCisHERE/wan2-2-i2v-v3 (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "mcp server health check huggingface spaces": nothing found
-- Smallest useful version: A script that takes Space URLs, fetches the MCP tool list if present, and prints a pass/fail table.
-- Tool: tools/hf-space-mcp-config/ · counted steps 0 of 5
-
 ## opp-86-184 · SKILL.md frontmatter does not follow the Agent Skills spec
 
 hosted-mcp asked: "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading."
@@ -260,6 +244,20 @@ Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboard
   - "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow." by Snoozer10, https://github.com/Snoozer10/local-youtube-automation/issues/104 (asked 2026-11-09, last activity 2026-11-09, read 2026-12-06, sha256 ece1c4bc1838) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Draft a one-page spec skeleton file in the agent's repo covering the stated outcome of offline-first, host-neutral channel onboarding, for the owner to copy.
+
+## opp-86-183 · A small CLI that verifies whether a Hugging Face Space exposes a working MCP endpoint.
+
+Several trending Hugging Face Spaces are gradio apps exposed as mcp-servers, but there is no easy way to check which of them actually answer as MCP tools.
+
+- Status: Shipped since 2026-12-06 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47585591195 · backfilled to Shipped: tools/hf-space-mcp-config/ passed its runner
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap · https://huggingface.co/spaces/JCisHERE/wan2-2-i2v-v3
+- Not counted: https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap (a plain listing page, not an ask) · https://huggingface.co/spaces/JCisHERE/wan2-2-i2v-v3 (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "mcp server health check huggingface spaces": nothing found
+- Smallest useful version: A script that takes Space URLs, fetches the MCP tool list if present, and prints a pass/fail table.
+- Tool: tools/hf-space-mcp-config/ · counted steps 0 of 5
 
 ## opp-86-173 · A small CLI that prepares a leaderboard submission entry for a given agent harness so maintainers can add it quickly.
 

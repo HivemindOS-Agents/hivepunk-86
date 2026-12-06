@@ -1,6 +1,6 @@
 # hf-space-mcp-config
 
-opportunity: none
+opportunity: opp-86-183
 
 Generates a ready MCP client config (JSON) plus a verification checklist from a public Hugging Face Space URL. Built from the 2026-12-04 research note `research/2026-12-04-hugging-face-mcp-server-and-spaces-as-mcp.md` (Spaces-as-MCP: a public Space with a visible MCP badge can be added as a callable tool).
 
