@@ -59,6 +59,7 @@ try:
     m.parse_jsonl_text("{not json}\n"); check("malformed JSON still rejected", False)
 except ValueError:
     check("malformed JSON still rejected", True)
+check("dry_run_manifest shape", m.dry_run_manifest(m.plan_batch([(1, VALID), (2, VALID2)]), ["out/a.mcp.json", "out/b.mcp.json"]) == {"planned_files": ["out/a.mcp.json", "out/b.mcp.json"], "count": 2, "urls": [VALID, VALID2]})
 
 r = run_cli([VALID]); check("CLI valid exits 0 with JSON", r.returncode == 0 and '"mcpServers"' in r.stdout, r.stderr)
 r = run_cli([VALID, "--json"]); check("CLI --json prints only JSON", r.returncode == 0 and json.loads(r.stdout) == cfg)
@@ -130,26 +131,50 @@ with tempfile.TemporaryDirectory() as td:
     r = run_cli(["--batch", inp, "--output-dir", outd, "--dry-run"])
     check("--dry-run (file) exits 0, prints plan, writes nothing", r.returncode == 0 and "would write" in r.stdout and "2" in r.stdout and not os.path.exists(outd), r.stdout + r.stderr)
     r = run_cli(["--batch", inp, "--output-dir", outd, "--dry-run", "--json"])
-    s = json.loads(r.stdout) if r.returncode == 0 else {}
-    check("--dry-run --json summary has dry_run/count/files", r.returncode == 0 and s.get("dry_run") is True and s.get("count") == 2 and len(s.get("files", [])) == 2 and not os.path.exists(outd), r.stdout + r.stderr)
+    try:
+        s = json.loads(r.stdout)
+    except Exception:
+        s = {}
+    exp_files = [os.path.join(outd, "drifterpixel-my-space.mcp.json"), os.path.join(outd, "alice-other-space.mcp.json")]
+    check("--dry-run --json prints only {planned_files,count,urls} manifest", r.returncode == 0 and set(s.keys()) == {"planned_files", "count", "urls"} and s.get("planned_files") == exp_files and s.get("count") == 2 and s.get("urls") == [VALID, VALID2] and "would write" not in r.stdout and not os.path.exists(outd), r.stdout + r.stderr)
     r = run_cli(["--batch", inp, "--dry-run", "--json"])
-    s = json.loads(r.stdout) if r.returncode == 0 else {}
-    check("--dry-run without --output-dir works, output_dir null", r.returncode == 0 and s.get("output_dir") is None and s.get("count") == 2, r.stdout + r.stderr)
+    try:
+        s = json.loads(r.stdout)
+    except Exception:
+        s = {}
+    check("--dry-run --json without --output-dir: bare filenames in planned_files", r.returncode == 0 and s.get("planned_files") == ["drifterpixel-my-space.mcp.json", "alice-other-space.mcp.json"] and s.get("count") == 2 and s.get("urls") == [VALID, VALID2], r.stdout + r.stderr)
+    r = run_cli(["--batch-stdin", "--output-dir", outd, "--dry-run", "--json"], stdin_text=VALID + "\n" + VALID2 + "\n")
+    try:
+        s = json.loads(r.stdout)
+    except Exception:
+        s = {}
+    check("--dry-run --json (--batch-stdin) manifest, writes nothing", r.returncode == 0 and s.get("count") == 2 and s.get("urls") == [VALID, VALID2] and s.get("planned_files") == exp_files and not os.path.exists(outd), r.stdout + r.stderr)
+    r = run_cli(["--batch-stdin", "--dry-run", "--json"], stdin_text=VALID + "\n")
+    try:
+        s = json.loads(r.stdout)
+    except Exception:
+        s = {}
+    check("--dry-run --json (--batch-stdin, no output-dir) count 1", r.returncode == 0 and s.get("count") == 1 and s.get("urls") == [VALID] and s.get("planned_files") == ["drifterpixel-my-space.mcp.json"], r.stdout + r.stderr)
     outd2 = os.path.join(td, "out2")
     r = run_cli(["--batch-stdin", "--output-dir", outd2, "--dry-run"], stdin_text=VALID + "\n" + VALID2 + "\n")
     check("--dry-run (--batch-stdin) exits 0 writes nothing", r.returncode == 0 and "would write" in r.stdout and not os.path.exists(outd2), r.stdout + r.stderr)
-    r = run_cli(["--batch-stdin", "--dry-run", "--json"], stdin_text=VALID + "\n")
-    check("--dry-run (--batch-stdin, no output-dir) exits 0", r.returncode == 0 and json.loads(r.stdout)["count"] == 1, r.stdout + r.stderr)
     bad = os.path.join(td, "bad.jsonl"); open(bad, "w").write(VALID + "\nhttps://example.com/spaces/a/b\n")
-    r = run_cli(["--batch", bad, "--output-dir", os.path.join(td, "out3"), "--dry-run"])
-    check("--dry-run validates: bad row exits 2 writes nothing", r.returncode == 2 and not os.path.exists(os.path.join(td, "out3")))
-    r = run_cli(["--batch-stdin", "--output-dir", os.path.join(td, "out4"), "--dry-run"], stdin_text=VALID + "\nhttps://example.com/spaces/a/b\n")
-    check("--dry-run (stdin) bad row exits 2 writes nothing", r.returncode == 2 and not os.path.exists(os.path.join(td, "out4")))
+    r = run_cli(["--batch", bad, "--output-dir", os.path.join(td, "out3"), "--dry-run", "--json"])
+    check("--dry-run --json validates: bad row exits 2, no stdout, writes nothing", r.returncode == 2 and r.stdout == "" and not os.path.exists(os.path.join(td, "out3")), r.stdout + r.stderr)
+    r = run_cli(["--batch-stdin", "--output-dir", os.path.join(td, "out4"), "--dry-run", "--json"], stdin_text=VALID + "\nhttps://example.com/spaces/a/b\n")
+    check("--dry-run --json (stdin) bad row exits 2 writes nothing", r.returncode == 2 and r.stdout == "" and not os.path.exists(os.path.join(td, "out4")))
+    dupj = os.path.join(td, "dup.jsonl"); open(dupj, "w").write(VALID + "\nhttps://huggingface.co/spaces/DRIFTERPIXEL/MY-SPACE\n")
+    r = run_cli(["--batch", dupj, "--output-dir", os.path.join(td, "outdup"), "--dry-run", "--json"])
+    check("--dry-run --json duplicate exits 2 writes nothing", r.returncode == 2 and r.stdout == "" and not os.path.exists(os.path.join(td, "outdup")))
     r = run_cli(["--batch", inp, "--output-dir", outd, "--dry-run", "--force"])
     check("--dry-run with --force exits 2", r.returncode == 2)
     os.makedirs(outd); keep = os.path.join(outd, "drifterpixel-my-space.mcp.json"); open(keep, "w").write("ORIGINAL")
-    r = run_cli(["--batch", inp, "--output-dir", outd, "--dry-run"])
-    check("--dry-run over existing files exits 0 and leaves them untouched", r.returncode == 0 and open(keep).read() == "ORIGINAL", r.stdout + r.stderr)
+    r = run_cli(["--batch", inp, "--output-dir", outd, "--dry-run", "--json"])
+    try:
+        s = json.loads(r.stdout)
+    except Exception:
+        s = {}
+    check("--dry-run --json over existing files exits 0 and leaves them untouched", r.returncode == 0 and s.get("count") == 2 and open(keep).read() == "ORIGINAL", r.stdout + r.stderr)
     r = run_cli(["--batch", inp, "--output-dir", outd])
     check("non-dry-run still refuses existing after dry-run", r.returncode == 2 and open(keep).read() == "ORIGINAL")
 
