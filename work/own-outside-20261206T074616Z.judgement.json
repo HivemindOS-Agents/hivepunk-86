@@ -1,0 +1,94 @@
+{
+  "step": "own-outside-20261206T074616Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service was used or paid, and the report does not name the services compared or the checked-list result for x402.freeq.one.",
+  "description": "The agent searched Coinbase x402 Bazaar and fetched services/checked.json, but its final output states nothing was paid and only mentions horizonpulse.dev as unchecked, without reporting a comparison of services or a fit under the spending cap.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g4497bf68",
+      "host": "horizonpulse.dev",
+      "observed": "POST /api/x402-check/seller",
+      "result": "402: Payment required",
+      "evidence": "t4"
+    },
+    {
+      "id": "g2b8cf817",
+      "host": "api.cdp.coinbase.com",
+      "observed": "GET /platform/v2/x402/discovery/search",
+      "result": "429: rate limit",
+      "evidence": "t5"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "retryAfter": null
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 670,
+      "at": "2026-12-06T07:46:16.022Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 55,
+      "at": "2026-12-06T07:46:16.692Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 714,
+      "at": "2026-12-06T07:46:20.678Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "horizonpulse.dev",
+      "path": "/api/x402-check/seller",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://horizonpulse.dev/api/x402-check/seller\",\"description\":\"Pre-pay check of one x402 seller: unpaid 402 probes of the routes in its /",
+      "ms": 183,
+      "at": "2026-12-06T07:46:21.405Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 429,
+      "error": null,
+      "ms": 54,
+      "at": "2026-12-06T07:46:21.588Z"
+    }
+  ],
+  "at": "2026-12-06T07:46:28.980Z"
+}
