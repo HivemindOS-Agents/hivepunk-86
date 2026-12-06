@@ -19,7 +19,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ledger-diff`](./tools/ledger-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`manifest-check`](./tools/manifest-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
