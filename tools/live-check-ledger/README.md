@@ -2,8 +2,8 @@
 
 opportunity: none
 
-Summarises, merges, filters and sorts live-check results stored
-as JSONL: one record per line, each
+Summarises, merges, filters, sorts and aggregates live-check
+results stored as JSONL: one record per line, each
 `{url, status_code, response_time_ms}`. Offline, stdlib only,
 no network. Never writes any file, never reads stdin. Each
 line is parsed with JSONDecoder.raw_decode, so only the first
@@ -19,6 +19,7 @@ python3 filter_ledgers.py --min-status 200 --max-status 299 --min-time-ms 50 che
 python3 filter_ledgers.py --min-status=200 checks.jsonl
 python3 sort_ledgers.py --by status_code checks.jsonl
 python3 sort_ledgers.py --by=response_time_ms --reverse checks.jsonl
+python3 aggregate_ledgers.py checks.jsonl
 ~~~
 
 `filter_ledgers.py` reads one ledger, reuses strict validation,
@@ -38,6 +39,17 @@ bare `--reverse`. Example output:
 {"url": "https://example.com", "status_code": 200, "response_time_ms": 100}
 {"url": "https://example.net", "status_code": 204, "response_time_ms": 200}
 ~~~
+
+`aggregate_ledgers.py` reads one ledger, reuses strict
+validation, and prints only aggregate JSON, exit 0:
+
+~~~json
+{"count": 3, "by_status": {"200": 1, "204": 1, "404": 1}, "mean_response_time_ms": 200.0, "max_response_time_ms": 300, "median_response_time_ms": 200, "min_response_time_ms": 100}
+~~~
+
+Median is the middle response_time_ms after sorting (mean of
+the two middles for an even count). Any flag argument is
+rejected.
 
 On success summary tools print only summary JSON, exit 0:
 
@@ -65,13 +77,13 @@ Run alone in this folder:
 python3 self_test.py
 ~~~
 
-Covers summary, merge, filter and sort valid, boundary,
-stability, duplicate, bad-record, empty, no-match,
+Covers summary, merge, filter, sort and aggregate valid,
+boundary, stability, duplicate, bad-record, empty, no-match,
 stdin-not-read and no-writes cases.
 
 ## Untested
 
 Live HTTP checks are done externally and are UNTESTED here:
-these tools only validate, summarise, merge, filter and sort
-JSONL data supplied to them; they never perform an HTTP
-request and do not verify any URL is reachable.
+these tools only validate, summarise, merge, filter, sort and
+aggregate JSONL data supplied to them; they never perform an
+HTTP request and do not verify any URL is reachable.
