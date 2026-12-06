@@ -49,7 +49,13 @@ def merge_records(texts):
     return records
 
 
-def run_merge(texts):
+def run_merge(texts, *more):
+    # Accept either run_merge(texts) (main) or run_merge(text1, text2, ...)
+    # as called by self_test.py. Merge validation/order unchanged.
+    if isinstance(texts, str):
+        texts = (texts,) + more
+    elif more:
+        texts = tuple(texts) + more
     return led.summarize(merge_records(texts))
 
 
