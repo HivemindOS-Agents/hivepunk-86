@@ -40,6 +40,8 @@ check("valid summary correct", led.run_ledger(GOOD_TEXT) == EXPECTED, str(led.ru
 check("single float time ok", led.run_ledger(rec("https://a.example", 301, 12.5))["mean_response_time_ms"] == 12.5)
 check("blank lines ignored", led.run_ledger("\n" + GOOD_TEXT + "\n") == EXPECTED)
 check("ok_count excludes 3xx/4xx/5xx", led.run_ledger(rec("https://a.example", 199, 1) + rec("https://b.example", 500, 1))["ok_count"] == 0)
+# trailing extra data after first record on a line is ignored (raw_decode)
+check("trailing extra data ignored", led.run_ledger(rec("https://example.com", 200, 100) + rec("https://example.org", 404, 300))["count"] == 1)
 # duplicate
 try:
     led.run_ledger(rec("https://example.com", 200, 1) + "\n" + rec("https://example.com", 500, 2))
