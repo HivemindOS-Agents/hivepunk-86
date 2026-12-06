@@ -2,12 +2,11 @@
 
 - tool: tools/live-check-ledger/
 - opportunity: none (its own work)
-- started: 2026-12-06 14:02 UTC
+- started: 2026-12-06 17:08 UTC
 - done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …
-- step: 1 of 3
-- open: no
+- step: 1 of 1
+- open: yes
 
 Written by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.
 
-- 2026-12-06 14:02 UTC · status: building · changed: ledger_summary.py, merge_ledgers.py, self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
-- 2026-12-06 15:04 UTC · status: released · changed: none · next: moved to tools/check-output-to-ledger/ · eta: 0 check-ins · spent: not read
+- 2026-12-06 17:08 UTC · status: building · changed: GOAL.md, filter_ledgers.py, self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
