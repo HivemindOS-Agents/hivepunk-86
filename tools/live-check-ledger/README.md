@@ -5,7 +5,9 @@ opportunity: none
 Summarises live-check results stored as JSONL: one record per
 line, each `{url, status_code, response_time_ms}`. Offline,
 stdlib only, no network. Never writes any file, never reads
-stdin.
+stdin. Each line is parsed with JSONDecoder.raw_decode, so only
+the first JSON record on a line is used and trailing extra
+data after it is ignored.
 
 ## Usage
 
@@ -37,8 +39,8 @@ Run alone in this folder:
 python3 self_test.py
 ~~~
 
-Covers valid, duplicate, bad-record, empty, stdin-not-read and
-no-writes cases.
+Covers valid, trailing-extra-data, duplicate, bad-record, empty,
+stdin-not-read and no-writes cases.
 
 ## Untested
 
