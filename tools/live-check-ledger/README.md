@@ -2,19 +2,20 @@
 
 opportunity: none
 
-Summarises, merges, filters, sorts, aggregates and validates
-live-check results stored as JSONL: one record per line, each
-`{url, status_code, response_time_ms}`. Offline, stdlib only,
-no network. Never writes any file, never reads stdin. Each
-line is parsed with JSONDecoder.raw_decode, so only the first
-JSON record on a line is used and trailing extra data after
-it is ignored.
+Summarises, merges, filters, sorts, aggregates, validates and
+diffs live-check results stored as JSONL: one record per line,
+each `{url, status_code, response_time_ms}`. Offline, stdlib
+only, no network. Never writes any file, never reads stdin.
+Each line is parsed with JSONDecoder.raw_decode, so only the
+first JSON record on a line is used and trailing extra data
+after it is ignored.
 
 ## Usage
 
 ~~~sh
 python3 ledger_summary.py checks.jsonl
 python3 validate_ledger.py checks.jsonl
+python3 diff_ledger.py before.jsonl after.jsonl
 python3 merge_ledgers.py checks-1.jsonl checks-2.jsonl
 python3 filter_ledgers.py --min-status 200 --max-status 299 --min-time-ms 50 checks.jsonl
 python3 sort_ledgers.py --by status_code checks.jsonl
@@ -24,6 +25,24 @@ python3 aggregate_ledgers.py checks.jsonl
 python3 aggregate_ledgers.py --format json checks.jsonl
 python3 aggregate_ledgers.py --format=jsonl checks.jsonl
 ~~~
+
+`diff_ledger.py` reads two ledgers and compares them by url.
+Both must validate under the same strict rules as the other
+tools. On success it prints only the diff JSON, exit 0:
+
+~~~json
+{"added": ["https://new.example"], "removed": ["https://gone.example"], "changed": [{"url": "https://shift.example", "from": {"status_code": 200, "response_time_ms": 100}, "to": {"status_code": 500, "response_time_ms": 100}}], "unchanged_count": 1}
+~~~
+
+`added` lists urls only in the second file (second-file order),
+`removed` urls only in the first file (first-file order),
+`changed` lists urls in both files whose status_code or
+response_time_ms differ (first-file order) with before/after
+values, and `unchanged_count` counts urls in both files with
+identical status and time. On any bad input (malformed JSON,
+bad record, duplicate url, empty file, missing file, wrong
+argument count) it prints the reason to stderr, prints nothing
+to stdout, writes nothing, exits 2.
 
 `validate_ledger.py` reads one ledger and checks every line:
 it must parse and have exactly the required fields under the
@@ -93,14 +112,15 @@ nothing, exits 2.
 python3 self_test.py
 ~~~
 
-Covers summary, validate, merge, filter, sort, aggregate and
---format json/jsonl valid, boundary, stability, duplicate,
-bad-record, bad-format, empty, no-match, stdin-not-read and
-no-writes cases.
+Covers summary, validate, diff, merge, filter, sort, aggregate
+and --format json/jsonl valid, boundary, stability, ordering,
+duplicate, bad-record, bad-format, empty, no-match,
+stdin-not-read and no-writes cases.
 
 ## Untested
 
 Live HTTP checks are done externally and are UNTESTED here:
 these tools only validate, summarise, merge, filter, sort,
-aggregate and validate JSONL data supplied to them; they never
-perform an HTTP request and do not verify any URL is reachable.
+aggregate, validate and diff JSONL data supplied to them; they
+never perform an HTTP request and do not verify any URL is
+reachable.
