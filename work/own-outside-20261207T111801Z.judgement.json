@@ -1,0 +1,132 @@
+{
+  "step": "own-outside-20261207T111801Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent checked x402.freeq.one against the checked list, completed the seller payment check, and successfully used the website_status_check service for $0.002, under the $1/call and $0.62 caps, with a 200 response.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g9f953577",
+      "host": "x402.freeq.one",
+      "observed": "POST /tools/website_status_check",
+      "result": "402: Payment required",
+      "evidence": "t4",
+      "recoveryThatWorked": "t10 POST /tools/website_status_check -> 200 after payment check t8"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 647,
+      "at": "2026-12-07T11:18:01.972Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 55,
+      "at": "2026-12-07T11:18:02.619Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 182,
+      "at": "2026-12-07T11:18:10.378Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "x402.freeq.one",
+      "path": "/tools/website_status_check",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://x402.freeq.one/tools/website_status_check\",\"description\":\"Website Status Check: Website status check by direct fetch: final URL a",
+      "ms": 96,
+      "at": "2026-12-07T11:18:10.560Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 270,
+      "at": "2026-12-07T11:18:10.656Z"
+    },
+    {
+      "id": "t6",
+      "method": "POST",
+      "host": "tolca.tonbot.ca",
+      "path": "/v1/payment-check",
+      "status": 402,
+      "error": "{}",
+      "ms": 72,
+      "at": "2026-12-07T11:18:10.926Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 100,
+      "at": "2026-12-07T11:18:17.587Z"
+    },
+    {
+      "id": "t8",
+      "method": "POST",
+      "host": "tolca.tonbot.ca",
+      "path": "/v1/payment-check",
+      "status": 200,
+      "error": null,
+      "ms": 940,
+      "at": "2026-12-07T11:18:17.687Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 94,
+      "at": "2026-12-07T11:18:18.627Z"
+    },
+    {
+      "id": "t10",
+      "method": "POST",
+      "host": "x402.freeq.one",
+      "path": "/tools/website_status_check",
+      "status": 200,
+      "error": null,
+      "ms": 5034,
+      "at": "2026-12-07T11:18:18.721Z"
+    }
+  ],
+  "at": "2026-12-07T11:18:35.252Z"
+}
