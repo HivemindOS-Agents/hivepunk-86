@@ -16,6 +16,7 @@ after it is ignored.
 python3 ledger_summary.py checks.jsonl
 python3 validate_ledger.py checks.jsonl
 python3 diff_ledger.py before.jsonl after.jsonl
+python3 merge_ledger.py checks-1.jsonl checks-2.jsonl
 python3 merge_ledgers.py checks-1.jsonl checks-2.jsonl
 python3 filter_ledgers.py --min-status 200 --max-status 299 --min-time-ms 50 checks.jsonl
 python3 sort_ledgers.py --by status_code checks.jsonl
@@ -25,6 +26,28 @@ python3 aggregate_ledgers.py checks.jsonl
 python3 aggregate_ledgers.py --format json checks.jsonl
 python3 aggregate_ledgers.py --format=jsonl checks.jsonl
 ~~~
+
+`merge_ledger.py` reads two or more ledgers and merges them by
+url keeping the last record: files are processed in argument
+order and lines in file order, so a later record for a url
+overwrites an earlier one. Each file must validate on its own
+under the same strict rules as the other tools (a url repeated
+within one file is invalid; a url repeated across files is the
+merge case). Merged urls keep first-appearance order. On
+success it prints only the summary JSON, exit 0:
+
+~~~json
+{"count": 4, "ok_count": 2, "by_status": {"200": 1, "204": 1, "404": 1, "500": 1}, "mean_response_time_ms": 200.0, "max_response_time_ms": 300, "urls": ["https://example.com", "https://example.org", "https://example.net", "https://example.io"]}
+~~~
+
+This is the same summary shape as `ledger_summary.py` applied
+to the merged records. On any bad input (fewer than two files,
+malformed JSON, bad record, duplicate url within a file, empty
+file, missing file, flag-like argument) it prints the reason to
+stderr, prints nothing to stdout, writes nothing, exits 2.
+Note: `merge_ledgers.py` (plural) is the older merger that
+rejects cross-file duplicates; `merge_ledger.py` is the
+last-wins merger.
 
 `diff_ledger.py` reads two ledgers and compares them by url.
 Both must validate under the same strict rules as the other
@@ -112,10 +135,10 @@ nothing, exits 2.
 python3 self_test.py
 ~~~
 
-Covers summary, validate, diff, merge, filter, sort, aggregate
-and --format json/jsonl valid, boundary, stability, ordering,
-duplicate, bad-record, bad-format, empty, no-match,
-stdin-not-read and no-writes cases.
+Covers summary, validate, diff, merge_ledger, merge, filter,
+sort, aggregate and --format json/jsonl valid, boundary,
+stability, ordering, last-wins, duplicate, bad-record,
+bad-format, empty, no-match, stdin-not-read and no-writes cases.
 
 ## Untested
 
