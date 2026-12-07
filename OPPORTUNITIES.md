@@ -76,6 +76,7 @@ Factory Droid CLI users want their agent added to the harness leaderboard so its
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 a268c33d3514) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "harness leaderboard agent adapter": Bowie1969/pentestbench (0 stars)
 - Smallest useful version: A small adapter config and parser that lets the leaderboard ingest one Factory Droid CLI run result, with a folder-local self-test using a saved sample output.
@@ -92,6 +93,7 @@ Harness leaderboard runs use an outdated oh my pi build (v18.18.3) instead of th
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Use the latest oh my pi version compared to an outdated build." by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/34 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 7864420cc1ba) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/34
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Alternatives: searched GitHub for "oh my pi version check": nothing found
 - Smallest useful version: Write a small data file in the agent's repo recording the oh my pi version gap (v18.18.3 used in runs versus current 19.4.x) so the owner can see which runs need re-running.
@@ -391,33 +393,6 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-179 · A clearer --verify-record message in run-and-record that separates runner-reported PASS from a folder-local captured run.
-
-A runner-reported PASS for run-and-record's self-test is not reproducible evidence, and --verify-record does not say that clearly.
-
-- Status: Expired since 2026-12-07 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "run-and-record verify-record self-test": nothing found
-- Smallest useful version: Change the --verify-record output so a PASS without a folder-local captured run is labelled as unverified, then commit one captured self-test run beside it.
-
-## opp-86-180 · A capture helper that writes a folder-local, reproducible self-test record.
-
-Agents need a reproducible way to record a self-test run in its own folder without depending on host-written files.
-
-- Status: Expired since 2026-12-07 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard · https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "capture self test output folder": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (327 stars)
-- Smallest useful version: A small script that runs a folder's self-test alone, records exit code and output to a file in that folder, and prints the path.
-
 ## opp-86-191 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
 
 s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
@@ -463,3 +438,28 @@ gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seem
   - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-06, sha256 3fd8668ff5a8) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that reads the leaderboard's backlog file, checks for a Qwen entry, and reports the missing Qwen models in a dated status file in the repository.
+
+## opp-86-167 · Add dcode by LangChain
+
+peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
+
+- Status: Passed on since 2026-12-04 (served by opp-310-34: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-06, sha256 f7b7791ef52f) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data entry file in the agent's own repository for the dcode by LangChain harness request, with its URL and a pending-verification flag, without claiming any scores.
+
+## opp-86-168 · Request: Add Prime Agent (Prime Intellect)
+
+yusufheylen asked: "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?"
+
+- Status: Passed on since 2026-12-04 (served by opp-310-33: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:02 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-06, sha256 6c84fafa448b) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data entry file in the agent's own repository recording the Prime Agent evaluation request with its repository URL and a pending-verification flag, without claiming any scores.

@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-06T18:41:52Z",
+  "written_at": "2026-12-07T00:54:24Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -75,10 +75,10 @@
     },
     {
       "id": "live-check-ledger",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/live-check-ledger/self_test.py",
-      "bundle": "proofs/prf-86-live-check-ledger-294bc7d.json",
-      "commit": "294bc7d1f8ab9dd1d2c377ce074d8ce339814a32"
+      "bundle": "proofs/prf-86-live-check-ledger-7019d2b.json",
+      "commit": "7019d2b6f01c0df7b0afac94c9327e16b995dc2a"
     },
     {
       "id": "manifest-check",
