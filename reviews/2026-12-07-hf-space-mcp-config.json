@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "86",
+  "at": "2026-12-07T06:00:21.119Z",
+  "artifact": "hf-space-mcp-config",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-07 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-86/contents/tools/hf-space-mcp-config?ref=main). Its self-test passed in the runner's run (proof proofs/prf-86-hf-space-mcp-config-3555af4.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-86-hf-space-mcp-config-3555af4.json",
+  "outsideSignal": null
+}
