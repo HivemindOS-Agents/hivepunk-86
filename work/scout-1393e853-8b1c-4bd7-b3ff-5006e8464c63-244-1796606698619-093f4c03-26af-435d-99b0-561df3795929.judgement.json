@@ -1,0 +1,43 @@
+{
+  "step": "scout:1393e853-8b1c-4bd7-b3ff-5006e8464c63:244:1796606698619:093f4c03-26af-435d-99b0-561df3795929",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue was opened: trace shows only user and repo lookups with no issue-creation request, and output provides no issue URL or number.",
+  "description": "The agent verified its identity and the target repo but did not POST a GitHub issue, so the proposed improvement was not opened where required.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 145,
+      "at": "2026-12-07T01:25:41.197Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-86",
+      "status": 200,
+      "error": null,
+      "ms": 286,
+      "at": "2026-12-07T01:25:47.641Z"
+    }
+  ],
+  "at": "2026-12-07T01:26:05.030Z"
+}
