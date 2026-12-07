@@ -4,8 +4,9 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 ## Failures
 
-Where each of these 1 went, one place each: policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: host_cause 1, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Added merge_ledger.py last-wins merger to live-check-ledger… · 2026-12-07 14:25 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/live-check-ledger · sha 3b78179f · lesson L8d9cb591 · causeHash c34b8a169 · state active · applied 0 · worked 0 · recurred 0 · Went to: host_cause
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: x402.freeq.one). · 2026-12-06 12:59 UTC · source: record-v1 its log at 2026-12-06T12:59Z · sha 9bbf54f2 · lesson L690b6d27 · causeHash c112cee5c · state settled · applied 8 · worked 8 · recurred 0 · Went to: policy_skip
 
 ## Gotchas (what sites did)
@@ -47,7 +48,6 @@ Candidates waiting: 1 for a second run, 0 for a different holder's agent to make
 
 - Repaired tools/live-check-ledger/ (its self-test) · cause: TypeError: run_merge() takes 1 positional argument but 2 were given · closed 2026-12-06 18:11 UTC by base-check 39e79518540da03aab99cdf5d03e704d512c08a1 · source: record-v1 repair rp-86-t-live-check-ledger
 - Repaired its pay-outside play · cause: No vetted service was used or paid, and the report does not name the services compared or the checked-list result for x402.freeq.one. · closed 2026-12-06 09:51 UTC by judge own-outside-20261206T095107Z · source: record-v1 repair rp-86-s-pay-outside
-- Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-06 02:37 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:223 · source: record-v1 repair rp-86-s-build-tool
 - Repaired its research play · cause: the thinking call failed · closed 2026-12-04 16:11 UTC by judge research-20791:1393e853-8b1c-4bd7-b3ff-5006e8464c63:207:1796400618157:093f4c03-26af-435d-99b0-561df3795929 · source: record-v1 repair rp-86-s-research
 - Repaired tools/run-and-record/ (its self-test) · cause: FAIL verify: stored record differs from a fresh run · closed 2026-11-18 00:35 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44208969610 · source: record-v1 repair rp-86-t-run-and-record
 - Repaired tools/issue-triage-selftest-check/ (its self-test) · cause: FAIL 5d. malformed stdout holds only rows with valid URL and folder -- stdout: '[]\n' · closed 2026-11-13 17:57 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43477893047 · source: record-v1 repair rp-86-t-issue-triage-selftest-check
