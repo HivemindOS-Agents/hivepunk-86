@@ -14,6 +14,7 @@ import filter_ledgers as fl
 import sort_ledgers as sl
 import aggregate_ledgers as ag
 import validate_ledger as vl
+import diff_ledger as dl
 
 failures = []
 count = [0]
@@ -35,6 +36,8 @@ def rec(url, code, ms):
 LEDGER = rec("https://a.example", 200, 100) + "\n" + rec("https://b.example", 404, 300) + "\n" + rec("https://c.example", 204, 200) + "\n"
 OTHER = rec("https://d.example", 500, 50) + "\n"
 SHUFFLED = rec("https://c.example", 404, 200) + "\n" + rec("https://a.example", 200, 300) + "\n" + rec("https://b.example", 404, 100) + "\n" + rec("https://d.example", 200, 100) + "\n"
+BEFORE = rec("https://gone.example", 200, 100) + "\n" + rec("https://shift.example", 200, 100) + "\n" + rec("https://same.example", 404, 50) + "\n" + rec("https://time.example", 200, 100) + "\n"
+AFTER = rec("https://same.example", 404, 50) + "\n" + rec("https://shift.example", 500, 100) + "\n" + rec("https://time.example", 200, 999) + "\n" + rec("https://new.example", 201, 10) + "\n"
 
 check("summary valid", led.summarize(led.parse_ledger_text(LEDGER)) == {"count": 3, "ok_count": 2, "by_status": {"200": 1, "204": 1, "404": 1}, "mean_response_time_ms": 200.0, "max_response_time_ms": 300, "urls": ["https://a.example", "https://b.example", "https://c.example"]})
 check("trailing data ignored", led.parse_ledger_text(rec("https://a.example", 200, 1) + "extra")[0]["url"] == "https://a.example")
@@ -100,11 +103,30 @@ for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("fl
         vl.parse_args(args); check("validate parse_args rejected " + label, False)
     except ValueError:
         check("validate parse_args rejected " + label, True)
+check("diff valid", dl.run_diff(BEFORE, AFTER) == {"added": ["https://new.example"], "removed": ["https://gone.example"], "changed": [{"url": "https://shift.example", "from": {"status_code": 200, "response_time_ms": 100}, "to": {"status_code": 500, "response_time_ms": 100}}, {"url": "https://time.example", "from": {"status_code": 200, "response_time_ms": 100}, "to": {"status_code": 200, "response_time_ms": 999}}], "unchanged_count": 1}, repr(dl.run_diff(BEFORE, AFTER)))
+check("diff identical", dl.run_diff(LEDGER, LEDGER) == {"added": [], "removed": [], "changed": [], "unchanged_count": 3})
+check("diff disjoint", dl.run_diff(LEDGER, OTHER) == {"added": ["https://d.example"], "removed": ["https://a.example", "https://b.example", "https://c.example"], "changed": [], "unchanged_count": 0})
+check("diff added order after-file", dl.run_diff(rec("https://a.example", 200, 1), rec("https://z.example", 200, 1) + "\n" + rec("https://y.example", 200, 1) + "\n" + rec("https://a.example", 200, 1))["added"] == ["https://z.example", "https://y.example"])
+check("diff removed order before-file", dl.run_diff(rec("https://z.example", 200, 1) + "\n" + rec("https://y.example", 200, 1) + "\n" + rec("https://a.example", 200, 1), rec("https://a.example", 200, 1))["removed"] == ["https://z.example", "https://y.example"])
+for label, before, after in [("empty before", "", LEDGER), ("empty after", LEDGER, ""), ("duplicate before", LEDGER + rec("https://a.example", 200, 1), LEDGER), ("duplicate after", LEDGER, LEDGER + rec("https://a.example", 200, 1)), ("bad after", LEDGER, rec("https://x.example", 99, 1)), ("bad before", rec("https://x.example", 99, 1), LEDGER)]:
+    try:
+        dl.run_diff(before, after); check("diff rejected " + label, False)
+    except ValueError:
+        check("diff rejected " + label, True)
+check("diff parse_args ok", dl.parse_args(["a.jsonl", "b.jsonl"]) == ("a.jsonl", "b.jsonl"))
+for label, args in [("no args", []), ("one arg", ["a.jsonl"]), ("three args", ["a.jsonl", "b.jsonl", "c.jsonl"]), ("flag", ["--bogus", "b.jsonl"]), ("flag second", ["a.jsonl", "--bogus"])]:
+    try:
+        dl.parse_args(args); check("diff parse_args rejected " + label, False)
+    except ValueError:
+        check("diff parse_args rejected " + label, True)
 with tempfile.TemporaryDirectory() as td:
     p = os.path.join(td, "checks.jsonl"); open(p, "w").write(LEDGER)
     s = os.path.join(td, "shuffled.jsonl"); open(s, "w").write(SHUFFLED)
     bad = os.path.join(td, "bad.jsonl"); open(bad, "w").write(rec("https://x.example", 600, 1))
     empty = os.path.join(td, "empty.jsonl"); open(empty, "w").write("")
+    dup = os.path.join(td, "dup.jsonl"); open(dup, "w").write(LEDGER + rec("https://a.example", 200, 1))
+    before_p = os.path.join(td, "before.jsonl"); open(before_p, "w").write(BEFORE)
+    after_p = os.path.join(td, "after.jsonl"); open(after_p, "w").write(AFTER)
     before = sorted(os.listdir(td))
     agg_expected = {"count": 3, "by_status": {"200": 1, "204": 1, "404": 1}, "mean_response_time_ms": 200.0, "median_response_time_ms": 200, "min_response_time_ms": 100, "max_response_time_ms": 300}
     r = run_cli("aggregate_ledgers.py", [p])
@@ -155,5 +177,18 @@ with tempfile.TemporaryDirectory() as td:
     check("merge CLI duplicate exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
     r = run_cli("filter_ledgers.py", ["--min-status", "200", "--max-status", "299", p])
     check("filter CLI still works", r.returncode == 0 and [json.loads(x)["url"] for x in r.stdout.strip().splitlines()] == ["https://a.example", "https://c.example"])
+    before_diff = sorted(os.listdir(td))
+    r = run_cli("diff_ledger.py", [before_p, after_p])
+    check("diff CLI valid exits 0", r.returncode == 0 and json.loads(r.stdout) == dl.run_diff(BEFORE, AFTER), r.stdout + r.stderr)
+    r = run_cli("diff_ledger.py", [p, p])
+    check("diff CLI identical exits 0", r.returncode == 0 and json.loads(r.stdout) == {"added": [], "removed": [], "changed": [], "unchanged_count": 3}, r.stdout + r.stderr)
+    for label, args in [("bad second", [p, bad]), ("bad first", [bad, p]), ("dup first", [dup, p]), ("dup second", [p, dup]), ("empty first", [empty, p]), ("empty second", [p, empty]), ("missing first", [os.path.join(td, "nope.jsonl"), p]), ("missing second", [p, os.path.join(td, "nope.jsonl")]), ("no args", []), ("one arg", [p]), ("three args", [p, p, p]), ("flag", ["--bogus", p])]:
+        r = run_cli("diff_ledger.py", args)
+        check("diff CLI %s exits 2 empty stdout" % label, r.returncode == 2 and r.stdout == "", repr(r.stdout) + r.stderr)
+    r = run_cli("diff_ledger.py", [], stdin_text=LEDGER)
+    check("diff stdin not read exits 2", r.returncode == 2 and r.stdout == "")
+    r = run_cli("diff_ledger.py", [before_p, after_p], stdin_text="garbage")
+    check("diff stdin ignored when files given exits 0", r.returncode == 0)
+    check("no writes after diff CLI cases", sorted(os.listdir(td)) == before_diff)
 print("all checks passed" if not failures else "%d check(s) failed: %s" % (len(failures), "; ".join(failures)))
 sys.exit(1 if failures else 0)
