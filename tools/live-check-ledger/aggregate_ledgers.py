@@ -2,7 +2,12 @@
 """Aggregate one live-check JSONL ledger and print summary JSON.
 
 Usage:
-  python3 aggregate_ledgers.py checks.jsonl
+  python3 aggregate_ledgers.py [--format json|jsonl] checks.jsonl
+Flag may be --format value or --format=json, before or after
+the file. Default output is unchanged: one pretty JSON object.
+--format json prints that same single JSON object. --format jsonl
+prints the same object as one compact JSON line. Any other
+format value is rejected.
 
 Reads exactly one file argument, never stdin, never the network,
 and never writes any file. Validation reuses
@@ -24,8 +29,8 @@ min/max are the smallest/largest response_time_ms, preserving
 their original numeric type.
 
 On any bad input (missing/empty file, malformed or invalid
-record, duplicate url, unknown/invalid flag, missing file
-argument, extra arguments) it prints the reason to stderr,
+record, duplicate url, unknown/invalid flag or format, missing
+file argument, extra arguments) it prints the reason to stderr,
 prints nothing to stdout, writes nothing, and exits 2.
 This tool never performs a live HTTP check; live checks are
 done externally and supplied as JSONL data.
@@ -37,19 +42,36 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ledger_summary as led
 
+FORMAT_VALUES = ("json", "jsonl")
+
 
 def parse_args(argv):
     args = list(argv)
     path = None
-    for arg in args:
-        if arg.startswith("-"):
+    fmt = "json"
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        if arg == "--format":
+            if i + 1 >= len(args):
+                raise ValueError("--format requires a value")
+            fmt = args[i + 1]
+            i += 2
+        elif arg.startswith("--format="):
+            fmt = arg.partition("=")[2]
+            i += 1
+        elif arg.startswith("-"):
             raise ValueError("unknown argument: %r" % arg)
-        if path is not None:
-            raise ValueError("expected exactly one file argument")
-        path = arg
+        else:
+            if path is not None:
+                raise ValueError("expected exactly one file argument")
+            path = arg
+            i += 1
     if path is None:
         raise ValueError("expected exactly one file argument")
-    return path
+    if fmt not in FORMAT_VALUES:
+        raise ValueError("--format must be one of %s: %r" % (", ".join(FORMAT_VALUES), fmt))
+    return path, fmt
 
 
 def aggregate_records(records):
@@ -81,7 +103,7 @@ def run_aggregate(text):
 
 def main(argv):
     try:
-        path = parse_args(argv[1:])
+        path, fmt = parse_args(argv[1:])
     except ValueError as exc:
         print("aggregate_ledgers: " + str(exc), file=sys.stderr)
         return 2
@@ -99,7 +121,10 @@ def main(argv):
     except ValueError as exc:
         print("aggregate_ledgers: " + str(exc), file=sys.stderr)
         return 2
-    sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    if fmt == "jsonl":
+        sys.stdout.write(json.dumps(result, sort_keys=True) + "\n")
+    else:
+        sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     return 0
 
 
