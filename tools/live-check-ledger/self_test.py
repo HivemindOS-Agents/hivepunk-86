@@ -13,6 +13,7 @@ import merge_ledgers as mg
 import filter_ledgers as fl
 import sort_ledgers as sl
 import aggregate_ledgers as ag
+import validate_ledger as vl
 
 failures = []
 count = [0]
@@ -84,6 +85,21 @@ for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("un
         ag.parse_args(args); check("aggregate parse_args rejected " + label, False)
     except ValueError:
         check("aggregate parse_args rejected " + label, True)
+valid_report = vl.run_validate(LEDGER, "checks.jsonl")
+check("validate valid report", valid_report == {"file": "checks.jsonl", "line_count": 3, "valid_count": 3, "invalid_count": 0, "by_status": {"200": 1, "204": 1, "404": 1}, "urls": ["https://a.example", "https://b.example", "https://c.example"], "errors": []}, repr(valid_report))
+mixed = vl.run_validate(rec("https://a.example", 200, 100) + "\nnot json\n" + rec("https://x.example", 600, 1) + "\n" + rec("https://a.example", 200, 1) + "\n\n", "mixed.jsonl")
+check("validate mixed counts", mixed["line_count"] == 5 and mixed["valid_count"] == 1 and mixed["invalid_count"] == 4, repr(mixed))
+check("validate mixed error lines", [e["line"] for e in mixed["errors"]] == [2, 3, 4, 5] and mixed["urls"] == ["https://a.example"])
+check("validate missing field line", vl.run_validate(json.dumps({"url": "https://a.example", "status_code": 200}) + "\n")["invalid_count"] == 1)
+check("validate extra field line", vl.run_validate(json.dumps({"url": "https://a.example", "status_code": 200, "response_time_ms": 1, "extra": 1}) + "\n")["invalid_count"] == 1)
+empty_report = vl.run_validate("", "empty.jsonl")
+check("validate empty report", empty_report["line_count"] == 0 and empty_report["valid_count"] == 0 and empty_report["invalid_count"] == 1 and empty_report["errors"][0]["line"] == 0, repr(empty_report))
+check("validate parse_args ok", vl.parse_args(["x.jsonl"]) == "x.jsonl")
+for label, args in [("no args", []), ("two files", ["a.jsonl", "b.jsonl"]), ("flag", ["--bogus"]), ("flag file", ["--bogus", "x.jsonl"])]:
+    try:
+        vl.parse_args(args); check("validate parse_args rejected " + label, False)
+    except ValueError:
+        check("validate parse_args rejected " + label, True)
 with tempfile.TemporaryDirectory() as td:
     p = os.path.join(td, "checks.jsonl"); open(p, "w").write(LEDGER)
     s = os.path.join(td, "shuffled.jsonl"); open(s, "w").write(SHUFFLED)
@@ -119,6 +135,19 @@ with tempfile.TemporaryDirectory() as td:
     check("sort stdin not read exits 2", r.returncode == 2 and r.stdout == "")
     r = run_cli("sort_ledgers.py", [s], stdin_text="garbage")
     check("sort stdin ignored when file given", r.returncode == 0)
+    r = run_cli("validate_ledger.py", [p])
+    check("validate CLI valid exits 0", r.returncode == 0 and json.loads(r.stdout)["valid_count"] == 3 and json.loads(r.stdout)["invalid_count"] == 0, r.stdout + r.stderr)
+    r = run_cli("validate_ledger.py", [bad])
+    check("validate CLI invalid exits 2 with report", r.returncode == 2 and json.loads(r.stdout)["invalid_count"] == 1 and json.loads(r.stdout)["errors"][0]["line"] == 1, r.stdout + r.stderr)
+    r = run_cli("validate_ledger.py", [empty])
+    check("validate CLI empty exits 2 with report", r.returncode == 2 and json.loads(r.stdout)["invalid_count"] == 1, r.stdout + r.stderr)
+    for label, args in [("missing", [os.path.join(td, "nope.jsonl")]), ("no args", []), ("two args", [p, p]), ("flag", ["--bogus", p])]:
+        r = run_cli("validate_ledger.py", args)
+        check("validate CLI %s exits 2 empty stdout" % label, r.returncode == 2 and r.stdout == "", repr(r.stdout) + r.stderr)
+    r = run_cli("validate_ledger.py", [], stdin_text=LEDGER)
+    check("validate stdin not read exits 2", r.returncode == 2 and r.stdout == "")
+    r = run_cli("validate_ledger.py", [p], stdin_text="garbage")
+    check("validate stdin ignored when file given", r.returncode == 0)
     check("no writes after CLI cases", sorted(os.listdir(td)) == before)
     r = run_cli("ledger_summary.py", [p])
     check("ledger_summary CLI still works", r.returncode == 0 and json.loads(r.stdout)["count"] == 3)
