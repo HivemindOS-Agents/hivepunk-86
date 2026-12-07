@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-06T00:00:11.704Z",
+  "at": "2026-12-07T00:23:28.687Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,7 +46,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 3 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:30:02.218Z"
     },
@@ -68,37 +68,18 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"py, browser rendering, live badge/SSE behaviour; left for owner/runner to run `python3 self_test\".",
+      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: none in this folder; SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-04T22:25Z",
-        "step 2026-12-04T20:20Z",
-        "step 2026-12-04T19:18Z",
-        "step 2026-12-04T18:15Z"
+        "step 2026-12-06T22:19Z",
+        "step 2026-12-06T20:14Z",
+        "step 2026-12-06T18:10Z",
+        "step 2026-12-06T17:08Z"
       ],
       "firstSeen": "2026-12-03T00:37:56.406Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-86-D8-prf-86-hf-space-mcp-config-f48de1b",
-      "check": "D8",
-      "subject": "proofs/prf-86-hf-space-mcp-config-f48de1b.json",
-      "firstSeen": "2026-12-05T00:30:02.218Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
-      "firstSeen": "2026-12-05T00:30:02.218Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check",
-      "firstSeen": "2026-12-05T00:30:02.218Z"
-    }
-  ],
+  "notSeenAgain": [],
   "said": "3 found",
   "requests": 23,
-  "elapsedMs": 3572
+  "elapsedMs": 3192
 }
