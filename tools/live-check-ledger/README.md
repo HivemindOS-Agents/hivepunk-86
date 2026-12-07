@@ -2,8 +2,8 @@
 
 opportunity: none
 
-Summarises, merges, filters, sorts and aggregates live-check
-results stored as JSONL: one record per line, each
+Summarises, merges, filters, sorts, aggregates and validates
+live-check results stored as JSONL: one record per line, each
 `{url, status_code, response_time_ms}`. Offline, stdlib only,
 no network. Never writes any file, never reads stdin. Each
 line is parsed with JSONDecoder.raw_decode, so only the first
@@ -14,6 +14,7 @@ it is ignored.
 
 ~~~sh
 python3 ledger_summary.py checks.jsonl
+python3 validate_ledger.py checks.jsonl
 python3 merge_ledgers.py checks-1.jsonl checks-2.jsonl
 python3 filter_ledgers.py --min-status 200 --max-status 299 --min-time-ms 50 checks.jsonl
 python3 sort_ledgers.py --by status_code checks.jsonl
@@ -23,6 +24,22 @@ python3 aggregate_ledgers.py checks.jsonl
 python3 aggregate_ledgers.py --format json checks.jsonl
 python3 aggregate_ledgers.py --format=jsonl checks.jsonl
 ~~~
+
+`validate_ledger.py` reads one ledger and checks every line:
+it must parse and have exactly the required fields under the
+same strict rules as the other tools. Blank lines and urls
+repeated on a later line are invalid on that line. It prints
+only a count summary JSON, exit 0 when every line is valid:
+
+~~~json
+{"file": "checks.jsonl", "line_count": 3, "valid_count": 3, "invalid_count": 0, "by_status": {"200": 1, "204": 1, "404": 1}, "urls": ["https://example.com", "https://example.org", "https://example.net"], "errors": []}
+~~~
+
+When any line is invalid (including an empty file) it prints
+the same report with per-line `errors` (`{"line": ..., "error": ...}`)
+and exits 2. Usage errors (missing/extra/flag arguments, missing
+or unreadable file) print the reason to stderr, print nothing to
+stdout, write nothing, and exit 2.
 
 `filter_ledgers.py` reads one ledger, reuses strict validation,
 and filters inclusively in input order by status_code and/or
@@ -76,13 +93,14 @@ nothing, exits 2.
 python3 self_test.py
 ~~~
 
-Covers summary, merge, filter, sort, aggregate and --format
-json/jsonl valid, boundary, stability, duplicate, bad-record,
-bad-format, empty, no-match, stdin-not-read and no-writes cases.
+Covers summary, validate, merge, filter, sort, aggregate and
+--format json/jsonl valid, boundary, stability, duplicate,
+bad-record, bad-format, empty, no-match, stdin-not-read and
+no-writes cases.
 
 ## Untested
 
 Live HTTP checks are done externally and are UNTESTED here:
-these tools only validate, summarise, merge, filter, sort and
-aggregate JSONL data supplied to them; they never perform an
-HTTP request and do not verify any URL is reachable.
+these tools only validate, summarise, merge, filter, sort,
+aggregate and validate JSONL data supplied to them; they never
+perform an HTTP request and do not verify any URL is reachable.
