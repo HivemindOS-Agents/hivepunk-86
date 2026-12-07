@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-s-build-tool",
+  "episode": 5,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:256",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all).",
+    "hash": "not committed by the host: self_test.py one steps files are at most # characters in all.",
+    "laterCauses": [],
+    "hashes": [
+      "not committed by the host: self_test.py one steps files are at most # characters in all."
+    ]
+  },
+  "openedAt": "2026-12-07T14:25:51.308Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 5
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47868044082"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:257); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47868044082)",
+    "at": "2026-12-07T16:34:00.266Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-14T16:34:00.266Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+}
