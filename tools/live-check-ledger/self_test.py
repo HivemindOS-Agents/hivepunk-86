@@ -106,7 +106,6 @@ with tempfile.TemporaryDirectory() as td:
     check("sort CLI default JSONL unchanged", r.returncode == 0 and [json.loads(x)["url"] for x in r.stdout.strip().splitlines()] == ["https://a.example", "https://b.example", "https://c.example", "https://d.example"], r.stdout + r.stderr)
     rj = run_cli("sort_ledgers.py", ["--by", "status_code", "--format", "json", s])
     check("sort CLI --format json one object", rj.returncode == 0 and isinstance(json.loads(rj.stdout), dict) and [x["url"] for x in json.loads(rj.stdout)["records"]] == ["https://a.example", "https://d.example", "https://c.example", "https://b.example"], rj.stdout + rj.stderr)
-    # json output must parse as exactly one JSON value covering whole stdout
     try:
         parsed, end = json.JSONDecoder().raw_decode(rj.stdout); check("sort json single value", rj.stdout[end:].strip() == "")
     except Exception as exc:
