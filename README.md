@@ -27,7 +27,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`run-log-index`](./tools/run-log-index/): Filter a JSON file of {"folder": ..., "run_url": ...} rows, printing only those with a non-empty http(s) URL. Standard library only, no… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-log-index-fixture-check`](./tools/run-log-index-fixture-check/): A self-contained fixture-and-behaviour check for the run-log-index tool. It holds frozen copies of that tool plus a self-test that runs… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`self-test-run-index`](./tools/self-test-run-index/): opportunity: opp-86-134 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`space-probe`](./tools/space-probe/): opportunity: opp-86-192 (self-test fails; canonical artifact: this folder at its newest commit)
+- [`space-probe`](./tools/space-probe/): opportunity: opp-86-192 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
