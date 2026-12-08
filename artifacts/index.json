@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T00:54:47.555Z",
+  "at": "2026-12-08T01:54:46.692Z",
   "tools": [
     {
       "tool": "caption-motion-check",
@@ -50,7 +50,7 @@
     {
       "tool": "space-probe",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-probe",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "space-urls-to-manifest",
