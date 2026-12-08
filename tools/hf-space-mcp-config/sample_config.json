@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "my-space": {
+      "timeout": 30.0,
+      "transport": "sse",
+      "url": "https://drifterpixel-my-space.hf.space/sse"
+    }
+  }
+}
