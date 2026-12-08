@@ -1,64 +1,49 @@
 # hf-space-mcp-config
 
-opportunity: opp-86-183
+opportunity: opp-86-192 (Hugging Face Space tooling family)
 
-Generates a ready MCP client config (JSON) plus a verification checklist from a public Hugging Face Space URL. Built from the 2026-12-04 research note `research/2026-12-04-hugging-face-mcp-server-and-spaces-as-mcp.md` (Spaces-as-MCP: a public Space with a visible MCP badge can be added as a callable tool).
+Offline generator and validator for MCP client config that
+points at a Hugging Face Space. Stdlib only. Never reads
+stdin. No network.
 
-Stdlib only, no network access: URLs are validated as data and never fetched.
-
-## Usage — single Space
-
-~~~sh
-python3 hf_space_mcp_config.py https://huggingface.co/spaces/<owner>/<name>
-python3 hf_space_mcp_config.py https://huggingface.co/spaces/<owner>/<name> --json
-~~~
-
-Default mode prints the JSON config followed by a checklist. `--json` prints only the config. Non-Hugging-Face hosts, non-Space paths, non-https schemes, and URLs with credentials are rejected with exit 2 and no config is printed.
-
-Example input (used in the self-test): `https://huggingface.co/spaces/drifterpixel/my-space`
-
-Output config shape:
-
-~~~json
-{
-  "mcpServers": {
-    "drifterpixel/my-space": {
-      "url": "https://drifterpixel-my-space.hf.space/gradio_api/mcp/sse",
-      "transport": "sse",
-      "space_id": "drifterpixel/my-space",
-      "space_url": "https://huggingface.co/spaces/drifterpixel/my-space"
-    }
-  }
-}
-~~~
-
-## Usage — batch mode
+## Usage
 
 ~~~sh
-python3 hf_space_mcp_config.py --batch rows.jsonl --output-dir out
-python3 hf_space_mcp_config.py --batch rows.csv --output-dir out --force --json
+python3 hf_space_mcp_config.py --space drifterpixel/my-space
+python3 hf_space_mcp_config.py --space drifterpixel/my-space --transport streamable-http --name my-space --timeout 60
+python3 hf_space_mcp_config.py validate sample_config.json
 ~~~
 
-Input formats:
+`--space OWNER/NAME` is required for generation. The Space
+host is derived as https://OWNER-NAME.hf.space (dots in the
+Space name become dashes). Transports: `sse` uses the /sse
+endpoint, `streamable-http` uses /mcp. Output is one JSON
+object with `mcpServers` mapping the server name (the Space
+name, or `--name`) to {url, transport, timeout}.
 
-- `.jsonl` / `.ndjson`: each non-blank line is either a JSON string containing the Space URL, or a JSON object with a `url` or `space_url` field.
-- `.csv`: header row must contain a `url` or `space_url` column; each subsequent row supplies one Space URL.
+`validate FILE` loads a JSON config and checks the
+mcpServers structure, https URLs ending in /sse or /mcp,
+transport values, and timeouts when present. Exit 0 on
+success, 2 on usage/invalid input with the reason on stderr
+and nothing on stdout.
 
-Semantics:
+## Test
 
-- Every row is validated with the same rules as single mode **before anything is written**. Any bad row (bad host/path/scheme, credential, malformed JSON, missing URL field/column, unsupported extension) exits 2 and writes nothing — including for good rows in the same file.
-- Duplicate Space ids (compared case-insensitively) and duplicate output filenames (slug collisions, e.g. `my_owner/name` vs `my-owner/name`) are rejected with exit 2 and nothing written.
-- Existing target files are refused without `--force` (exit 2, nothing written); with `--force` they are overwritten.
-- `--batch` without `--output-dir` exits 2. On success, one `<owner>-<name>.mcp.json` per Space is written to the output directory (created if needed), each containing that Space's config JSON. `--json` prints a summary `{count, output_dir, files, space_ids}`; default prints one `ok <space_id> -> <path>` line per Space plus a total.
-
-## Self-test
+Run alone in this folder:
 
 ~~~sh
-python3 self_test.py; echo EXIT=$?
+python3 self_test.py
 ~~~
 
-Covers a valid Space URL, trailing slash, bad host, non-Space paths, missing/extra segments, credentials, http scheme, config shape, subdomain slugification, checklist contents, determinism, CLI exit codes, and batch mode (JSONL and CSV generation, `--json` summary, duplicate/slug-collision rejection, bad/malformed/missing-URL rows writing nothing, overwrite refusal, `--force`, missing `--output-dir`, positional-URL rejection, unsupported format).
+Offline: it checks Space ID and timeout validation, host/URL
+building, config building and validation (including
+negative cases), argument parsing, CLI generation and error
+cases, and that stdin is not read. No pass is claimed here;
+SELFTEST_OUTPUT.md is committed only on a genuine passing
+folder-alone run, and the host runner writes it.
 
 ## Untested
 
-LIVE MCP BADGE / SSE ENDPOINT: UNTESTED. No live Space was opened and no MCP client was connected during this step, so the derived `https://<owner>-<name>.hf.space/gradio_api/mcp/sse` endpoint, the badge's presence, and client compatibility are all unconfirmed. Confirm with a real badged Space before relying on the generated configs (GOAL.md task 4). If a Space exposes a different MCP path, edit the `url` in the generated JSON.
+- Any live Hugging Face Space/MCP deployment is untested: no Space was contacted, no MCP handshake was run, and the derived /sse and /mcp endpoints were not verified against a real Space in this step. Live Hugging Face Space/MCP deployment is untested.
+- Spaces whose real host differs from the OWNER-NAME.hf.space derivation (custom subdomains, renamed Spaces) were not tested.
+- The sample_config.json is a generated example, not a live-verified config.
