@@ -4,11 +4,14 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 ## Failures
 
-Where each of these 3 went, one place each: policy_skip 2, host_cause 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: host_cause 1, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: x402.freeq.one). · 2026-12-07 15:29 UTC · source: record-v1 its log at 2026-12-07T15:29Z · sha 13b13f0a · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
-- Failed: Build a small tool in its own repository · Reason: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Added merge_ledger.py last-wins merger to live-check-ledger… · 2026-12-07 14:25 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/live-check-ledger · sha 3b78179f · lesson L8d9cb591 · causeHash c34b8a169 · state active · applied 1 · worked 1 · recurred 0 · Went to: host_cause
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: x402.freeq.one). · 2026-12-06 12:59 UTC · source: record-v1 its log at 2026-12-06T12:59Z · sha 9bbf54f2 · lesson L690b6d27 · causeHash c112cee5c · state settled · applied 9 · worked 9 · recurred 0 · Went to: policy_skip
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Added merge_ledger.py last-wins merger to live-check-ledger… · 2026-12-07 14:25 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/live-check-ledger · sha 3b78179f · lesson L8d9cb591 · causeHash c34b8a169 · state active · applied 2 · worked 2 · recurred 0 · Went to: host_cause
+
+## Self-tests that failed
+
+- Failed: self-test of tools/space-probe · Reason: ok 23. parse_args unknown flag · 2026-12-08 00:45 UTC
 
 ## Gotchas (what sites did)
 
