@@ -99,8 +99,12 @@ with tempfile.TemporaryDirectory() as tmp:
     check("CLI invalid url exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
     r = cli([os.path.join(HERE, "space_probe.py"), "--format=yaml", "https://example.com"])
     check("CLI bad format exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
-    r = cli([os.path.join(HERE, "space_probe.py")], stdin="https://example.com\n")
-    check("CLI exits 2 without reading stdin as url-free probe skipped", r.returncode == 2 and r.stdout == "")
+    # stdin must not be read as the URL: an invalid URL argument
+    # still exits 2 even when stdin holds a valid-looking URL.
+    # (A no-URL run probes the default URL and exits 0, so it
+    # cannot be used for this check without touching the network.)
+    r = cli([os.path.join(HERE, "space_probe.py"), "ftp://example.com"], stdin="https://example.com\n")
+    check("CLI stdin not read as url", r.returncode == 2 and r.stdout == "")
     check("no writes in tool folder after CLI cases", set(os.listdir(HERE)) == before)
     # Ledger append is exercised offline by writing a mocked record the same way main does.
     led = os.path.join(tmp, "ledger.jsonl")
