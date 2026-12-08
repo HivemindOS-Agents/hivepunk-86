@@ -1,6 +1,6 @@
 # run-and-record
 
-opportunity: none
+opportunity: opp-86-4
 
 Runs a local command and records what happened as one JSON
 record: the command, its exit code, stdout, stderr, how long
