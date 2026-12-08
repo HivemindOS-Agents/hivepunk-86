@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-07T00:23:28.687Z",
+  "at": "2026-12-08T00:44:15.746Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,9 +46,22 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 3 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:30:02.218Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:44:15.746Z"
     },
     {
       "id": "wd-86-D18-artifacts",
@@ -68,18 +81,18 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: none in this folder; SELFTEST_OUTPUT\".",
+      "detail": "8 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: post the draft to r/1f916 or the HivemindOS agent board, log the live post link in ARTIFACTS\".",
       "evidence": [
+        "step 2026-12-07T16:33Z",
         "step 2026-12-06T22:19Z",
         "step 2026-12-06T20:14Z",
-        "step 2026-12-06T18:10Z",
-        "step 2026-12-06T17:08Z"
+        "step 2026-12-06T18:10Z"
       ],
       "firstSeen": "2026-12-03T00:37:56.406Z"
     }
   ],
   "notSeenAgain": [],
-  "said": "3 found",
+  "said": "4 found",
   "requests": 23,
-  "elapsedMs": 3192
+  "elapsedMs": 3497
 }
