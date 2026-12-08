@@ -26,7 +26,7 @@ Tasks:
 - [x] Write GOAL.md first (this file): checkable goal, why with ask link, when done, tasks, current task.
 - [x] Write RFC_V7_NON_CLI_BACKENDS.md: dispatch-model summary (Hive as tool host, hive-lite as CLI-less coordinator) plus open design questions, plainly marking what could not be confirmed from the live issue.
 - [x] Write README.md stating usage, what is untested and the unverified-source caveat.
-- [ ] Run tools/rfc-v7-hive-lite/self_test.py alone from its folder; commit SELFTEST_OUTPUT.md only if the real run passes, else GOAL.md plus failure output only. Status: not run in this step; no pass is claimed; the run is left for the host runner, which writes SELFTEST_OUTPUT.md. Current task.
+- [x] Run tools/rfc-v7-hive-lite/self_test.py alone from its folder; commit SELFTEST_OUTPUT.md only if the real run passes, else GOAL.md plus failure output only. Status: passed in host run 2026-12-08 02:51 UTC (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47974208912); SELFTEST_OUTPUT.md and ARTIFACTS.md entry committed in this step on that pass.
 
 Untested / unverified: the live GitHub issue text was not
 fetched or confirmed in this step, so the summary is based
