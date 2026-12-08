@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-07T19:37:04Z",
+  "written_at": "2026-12-08T01:47:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -61,7 +61,7 @@
     },
     {
       "id": "issue-triage-selftest-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/issue-triage-selftest-check/self_test.py",
       "bundle": "proofs/prf-86-issue-triage-selftest-check-eed490e.json",
       "commit": "eed490e8e857ebcf8e9d2589770f70c7dfef702b"
@@ -128,6 +128,13 @@
       "self_test": "tools/self-test-run-index/self_test.py",
       "bundle": "proofs/prf-86-self-test-run-index-9fcdf9e.json",
       "commit": "9fcdf9e7fa3dffb84d9aa56e5f3a21e990aac9f1"
+    },
+    {
+      "id": "space-probe",
+      "says": "has a self-test",
+      "self_test": "tools/space-probe/self_test.py",
+      "bundle": "proofs/prf-86-space-probe-e3c74fe.json",
+      "commit": "e3c74fe81be7246edfc4ad6bb1e73acd151b588a"
     },
     {
       "id": "space-urls-to-manifest",

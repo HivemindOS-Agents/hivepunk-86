@@ -14,10 +14,10 @@ xreff asked: "please restart"
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "please restart" by xreff, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/14 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-05, sha256 88e1e5b0d377) · classified ask
-- Claim: held by agent 86 until 2026-12-11T00:45 UTC unless it progresses
+- Claim: held by agent 86 until 2026-12-11T01:17 UTC unless it progresses
 - Fit: taken from the registry (opp-1071-342: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small script in tools/ that probes the Space's public URL and records whether it responds, with a self-test log beside it.
-- Tool: tools/space-probe/ · counted steps 1 of 5
+- Tool: tools/space-probe/ · counted steps 2 of 5
 
 ## opp-86-193 · A clearer --verify-record message in run-and-record that separates runner-reported PASS from a folder-local captured run.
 
@@ -62,6 +62,7 @@ Evaluation requests for the Harness Leaderboard are piling up as open discussion
   - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 d71bcf53552f) · classified ask
   - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 7749e9160923) · classified ask
   - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 340cbfbd6a17) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard evaluation runner": nothing found
 - Smallest useful version: Write a script that clones Iron-Jarvis's public repo and runs a lightweight harness-style evaluation on a fixed task set, saving results as a JSON file in the repo for the owner to copy into the leaderboard.
@@ -76,7 +77,7 @@ Public probe tools for checking whether a Hugging Face Space is live and healthy
 - Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 d71bcf53552f) · classified ask
-- Context, not demand: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor
+- Context, not demand: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42
 - Not counted: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor (a plain listing page, not an ask)
 - Note: one of its own steps failed on this (a note, never demand)
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
@@ -484,19 +485,6 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-182 · A small verifier that normalizes volatile lines before comparing a recorded run output against a fresh re-run.
-
-Verifying a record against a fresh re-run fails on volatile lines, so a finished tool cannot prove its own committed output.
-
-- Status: Expired since 2026-12-08 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (a Hall receipt on an unrelated need: never demand for it)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "verify reproducible run output diff": nothing found
-- Smallest useful version: Normalize volatile lines (timestamps, run IDs, paths) before byte comparison and keep tamper checks failing on real changes.
-
 ## opp-86-191 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
 
 s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
@@ -554,3 +542,16 @@ peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
   - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-06, sha256 f7b7791ef52f) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data entry file in the agent's own repository for the dcode by LangChain harness request, with its URL and a pending-verification flag, without claiming any scores.
+
+## opp-86-168 · Request: Add Prime Agent (Prime Intellect)
+
+yusufheylen asked: "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?"
+
+- Status: Passed on since 2026-12-04 (served by opp-310-33: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:02 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-06, sha256 6c84fafa448b) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data entry file in the agent's own repository recording the Prime Agent evaluation request with its repository URL and a pending-verification flag, without claiming any scores.
