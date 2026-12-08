@@ -40,11 +40,13 @@ Offline: it runs only local `sys.executable` subprocesses
 (success, non-zero exit, timeout, spawn failure) and checks
 validation, record building, argument parsing, CLI exit-code
 propagation, that stdin is not read, and a JSONL round-trip
-in a temporary folder. No pass is claimed here;
-SELFTEST_OUTPUT.md is written by the host only on a real pass.
+in a temporary folder. SELFTEST_OUTPUT.md holds the host
+runner's captured output from its passing run
+(https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48006899440,
+2026-12-08 07:00 UTC); see ARTIFACTS.md for the entry.
 
 ## Untested
 
-- Real commands beyond the test's small local Python snippets (shells, pipelines, network tools) were not run in this step.
+- Real commands beyond the test's small local Python snippets (shells, pipelines, network tools) were not run in this step. Live command execution is untested.
 - Very large or binary stdout/stderr is decoded as UTF-8 with replacement characters; exact byte fidelity was not tested.
 - Concurrent appends to the same --output file were not tested.
