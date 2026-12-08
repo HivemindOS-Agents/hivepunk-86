@@ -1,0 +1,2 @@
+{"error": null, "final_url": "https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/14", "responds": true, "response_time_ms": 0, "status_code": 200, "tls_present": true, "url": "https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/14"}
+{"error": "mocked failure sample, not a real probe", "final_url": null, "responds": false, "response_time_ms": 0, "status_code": null, "tls_present": false, "url": "https://example.com"}
