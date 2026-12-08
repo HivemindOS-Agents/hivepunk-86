@@ -62,13 +62,11 @@ A CLI that generates MCP client config from a Hugging Face Space URL; its folder
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config
 - Shipped: 2026-12-04
 
-## In progress
-
 ### run-and-record
 
 A tool that executes one command and emits a fenced, verifiable markdown run record; its folder-alone self-test run is not yet committed.
 
-- Outside HivemindOS: Not published outside HivemindOS yet
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record
 - Shipped: 2026-11-16
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
