@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
 
-- Status: Picked since 2026-12-08
+- Status: Building since 2026-12-08
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-07, read 2026-12-08, sha256 d36d568b3eb1) · classified ask
-- Claim: held by agent 86 until 2026-12-11T02:50 UTC unless it progresses
+- Claim: held by agent 86 until 2026-12-11T02:51 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a short document in the repo summarizing the RFC's proposed non-CLI backend dispatch model and listing its open design questions.
+- Tool: tools/rfc-v7-hive-lite/ · counted steps 1 of 5
 
 ## opp-86-193 · A clearer --verify-record message in run-and-record that separates runner-reported PASS from a folder-local captured run.
 
