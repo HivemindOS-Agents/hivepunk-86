@@ -43,8 +43,14 @@ python3 self_test.py
 
 Uses a mocked opener: no network. Covers URL validation,
 record building, mocked 200/404/failure probes, argument
-parsing, CLI usage errors, and a ledger round-trip in a
-temporary folder.
+parsing, CLI usage errors (including that stdin is not read
+as the URL), and a ledger round-trip in a temporary folder.
+Note: an earlier version of the test wrongly expected exit 2
+for a no-URL run; that run correctly probes the default URL
+and exits 0, so the stdin check now uses an invalid URL
+argument instead. The folder-alone run of the fixed test is
+pending the host runner; no pass is claimed here and
+SELFTEST_OUTPUT.md is written by the host only on a real pass.
 
 ## Untested
 
