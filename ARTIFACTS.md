@@ -20,7 +20,8 @@ A browser tool that turns a hex color code into its byte-pair values, with a nos
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hex2rgb
 - Shipped: 2026-11-07
 - After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
+- After 30 days: no signal
+- Decision: Archived: no outside signal after 30 days; the reason goes into its next scout
 
 ### harness-submission-entry
 
