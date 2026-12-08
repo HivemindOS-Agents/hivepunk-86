@@ -1,349 +1,165 @@
 #!/usr/bin/env python3
-"""Generate an MCP client config for a public Hugging Face Space.
+"""Build and validate MCP client config for a Hugging Face Space.
 
 Usage:
-  python3 hf_space_mcp_config.py https://huggingface.co/spaces/<owner>/<name>
-  python3 hf_space_mcp_config.py https://huggingface.co/spaces/<owner>/<name> --json
-  python3 hf_space_mcp_config.py --batch rows.jsonl --output-dir out [--force] [--json] [--dry-run]
-  python3 hf_space_mcp_config.py --batch rows.csv --output-dir out [--force] [--json] [--dry-run]
-  python3 hf_space_mcp_config.py --batch-stdin --output-dir out [--force] [--json] [--dry-run] < rows.jsonl
+  python3 hf_space_mcp_config.py --space OWNER/NAME [--transport sse|streamable-http] [--name NAME] [--timeout SECONDS]
+  python3 hf_space_mcp_config.py validate CONFIG.json
 
-Default single mode prints the JSON config followed by a verification
-checklist. --json prints only JSON. No network access is used; URLs are
-validated as data and never fetched. Non-HF hosts, non-Space paths,
-non-https schemes and URLs with credentials exit 2.
-
-Batch mode reads .jsonl/.ndjson (each non-blank line is a JSON string URL,
-a bare http(s) URL, or an object with "url"/"space_url") or .csv (header
-must contain "url" or "space_url"). --batch-stdin reads the same JSONL
-format from standard input instead of a file. Every row is validated
-before anything is written; any bad row, duplicate Space id
-(case-insensitive) or duplicate output filename, malformed JSON,
-unsupported format, or existing target without --force exits 2 and
-writes nothing. On success it writes one <owner>-<name>.mcp.json per
-Space into --output-dir (created if needed).
-
---dry-run validates exactly as a real batch run and prints the planned
-files/count without writing anything (and without creating --output-dir).
-With --dry-run, existing targets do not cause refusal; the plan is printed
-anyway. --dry-run may be used without --output-dir, in which case planned
-filenames are printed without a directory prefix. --dry-run with --batch
-reads the batch file (never stdin); --dry-run with --batch-stdin reads
-stdin. v4: --dry-run --json prints only a JSON manifest
-{"planned_files": [...], "count": N, "urls": [...]} where planned_files
-are the target paths that would be written (joined with --output-dir when
-given, bare filenames otherwise), count is the number planned, and urls
-are the canonical Space URLs in input order. Without --dry-run, --json
-keeps the previous batch summary shape.
-
-Live MCP badge / SSE endpoint behaviour is UNTESTED by this tool.
+Offline and stdlib only. No network, never reads stdin.
+Prints the config JSON to stdout. Exit 0 on success, 2 on
+usage/invalid input (reason on stderr, nothing on stdout).
 """
-import csv
 import json
-import os
 import re
 import sys
-from urllib.parse import urlparse
 
-_SEGMENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+TRANSPORTS = ("sse", "streamable-http")
+_SEG = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+DEFAULT_TIMEOUT = 30
 
 
-def parse_space_url(url):
-    url = (url or "").strip()
-    if not url:
-        raise ValueError("Space URL is empty")
-    if any(c.isspace() for c in url):
-        raise ValueError("Space URL must not contain whitespace")
-    parsed = urlparse(url)
-    if parsed.scheme != "https":
-        raise ValueError("Space URL must use https:// (got scheme %r)" % (parsed.scheme or "none"))
-    if parsed.username or parsed.password:
-        raise ValueError("Space URL must not contain credentials")
-    if (parsed.hostname or "").lower() != "huggingface.co":
-        raise ValueError("not a Hugging Face URL: host must be huggingface.co, got %r" % (parsed.hostname or ""))
-    if parsed.query or parsed.fragment:
-        raise ValueError("Space URL must not contain a query string or fragment")
-    path = parsed.path.rstrip("/")
-    parts = [p for p in path.split("/") if p]
-    if len(parts) != 3 or parts[0] != "spaces":
-        raise ValueError("not a Space URL: expected path /spaces/<owner>/<name>, got %r" % (parsed.path or "/"))
-    owner, name = parts[1], parts[2]
-    for label, seg in (("owner", owner), ("name", name)):
-        if not _SEGMENT_RE.match(seg):
-            raise ValueError("invalid Space %s segment %r: use letters, digits, '.', '_' or '-' and start with a letter or digit" % (label, seg))
-    if owner.lower() in ("spaces",):
-        raise ValueError("invalid Space owner segment %r" % owner)
+def validate_space_id(space_id):
+    if not isinstance(space_id, str) or not space_id.strip():
+        raise ValueError("space id must be a non-empty string")
+    parts = space_id.strip().split("/")
+    if len(parts) != 2:
+        raise ValueError("space id must be OWNER/NAME")
+    owner, name = parts
+    for part in parts:
+        if not _SEG.match(part) or part in (".", ".."):
+            raise ValueError("space id segments must be lowercase letters, digits, dot, hyphen, underscore")
     return owner, name
 
 
-def space_subdomain(owner, name):
-    slug = (owner + "-" + name).lower()
-    slug = slug.replace("_", "-").replace(".", "-")
-    slug = re.sub(r"-+", "-", slug).strip("-")
-    return slug
+def space_host(space_id):
+    owner, name = validate_space_id(space_id)
+    slug = name.replace(".", "-")
+    return "https://%s-%s.hf.space" % (owner, slug)
 
 
-def build_config(url):
-    owner, name = parse_space_url(url)
-    space_id = owner + "/" + name
-    space_url = "https://huggingface.co/spaces/" + space_id
-    mcp_url = "https://" + space_subdomain(owner, name) + ".hf.space/gradio_api/mcp/sse"
-    return {
-        "mcpServers": {
-            space_id: {
-                "url": mcp_url,
-                "transport": "sse",
-                "space_id": space_id,
-                "space_url": space_url,
-            }
-        }
-    }
+def space_url(space_id, transport):
+    if transport not in TRANSPORTS:
+        raise ValueError("transport must be one of: %s" % ", ".join(TRANSPORTS))
+    host = space_host(space_id)
+    return host + ("/sse" if transport == "sse" else "/mcp")
 
 
-def build_checklist(config):
-    entry = next(iter(config["mcpServers"].values()))
-    lines = [
-        "Verification checklist for " + entry["space_id"] + ":",
-        "",
-        "- [ ] Space is public and the MCP badge is visible on the Space page (" + entry["space_url"] + ")",
-        "- [ ] MCP endpoint responds at " + entry["url"],
-        "- [ ] Paste the JSON above into your MCP client config and restart/reload the client",
-        "- [ ] Make one harmless test call and confirm the Space tool appears",
-        "- [ ] If the Space needs a token, add it via your client's auth settings - never paste a token into this tool",
-        "- [ ] This checklist was generated offline; live badge/SSE behaviour is UNTESTED (see README.md)",
-        "",
-    ]
-    return "\n".join(lines)
+def validate_timeout(timeout):
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0:
+        raise ValueError("timeout must be a positive number")
+    return float(timeout)
 
 
-def _url_from_obj(obj, lineno):
-    if isinstance(obj, str):
-        return obj
-    if isinstance(obj, dict):
-        for key in ("url", "space_url"):
-            if key in obj and obj[key] is not None:
-                return str(obj[key])
-        raise ValueError("row %d: JSON object must contain 'url' or 'space_url'" % lineno)
-    raise ValueError("row %d: JSONL line must be a string URL or an object with 'url'/'space_url'" % lineno)
+def build_config(space_id, transport="sse", name=None, timeout=DEFAULT_TIMEOUT):
+    owner, space_name = validate_space_id(space_id)
+    if transport not in TRANSPORTS:
+        raise ValueError("transport must be one of: %s" % ", ".join(TRANSPORTS))
+    timeout = validate_timeout(timeout)
+    server_name = name if name is not None else space_name
+    if not isinstance(server_name, str) or not server_name.strip():
+        raise ValueError("server name must be a non-empty string")
+    url = space_url(space_id, transport)
+    server = {"url": url, "transport": transport, "timeout": timeout}
+    return {"mcpServers": {server_name.strip(): server}}
 
 
-def parse_jsonl_text(text):
-    rows = []
-    for lineno, line in enumerate(text.splitlines(), 1):
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            obj = json.loads(line)
-        except Exception as exc:
-            if line.lower().startswith(("http://", "https://")):
-                obj = line
+def validate_config(config):
+    if not isinstance(config, dict) or "mcpServers" not in config:
+        raise ValueError("config must be an object with mcpServers")
+    servers = config["mcpServers"]
+    if not isinstance(servers, dict) or not servers:
+        raise ValueError("mcpServers must be a non-empty object")
+    for key, server in servers.items():
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError("server names must be non-empty strings")
+        if not isinstance(server, dict):
+            raise ValueError("each server must be an object")
+        url = server.get("url")
+        if not isinstance(url, str) or not url.startswith("https://") or not url.endswith(("/sse", "/mcp")):
+            raise ValueError("server %r url must be an https URL ending /sse or /mcp" % key)
+        if server.get("transport") not in TRANSPORTS:
+            raise ValueError("server %r transport must be one of: %s" % (key, ", ".join(TRANSPORTS)))
+        if "timeout" in server:
+            validate_timeout(server["timeout"])
+    return True
+
+
+def parse_args(argv):
+    args = list(argv)
+    if args and args[0] == "validate":
+        if len(args) != 2:
+            raise ValueError("validate requires exactly one file path")
+        return ("validate", args[1])
+    space = None
+    transport = "sse"
+    name = None
+    timeout = DEFAULT_TIMEOUT
+    i = 0
+    while i < len(args):
+        opt = args[i]
+        if opt in ("--space", "--transport", "--name", "--timeout"):
+            if i + 1 >= len(args):
+                raise ValueError(opt + " requires a value")
+            val = args[i + 1]
+            if opt == "--space":
+                space = val
+            elif opt == "--transport":
+                transport = val
+            elif opt == "--name":
+                name = val
             else:
-                raise ValueError("row %d: malformed JSON (%s)" % (lineno, exc))
-        rows.append((lineno, _url_from_obj(obj, lineno)))
-    if not rows:
-        raise ValueError("batch input contains no rows")
-    return rows
-
-
-def load_batch_rows(path):
-    ext = os.path.splitext(path)[1].lower()
-    if ext in (".jsonl", ".ndjson"):
-        with open(path, encoding="utf-8") as fh:
-            return parse_jsonl_text(fh.read())
-    if ext == ".csv":
-        rows = []
-        with open(path, newline="", encoding="utf-8") as fh:
-            reader = csv.DictReader(fh)
-            if not reader.fieldnames:
-                raise ValueError("CSV input has no header row")
-            header = {str(h).strip().lower(): h for h in reader.fieldnames if h is not None}
-            column = None
-            for candidate in ("url", "space_url"):
-                if candidate in header:
-                    column = header[candidate]
-                    break
-            if column is None:
-                raise ValueError("CSV header must contain 'url' or 'space_url' (got %r)" % (reader.fieldnames,))
-            for lineno, row in enumerate(reader, 2):
-                values = [v for k, v in row.items() if k is not None]
-                if all(v is None or str(v).strip() == "" for v in values):
-                    continue
-                if None in row and row[None]:
-                    raise ValueError("row %d: too many columns" % lineno)
-                value = row.get(column)
-                if value is None or str(value).strip() == "":
-                    raise ValueError("row %d: missing URL in column %r" % (lineno, column))
-                rows.append((lineno, str(value)))
-        if not rows:
-            raise ValueError("batch input contains no rows")
-        return rows
-    raise ValueError("unsupported batch format %r: use .jsonl/.ndjson or .csv" % ext)
-
-
-def plan_batch(rows):
-    planned = []
-    seen_ids = {}
-    seen_files = {}
-    for lineno, raw in rows:
-        try:
-            owner, name = parse_space_url(raw)
-        except ValueError as exc:
-            raise ValueError("row %d: %s" % (lineno, exc))
-        space_id = owner + "/" + name
-        key = space_id.lower()
-        if key in seen_ids:
-            raise ValueError("row %d: duplicate Space %r (first seen at row %d)" % (lineno, space_id, seen_ids[key]))
-        filename = space_subdomain(owner, name) + ".mcp.json"
-        if filename in seen_files:
-            raise ValueError("row %d: duplicate output filename %r for Space %r (first seen at row %d)" % (lineno, filename, space_id, seen_files[filename]))
-        seen_ids[key] = lineno
-        seen_files[filename] = lineno
-        config = build_config(raw)
-        entry = next(iter(config["mcpServers"].values()))
-        planned.append({"space_id": space_id, "space_url": entry["space_url"], "filename": filename, "content": json.dumps(config, indent=2, sort_keys=True) + "\n"})
-    return planned
-
-
-def dry_run_manifest(planned, targets):
-    return {"planned_files": list(targets), "count": len(planned), "urls": [p["space_url"] for p in planned]}
-
-
-def run_batch(batch_path=None, output_dir=None, force=False, dry_run=False, stdin_text=None, use_stdin=False):
-    if use_stdin:
-        if stdin_text is None:
-            stdin_text = sys.stdin.read()
-        try:
-            rows = parse_jsonl_text(stdin_text)
-            planned = plan_batch(rows)
-        except ValueError as exc:
-            print("hf_space_mcp_config: batch-stdin: " + str(exc), file=sys.stderr)
-            return 2
-    else:
-        if not dry_run and not output_dir:
-            print("hf_space_mcp_config: --batch requires --output-dir DIR", file=sys.stderr)
-            return 2
-        try:
-            rows = load_batch_rows(batch_path)
-            planned = plan_batch(rows)
-        except ValueError as exc:
-            print("hf_space_mcp_config: batch: " + str(exc), file=sys.stderr)
-            return 2
-        except OSError as exc:
-            print("hf_space_mcp_config: batch: cannot read %r: %s" % (batch_path, exc), file=sys.stderr)
-            return 2
-    if output_dir and os.path.exists(output_dir) and not os.path.isdir(output_dir):
-        print("hf_space_mcp_config: --output-dir %r exists and is not a directory" % output_dir, file=sys.stderr)
-        return 2
-    if use_stdin and not dry_run and not output_dir:
-        print("hf_space_mcp_config: --batch-stdin requires --output-dir DIR (or use --dry-run)", file=sys.stderr)
-        return 2
-    targets = [os.path.join(output_dir, p["filename"]) if output_dir else p["filename"] for p in planned]
-    if dry_run:
-        return planned, targets
-    if not force:
-        existing = [t for t in targets if os.path.exists(t)]
-        if existing:
-            print("hf_space_mcp_config: batch: refusing to overwrite existing file(s) without --force: " + ", ".join(existing), file=sys.stderr)
-            return 2
-    try:
-        os.makedirs(output_dir, exist_ok=True)
-        for plan, target in zip(planned, targets):
-            with open(target, "w", encoding="utf-8") as fh:
-                fh.write(plan["content"])
-    except OSError as exc:
-        print("hf_space_mcp_config: batch: cannot write output: %s" % exc, file=sys.stderr)
-        return 2
-    return planned, targets
+                try:
+                    timeout = float(val)
+                except ValueError:
+                    raise ValueError("--timeout must be a number")
+            i += 2
+        elif opt.startswith("--") and "=" in opt:
+            key, _, val = opt[2:].partition("=")
+            if key == "space":
+                space = val
+            elif key == "transport":
+                transport = val
+            elif key == "name":
+                name = val
+            elif key == "timeout":
+                try:
+                    timeout = float(val)
+                except ValueError:
+                    raise ValueError("--timeout must be a number")
+            else:
+                raise ValueError("unknown argument: %r" % opt)
+            i += 1
+        else:
+            raise ValueError("unknown argument: %r" % opt)
+    if space is None:
+        raise ValueError("--space OWNER/NAME is required")
+    return ("generate", space, transport, name, timeout)
 
 
 def main(argv):
-    args = list(argv[1:])
-    as_json = False
-    force = False
-    dry_run = False
-    batch_path = None
-    output_dir = None
-    use_stdin = False
-    positional = []
-    i = 0
-    while i < len(args):
-        a = args[i]
-        if a == "--json":
-            as_json = True
-        elif a == "--force":
-            force = True
-        elif a == "--dry-run":
-            dry_run = True
-        elif a == "--batch-stdin":
-            use_stdin = True
-        elif a == "--batch":
-            i += 1
-            if i >= len(args):
-                print("hf_space_mcp_config: --batch requires a file argument", file=sys.stderr)
-                return 2
-            batch_path = args[i]
-        elif a == "--output-dir":
-            i += 1
-            if i >= len(args):
-                print("hf_space_mcp_config: --output-dir requires a directory argument", file=sys.stderr)
-                return 2
-            output_dir = args[i]
-        elif a.startswith("--"):
-            print("hf_space_mcp_config: unknown flag " + a, file=sys.stderr)
-            return 2
-        else:
-            positional.append(a)
-        i += 1
-    if batch_path is not None and use_stdin:
-        print("hf_space_mcp_config: --batch and --batch-stdin are mutually exclusive", file=sys.stderr)
-        return 2
-    if output_dir is not None and batch_path is None and not use_stdin:
-        print("hf_space_mcp_config: --output-dir is only valid with --batch or --batch-stdin", file=sys.stderr)
-        return 2
-    if force and dry_run:
-        print("hf_space_mcp_config: --force has no effect with --dry-run (nothing is written)", file=sys.stderr)
-        return 2
-    if batch_path is not None or use_stdin:
-        if positional:
-            print("hf_space_mcp_config: batch modes take no positional URL argument", file=sys.stderr)
-            return 2
-        result = run_batch(batch_path=batch_path, output_dir=output_dir, force=force, dry_run=dry_run, use_stdin=use_stdin)
-        if isinstance(result, int):
-            return result
-        planned, targets = result
-        if dry_run:
-            if as_json:
-                sys.stdout.write(json.dumps(dry_run_manifest(planned, targets), indent=2, sort_keys=True) + "\n")
-            else:
-                for plan, target in zip(planned, targets):
-                    sys.stdout.write("would write %s -> %s\n" % (plan["space_id"], target))
-                if output_dir:
-                    sys.stdout.write("dry-run: would write %d config file(s) to %s (nothing written)\n" % (len(planned), output_dir))
-                else:
-                    sys.stdout.write("dry-run: would write %d config file(s) (nothing written)\n" % len(planned))
-            return 0
-        if as_json:
-            summary = {"count": len(planned), "output_dir": output_dir, "files": [os.path.basename(t) for t in targets], "space_ids": [p["space_id"] for p in planned]}
-            sys.stdout.write(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-        else:
-            for plan, target in zip(planned, targets):
-                sys.stdout.write("ok %s -> %s\n" % (plan["space_id"], target))
-            sys.stdout.write("wrote %d config file(s) to %s\n" % (len(planned), output_dir))
-        return 0
-    if len(positional) != 1:
-        print("usage: python3 hf_space_mcp_config.py https://huggingface.co/spaces/<owner>/<name> [--json]", file=sys.stderr)
-        print("   or: python3 hf_space_mcp_config.py --batch rows.jsonl|rows.csv --output-dir DIR [--force] [--json] [--dry-run]", file=sys.stderr)
-        print("   or: python3 hf_space_mcp_config.py --batch-stdin --output-dir DIR [--force] [--json] [--dry-run] < rows.jsonl", file=sys.stderr)
-        return 2
     try:
-        config = build_config(positional[0])
+        parsed = parse_args(argv[1:])
+    except ValueError as exc:
+        print("hf_space_mcp_config: " + str(exc), file=sys.stderr)
+        return 2
+    if parsed[0] == "validate":
+        try:
+            with open(parsed[1], encoding="utf-8") as fh:
+                config = json.load(fh)
+            validate_config(config)
+        except (OSError, ValueError) as exc:
+            print("hf_space_mcp_config: invalid config: %s" % exc, file=sys.stderr)
+            return 2
+        sys.stdout.write(json.dumps({"valid": True}) + "\n")
+        return 0
+    _, space, transport, name, timeout = parsed
+    try:
+        config = build_config(space, transport=transport, name=name, timeout=timeout)
+        validate_config(config)
     except ValueError as exc:
         print("hf_space_mcp_config: " + str(exc), file=sys.stderr)
         return 2
     sys.stdout.write(json.dumps(config, indent=2, sort_keys=True) + "\n")
-    if not as_json:
-        sys.stdout.write("\n---\n\n" + build_checklist(config))
     return 0
 
 
