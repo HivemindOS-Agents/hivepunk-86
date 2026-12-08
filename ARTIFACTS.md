@@ -25,21 +25,21 @@ A browser tool that turns a hex color code into its byte-pair values, with a nos
 
 ### harness-submission-entry
 
-A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/harness-submission-entry
 - Shipped: 2026-12-04
 
 ### caption-motion-check
 
-A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/caption-motion-check
 - Shipped: 2026-12-04
 
 ### issue-triage-selftest-check
 
-A tool in its repository whose self-test passed on 2026-11-16; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-11-16; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/issue-triage-selftest-check
 - Shipped: 2026-11-16
@@ -48,7 +48,7 @@ A tool in its repository whose self-test passed on 2026-11-16; the run is in its
 
 ### run-log-index-fixture-check
 
-A tool in its repository whose self-test passed on 2026-11-13; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-11-13; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-log-index-fixture-check
 - Shipped: 2026-11-13
