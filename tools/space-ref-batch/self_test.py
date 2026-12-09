@@ -41,10 +41,11 @@ check("batch line numbers",[r["line"] for r in E["results"]]==[3,4,5,6,7,8,9])
 check("invalid fields",all(r["ok"] is False and r["space_id"] is None and r["url"] is None and r["error"] for r in E["results"][1:]))
 check("blank/comment only ok-empty",m.process([""," # x","#y"])=={"ok":True,"total":0,"valid":0,"invalid":0,"skipped_duplicates":0,"results":[]})
 # --- dedupe (library, both transports) ---
+# 7 valid refs (lines 1,2,3,4,5,6,9), 2 kept (1,4), so 5 dropped duplicates.
 DUPES=["https://huggingface.co/spaces/Owner/Name/","owner/name","HTTPS://OWNER--NAME.HF.SPACE/","User--My-Space.hf.space/","user/my-space","https://user-my-space.hf.space/mcp/","# c","","https://HUGGINGFACE.CO/SPACES/OWNER/NAME"]
 for tr,suf in [("streamable-http","/mcp"),("sse","/sse")]:
  D=m.process(DUPES,tr,dedupe=True)
- check("dedupe %s"%tr,D["ok"] is True and D["total"]==2 and D["valid"]==2 and D["invalid"]==0 and D["skipped_duplicates"]==4)
+ check("dedupe %s"%tr,D["ok"] is True and D["total"]==2 and D["valid"]==2 and D["invalid"]==0 and D["skipped_duplicates"]==5)
  check("dedupe lines/first %s"%tr,[r["line"] for r in D["results"]]==[1,4] and D["results"][0]["space_id"]=="Owner/Name" and D["results"][1]["space_id"]=="user/my-space" and all(r["url"].endswith(suf) for r in D["results"]))
  D0=m.process(DUPES,tr)  # default: no dedupe
  check("no-dedupe default %s"%tr,D0["total"]==7 and D0["valid"]==7 and D0["skipped_duplicates"]==0 and [r["line"] for r in D0["results"]]==[1,2,3,4,5,6,9])
