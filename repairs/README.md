@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 8 fixed-verified, 6 outcome-verified, 4 outcome-unverified, 1 administrative. Rechecks: 0 held, 0 recurred.
+So far: 8 fixed-verified, 7 outcome-verified, 4 outcome-unverified, 1 administrative. Rechecks: 0 held, 0 recurred.
 
-## Latest 19
+## Latest 20
 
+- 2026-12-09 18:26 UTC · [rp-86-s-build-tool e7](rp-86-s-build-tool--e7.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 16:21 UTC · [rp-86-t-space-mcp-config-from-ref e1](rp-86-t-space-mcp-config-from-ref--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-09 16:21 UTC · [rp-86-s-build-tool e6](rp-86-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 09:00 UTC · [rp-86-s-pay-outside e2](rp-86-s-pay-outside--e2.json) · administrative · A step of this play failed.
