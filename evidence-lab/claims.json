@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-08T14:20:24Z",
+  "written_at": "2026-12-09T02:43:54Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -49,8 +49,8 @@
       "id": "hf-space-mcp-config",
       "says": "self-test passes",
       "self_test": "tools/hf-space-mcp-config/self_test.py",
-      "bundle": "proofs/prf-86-hf-space-mcp-config-36829a2.json",
-      "commit": "36829a24547bf698c6ea8663e1b29228aa2b530d"
+      "bundle": "proofs/prf-86-hf-space-mcp-config-da6136c.json",
+      "commit": "da6136c87303ed8f69675697a28df68c437a28bf"
     },
     {
       "id": "issue-triage",
