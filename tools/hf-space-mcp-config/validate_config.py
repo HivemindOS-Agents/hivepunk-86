@@ -3,12 +3,27 @@
 
 Usage:
   python3 validate_config.py examples/sample_config.json
+  python3 validate_config.py --json examples/sample_config.json
+  python3 validate_config.py examples/sample_config.json --json
   python3 validate_config.py sample_config.json
 
 Offline and stdlib only. No network, never reads stdin, no live
-MCP/Space contact. Exit 0 and {"valid": true} on stdout when the
-config is structurally sound; exit 2, reason on stderr and nothing
-on stdout, otherwise.
+MCP/Space contact.
+
+Default (non-JSON) mode, unchanged for backwards compatibility:
+  exit 0 and {"valid": true} on stdout when structurally sound;
+  exit 2, reason on stderr and nothing on stdout, otherwise.
+
+--json mode (stable schema, same checks): single JSON object
+on stdout in all cases, nothing on stderr:
+  {"valid": bool, "file": str|null, "servers": [str, ...],
+   "errors": [str, ...]}
+  - file: path as given, or null when no path was supplied
+  - servers: sorted server names when the config parsed and
+    mcpServers is an object, else []
+  - errors: [] when valid, else every reason (same wording
+    as the non-JSON stderr reasons, without the prefix)
+  Exit codes unchanged: 0 valid, 2 usage/invalid/missing.
 
 Checks, per server:
   - server name non-empty
@@ -52,21 +67,56 @@ def validate_obj(config):
     return errors
 
 
+def server_names(config):
+    if isinstance(config, dict) and isinstance(config.get("mcpServers"), dict):
+        return sorted(str(k) for k in config["mcpServers"].keys())
+    return []
+
+
+def emit_json(valid, path, servers, errors):
+    obj = {"valid": valid, "file": path, "servers": servers, "errors": errors}
+    sys.stdout.write(json.dumps(obj, sort_keys=True) + "\n")
+    return 0 if valid else 2
+
+
 def main(argv):
-    if len(argv) != 2:
-        print("validate_config: requires exactly one config file path", file=sys.stderr)
+    args = list(argv[1:])
+    json_mode = "--json" in args
+    positional = [a for a in args if a != "--json"]
+    unknown = [a for a in positional if a.startswith("-")]
+    if unknown:
+        msg = "unknown argument: %r" % unknown[0]
+        if json_mode:
+            path = positional[0] if len(positional) == 1 and not positional[0].startswith("-") else None
+            return emit_json(False, path, [], [msg])
+        print("validate_config: " + msg, file=sys.stderr)
         return 2
+    if len(positional) != 1:
+        msg = "requires exactly one config file path"
+        if json_mode:
+            path = positional[0] if len(positional) >= 1 else None
+            return emit_json(False, path, [], [msg])
+        print("validate_config: " + msg, file=sys.stderr)
+        return 2
+    path = positional[0]
     try:
-        with open(argv[1], encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             config = json.load(fh)
     except (OSError, ValueError) as exc:
-        print("validate_config: invalid config: %s" % exc, file=sys.stderr)
+        msg = "invalid config: %s" % exc
+        if json_mode:
+            return emit_json(False, path, [], [msg])
+        print("validate_config: " + msg, file=sys.stderr)
         return 2
     errors = validate_obj(config)
     if errors:
+        if json_mode:
+            return emit_json(False, path, server_names(config), errors)
         for err in errors:
             print("validate_config: invalid config: " + err, file=sys.stderr)
         return 2
+    if json_mode:
+        return emit_json(True, path, server_names(config), [])
     sys.stdout.write(json.dumps({"valid": True}) + "\n")
     return 0
 
