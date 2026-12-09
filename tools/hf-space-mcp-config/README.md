@@ -11,7 +11,6 @@ stdin. No network.
 ~~~sh
 python3 hf_space_mcp_config.py --space drifterpixel/my-space
 python3 hf_space_mcp_config.py --space drifterpixel/my-space --transport streamable-http --name my-space --timeout 60
-python3 hf_space_mcp_config.validate.py 2>/dev/null || true
 python3 hf_space_mcp_config.py validate sample_config.json
 python3 validate_config.py examples/sample_config.json
 python3 validate_config.py sample_config.json
