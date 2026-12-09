@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-s-pay-outside",
+  "episode": 2,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261206T074616Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "No vetted service was used or paid, and the report does not name the services compared or the checked-list result for x402.freeq.one.",
+    "hash": "no vetted service was used or paid, and the report does not name the services compared or the checked-list result for x#freeq.one.",
+    "laterCauses": [
+      "No vetted service was used, and the output did not report that none fits while naming the compared services."
+    ],
+    "hashes": [
+      "no vetted service was used or paid, and the report does not name the services compared or the checked-list result for x#freeq.one.",
+      "no vetted service was used, and the output did not report that none fits while naming the compared services."
+    ]
+  },
+  "openedAt": "2026-12-06T07:46:24.414Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "policy skip: No vetted outside service under $1 fits this step (capability: search; compared: agensi.opendata.best, x402.opendata.best).",
+    "at": "2026-12-09T09:00:41.592Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-16T09:00:41.592Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+}
