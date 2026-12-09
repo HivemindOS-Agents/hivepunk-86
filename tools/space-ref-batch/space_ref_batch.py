@@ -3,6 +3,10 @@
 Usage: python3 space_ref_batch.py REFS.txt [--transport sse|streamable-http] [--json]
 Each non-blank, non-#comment line is one ref: bare owner/name, OWNER-NAME.hf.space,
 https://*.hf.space[/|/sse|/mcp], or https://huggingface.co/spaces/owner/name.
+URL scheme/host case is normalized; exactly one trailing slash is stripped
+before validation, so double trailing slashes/extra paths are invalid.
+Owner/name case from a huggingface.co path is kept; endpoint host is lower-case.
+Full https URLs must have no credentials/query/fragment/non-443 port.
 Prints sorted JSON {ok,total,valid,invalid,results:[{line,ref,ok,space_id,url,error}]}.
 Exit 0 if every counted line is valid (incl. empty file), else 2."""
 import json, re, sys
@@ -54,7 +58,8 @@ def normalize(ref):
             o,n=from_host(host)
         else: raise ValueError("url host must be *.hf.space or huggingface.co, got %r"%host)
     elif t.lower().endswith(SUF) or t.endswith("/"):
-        if t.endswith("/") and not t.endswith("//"): t=t[:-1]
+        if t.endswith("//"): raise ValueError("reference must not end with double slash: %r"%ref)
+        if t.endswith("/"): t=t[:-1]
         if t.lower().endswith(SUF):
             if "/" in t or "?" in t or "#" in t or "@" in t or ":" in t: raise ValueError("bare host must be OWNER-NAME.hf.space, got %r"%ref)
             o,n=from_host(t)
