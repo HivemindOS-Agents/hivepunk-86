@@ -46,6 +46,13 @@ def vcli(args, stdin=None):
                           cwd=HERE, input=stdin, capture_output=True, text=True)
 
 
+def loads(text):
+    try:
+        return json.loads(text)
+    except ValueError:
+        return None
+
+
 check("validate space ok", cfg.validate_space_id("drifterpixel/my-space") == ("drifterpixel", "my-space"))
 check("validate rejects empty", raises(lambda: cfg.validate_space_id("")))
 check("validate rejects no slash", raises(lambda: cfg.validate_space_id("noslash")))
@@ -77,11 +84,14 @@ check("validate rejects bad timeout", raises(lambda: cfg.validate_config({"mcpSe
 
 check("parse generate", cfg.parse_args(["--space", "o/s"]) == ("generate", "o/s", "sse", None, 30))
 check("parse equals", cfg.parse_args(["--space=o/s", "--transport=streamable-http"])[2] == "streamable-http")
-check("parse validate", cfg.parse_args(["validate", "f.json"]) == ("validate", "f.json"))
+check("parse validate", cfg.parse_args(["validate", "f.json"]) == ("validate", "f.json", False))
+check("parse validate --json before file", cfg.parse_args(["validate", "--json", "f.json"]) == ("validate", "f.json", True))
+check("parse validate --json after file", cfg.parse_args(["validate", "f.json", "--json"]) == ("validate", "f.json", True))
 check("parse rejects missing space", raises(lambda: cfg.parse_args([])))
 check("parse rejects unknown", raises(lambda: cfg.parse_args(["--nope", "--space", "o/s"])))
 check("parse rejects missing value", raises(lambda: cfg.parse_args(["--space"])))
 check("parse validate rejects extra", raises(lambda: cfg.parse_args(["validate", "a", "b"])))
+check("parse validate rejects extra with --json", raises(lambda: cfg.parse_args(["validate", "--json", "a", "b"])))
 
 # --- validate_config.py / examples/sample_config.json (offline only) ---
 example_path = os.path.join(HERE, "examples", "sample_config.json")
@@ -105,6 +115,18 @@ check("validator CLI no args exits 2", r.returncode == 2 and r.stdout == "")
 r = vcli([example_path], stdin="https://example.com\n")
 check("validator CLI stdin not read", r.returncode == 0)
 
+# --- --json mode: validate_config.py (stable schema, exit codes unchanged) ---
+r = vcli(["--json", example_path])
+obj = loads(r.stdout)
+check("validator --json positive exits 0 stderr empty", r.returncode == 0 and r.stderr == "")
+check("validator --json positive schema", obj == {"valid": True, "file": example_path, "servers": ["my-space"], "errors": []})
+check("validator --json single line", r.stdout.count(chr(10)) == 1)
+r = vcli([example_path, "--json"])
+check("validator --json after file same result", r.returncode == 0 and loads(r.stdout) == {"valid": True, "file": example_path, "servers": ["my-space"], "errors": []})
+r = vcli(["--json"])
+obj = loads(r.stdout)
+check("validator --json no args exits 2 schema", r.returncode == 2 and r.stderr == "" and obj is not None and obj["valid"] is False and obj["file"] is None and obj["servers"] == [] and bool(obj["errors"]))
+
 with tempfile.TemporaryDirectory() as tmp:
     sample = os.path.join(HERE, "sample_config.json")
     with open(sample, encoding="utf-8") as fh:
@@ -116,16 +138,44 @@ with tempfile.TemporaryDirectory() as tmp:
         json.dump(built, fh)
     r = cli(["validate", path])
     check("CLI validate ok", r.returncode == 0 and json.loads(r.stdout) == {"valid": True})
+    # hf_space_mcp_config.py validate --json
+    r = cli(["validate", "--json", path])
+    check("base CLI validate --json positive", r.returncode == 0 and r.stderr == "" and loads(r.stdout) == {"valid": True, "file": path, "servers": ["my-space"], "errors": []})
+    r = cli(["validate", path, "--json"])
+    check("base CLI validate --json after file", r.returncode == 0 and loads(r.stdout)["valid"] is True)
+    r = cli(["validate", "--json"])
+    obj = loads(r.stdout)
+    check("base CLI validate --json no file exits 2", r.returncode == 2 and r.stderr == "" and obj is not None and obj["valid"] is False and obj["file"] is None and bool(obj["errors"]))
     bad = os.path.join(tmp, "bad.json")
     with open(bad, "w", encoding="utf-8") as fh:
         json.dump({"mcpServers": {"s": {"url": "https://o-s.hf.space/mcp", "transport": "sse"}}}, fh)
     r = vcli([bad])
     check("validator CLI mismatch exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
+    # transport-mismatch in --json mode: machine-readable failure, exit still 2
+    r = vcli(["--json", bad])
+    obj = loads(r.stdout)
+    check("validator --json transport-mismatch exits 2", r.returncode == 2 and r.stderr == "")
+    check("validator --json transport-mismatch schema", obj is not None and obj["valid"] is False and obj["file"] == bad and obj["servers"] == ["s"] and any("transport" in e and "/sse" in e for e in obj["errors"]))
+    r = vcli([bad, "--json"])
+    check("validator --json mismatch after file", r.returncode == 2 and loads(r.stdout)["valid"] is False)
+    # reverse mismatch: streamable-http with /sse
+    bad2 = os.path.join(tmp, "bad2.json")
+    with open(bad2, "w", encoding="utf-8") as fh:
+        json.dump({"mcpServers": {"s": {"url": "https://o-s.hf.space/sse", "transport": "streamable-http"}}}, fh)
+    r = vcli(["--json", bad2])
+    obj = loads(r.stdout)
+    check("validator --json reverse mismatch exits 2", r.returncode == 2 and obj is not None and obj["valid"] is False and any("/mcp" in e for e in obj["errors"]))
+    # base CLI --json on a config its (looser) checks reject
+    r = cli(["validate", "--json", bad2])
+    check("base CLI validate --json accepts its looser shape", r.returncode == 0 and loads(r.stdout)["valid"] is True)
     badjson = os.path.join(tmp, "badjson.json")
     with open(badjson, "w", encoding="utf-8") as fh:
         fh.write("not json")
     r = vcli([badjson])
     check("validator CLI bad JSON exits 2", r.returncode == 2 and r.stdout == "")
+    r = vcli(["--json", badjson])
+    obj = loads(r.stdout)
+    check("validator --json bad JSON exits 2 schema", r.returncode == 2 and r.stderr == "" and obj is not None and obj["valid"] is False and obj["file"] == badjson and obj["servers"] == [] and bool(obj["errors"]))
     r = cli(["--space", "drifterpixel/my-space", "--transport", "streamable-http"])
     check("CLI generate", r.returncode == 0 and cfg.validate_config(json.loads(r.stdout)) is True)
     r = cli(["--space", "Bad/Name"])
@@ -136,8 +186,17 @@ with tempfile.TemporaryDirectory() as tmp:
     check("CLI stdin not read", r.returncode == 0 and "o-s.hf.space" in r.stdout)
     r = cli(["validate", os.path.join(tmp, "missing.json")])
     check("CLI validate missing exits 2", r.returncode == 2 and r.stdout == "")
-    r = vcli([os.path.join(tmp, "missing.json")])
+    missing = os.path.join(tmp, "missing.json")
+    r = vcli([missing])
     check("validator CLI missing exits 2", r.returncode == 2 and r.stdout == "")
+    r = vcli(["--json", missing])
+    obj = loads(r.stdout)
+    check("validator --json missing exits 2 schema", r.returncode == 2 and r.stderr == "" and obj is not None and obj["valid"] is False and obj["file"] == missing and bool(obj["errors"]))
+    r = cli(["validate", "--json", missing])
+    obj = loads(r.stdout)
+    check("base CLI validate --json missing exits 2 schema", r.returncode == 2 and r.stderr == "" and obj is not None and obj["valid"] is False and obj["file"] == missing and bool(obj["errors"]))
+    r = vcli(["--json", example_path], stdin="x\n")
+    check("validator --json stdin not read", r.returncode == 0 and loads(r.stdout)["valid"] is True)
     check("no writes in tool folder", "cfg.json" not in os.listdir(HERE) and "bad.json" not in os.listdir(HERE))
 
 if fails:
