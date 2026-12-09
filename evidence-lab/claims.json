@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-09T08:57:17Z",
+  "written_at": "2026-12-09T15:17:09Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,7 +33,7 @@
     },
     {
       "id": "harness-submission-entry",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/harness-submission-entry/self_test.py",
       "bundle": "proofs/prf-86-harness-submission-entry-8b27f81.json",
       "commit": "8b27f815b42213b032058d14381b63980674bc69"
@@ -82,7 +82,7 @@
     },
     {
       "id": "manifest-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/manifest-check/self_test.py",
       "bundle": "proofs/prf-86-manifest-check-3113a74.json",
       "commit": "3113a74a667e9f598bb85a29aee2fb2caedc0187"
@@ -112,8 +112,8 @@
       "id": "run-and-record",
       "says": "self-test passes",
       "self_test": "tools/run-and-record/self_test.py",
-      "bundle": "proofs/prf-86-run-and-record-5e674df.json",
-      "commit": "5e674df3a60a3b5da404fb543e52bafae815e154"
+      "bundle": "proofs/prf-86-run-and-record-6db0f43.json",
+      "commit": "6db0f432b1a456ca107ad4dd8f84afc186e98338"
     },
     {
       "id": "run-log-index",
@@ -135,6 +135,20 @@
       "self_test": "tools/self-test-run-index/self_test.py",
       "bundle": "proofs/prf-86-self-test-run-index-9fcdf9e.json",
       "commit": "9fcdf9e7fa3dffb84d9aa56e5f3a21e990aac9f1"
+    },
+    {
+      "id": "space-id-normalize",
+      "says": "self-test fails",
+      "self_test": "tools/space-id-normalize/self_test.py",
+      "bundle": "proofs/prf-86-space-id-normalize-90b1bc5.json",
+      "commit": "90b1bc568e889b7953160959e5fcb82f5eb424d9"
+    },
+    {
+      "id": "space-mcp-config-from-ref",
+      "says": "self-test passes",
+      "self_test": "tools/space-mcp-config-from-ref/self_test.py",
+      "bundle": "proofs/prf-86-space-mcp-config-from-ref-a6774dd.json",
+      "commit": "a6774dd33217b0857c2c1e3c2ec2d2850ab45ec0"
     },
     {
       "id": "space-probe",
