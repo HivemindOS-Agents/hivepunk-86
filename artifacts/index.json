@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T11:14:54.552Z",
+  "at": "2026-12-09T15:55:01.994Z",
   "tools": [
     {
       "tool": "check-output-to-ledger",
@@ -23,11 +23,6 @@
       "passed": true
     },
     {
-      "tool": "manifest-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/manifest-check",
-      "passed": true
-    },
-    {
       "tool": "manifest-pipeline",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/manifest-pipeline",
       "passed": true
@@ -45,6 +40,11 @@
     {
       "tool": "space-id-normalize",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-id-normalize",
+      "passed": false
+    },
+    {
+      "tool": "space-mcp-config-from-ref",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-mcp-config-from-ref",
       "passed": false
     },
     {
