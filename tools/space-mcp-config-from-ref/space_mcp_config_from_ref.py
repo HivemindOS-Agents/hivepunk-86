@@ -9,6 +9,12 @@ Accepted references (build mode):
   - https URL on *.hf.space host, path '', '/', '/sse' or '/mcp'
     (optional trailing slash on those paths)
   - https://huggingface.co/spaces/owner/name (optional trailing slash)
+URL scheme/host case is normalized (case-insensitive); exactly one
+trailing slash is stripped before validation, so a double trailing
+slash or an extra path segment is invalid. Owner/name case from a
+huggingface.co URL path is kept as given (endpoint host is
+lower-cased); owner/name derived from a *.hf.space host is
+lower-cased with the host. Bare owner/name must be lowercase.
 Full https URLs must have no credentials, query, fragment, or
 non-443 port.
 
@@ -41,6 +47,7 @@ import sys
 from urllib.parse import urlparse
 
 SEG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+SEG_RE_ANYCASE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 HOST_SEG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 HF_SPACE_SUFFIX = ".hf.space"
 TRANSPORTS = ("sse", "streamable-http")
@@ -49,9 +56,11 @@ TRANSPORT_PATH = {"sse": "/sse", "streamable-http": "/mcp"}
 VALIDATE_PATHS = ("/sse", "/mcp", "/sse/", "/mcp/")
 
 
-def _check_segment(value, what):
-    if not SEG_RE.match(value) or value in (".", "..") or ".." in value:
-        raise ValueError("%s must be lowercase letters/digits/./-/_ starting alphanumeric, got %r" % (what, value))
+def _check_segment(value, what, allow_upper=False):
+    pattern = SEG_RE_ANYCASE if allow_upper else SEG_RE
+    hint = "letters/digits/./-/_" if allow_upper else "lowercase letters/digits/./-/_"
+    if not pattern.match(value) or value in (".", "..") or ".." in value:
+        raise ValueError("%s must be %s starting alphanumeric, got %r" % (what, hint, value))
     return value
 
 
@@ -68,7 +77,7 @@ def validate_space_id(space_id):
 
 
 def host_for(owner, name):
-    return "%s-%s.hf.space" % (owner, name.replace(".", "-"))
+    return "%s-%s.hf.space" % (owner.lower(), name.lower().replace(".", "-"))
 
 
 def space_id_from_host(host):
@@ -80,9 +89,13 @@ def space_id_from_host(host):
     prefix = lowered[: -len(HF_SPACE_SUFFIX)]
     if not prefix or "." in prefix:
         raise ValueError("host prefix before .hf.space must be OWNER-NAME with no dot, got %r" % host)
-    if "-" not in prefix:
+    if "--" in prefix:
+        owner, slug = prefix.split("--", 1)
+        slug = slug.replace("--", "-")
+    elif "-" in prefix:
+        owner, slug = prefix.split("-", 1)
+    else:
         raise ValueError("host must be OWNER-NAME.hf.space, got %r" % host)
-    owner, slug = prefix.split("-", 1)
     if not HOST_SEG_RE.match(owner):
         raise ValueError("owner in host must start alphanumeric then letters/digits/-/_, got %r" % owner)
     if not HOST_SEG_RE.match(slug):
@@ -98,7 +111,7 @@ def normalize_ref(ref):
         raise ValueError("reference must not contain whitespace: %r" % ref)
     if "://" in text:
         parsed = urlparse(text)
-        if parsed.scheme != "https":
+        if parsed.scheme.lower() != "https":
             raise ValueError("url must use https, got %r" % parsed.scheme)
         if parsed.username or parsed.password:
             raise ValueError("url must have no credentials")
@@ -115,24 +128,36 @@ def normalize_ref(ref):
         host = (parsed.hostname or "").lower()
         if not host:
             raise ValueError("url must have a host")
-        path = parsed.path or ""
+        raw_path = parsed.path or ""
+        if raw_path.endswith("//"):
+            raise ValueError("url path must not end with a double slash, got %r" % raw_path)
+        path = raw_path
+        if len(path) > 1 and path.endswith("/"):
+            path = path[:-1]
+        elif path == "/":
+            path = ""
         if host == "huggingface.co":
-            trimmed = path[:-1] if path.endswith("/") and len(path) > 1 else path
-            parts = trimmed.split("/")
-            if len(parts) != 4 or parts[0] != "" or parts[1] != "spaces" or not parts[2] or not parts[3]:
-                raise ValueError("huggingface.co url path must be /spaces/OWNER/NAME, got %r" % path)
-            owner, name = validate_space_id(parts[2] + "/" + parts[3])
+            parts = path.split("/")
+            if len(parts) != 4 or parts[0] != "" or parts[1].lower() != "spaces" or not parts[2] or not parts[3]:
+                raise ValueError("huggingface.co url path must be /spaces/OWNER/NAME, got %r" % raw_path)
+            owner = _check_segment(parts[2], "owner", allow_upper=True)
+            name = _check_segment(parts[3], "name", allow_upper=True)
         elif host.endswith(HF_SPACE_SUFFIX):
-            if path not in ("", "/", "/sse", "/mcp", "/sse/", "/mcp/"):
-                raise ValueError("hf.space url path must be '', '/', '/sse' or '/mcp', got %r" % path)
+            if path not in ("", "/sse", "/mcp"):
+                raise ValueError("hf.space url path must be '', '/', '/sse' or '/mcp', got %r" % raw_path)
             owner, name = space_id_from_host(host)
             _check_segment(name, "name"); _check_segment(owner, "owner")
         else:
             raise ValueError("url host must be *.hf.space or huggingface.co, got %r" % host)
-    elif text.lower().endswith(HF_SPACE_SUFFIX):
-        if "/" in text or "?" in text or "#" in text or "@" in text or ":" in text:
-            raise ValueError("bare host must be OWNER-NAME.hf.space with no path/port/credentials, got %r" % ref)
-        owner, name = space_id_from_host(text)
+    elif text.lower().endswith(HF_SPACE_SUFFIX) or text.endswith("/"):
+        if text.endswith("/") and not text.endswith("//"):
+            text = text[:-1]
+        if text.lower().endswith(HF_SPACE_SUFFIX):
+            if "/" in text or "?" in text or "#" in text or "@" in text or ":" in text:
+                raise ValueError("bare host must be OWNER-NAME.hf.space with no path/port/credentials, got %r" % ref)
+            owner, name = space_id_from_host(text)
+        else:
+            owner, name = validate_space_id(text)
         _check_segment(name, "name"); _check_segment(owner, "owner")
     else:
         owner, name = validate_space_id(text)
@@ -192,7 +217,7 @@ def validate_data(data, path=""):
             errors.append("%s: url must be a non-empty string" % label)
         else:
             parsed = urlparse(url)
-            if parsed.scheme != "https":
+            if parsed.scheme.lower() != "https":
                 errors.append("%s: url must use https, got %r" % (label, parsed.scheme))
             elif parsed.username or parsed.password:
                 errors.append("%s: url must have no credentials" % label)
