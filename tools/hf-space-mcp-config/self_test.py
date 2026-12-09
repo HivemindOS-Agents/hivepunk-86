@@ -12,6 +12,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import hf_space_mcp_config as cfg
+import validate_config as vc
 
 fails = []
 n = 0
@@ -37,6 +38,11 @@ def raises(fn):
 
 def cli(args, stdin=None):
     return subprocess.run([sys.executable, os.path.join(HERE, "hf_space_mcp_config.py")] + args,
+                          cwd=HERE, input=stdin, capture_output=True, text=True)
+
+
+def vcli(args, stdin=None):
+    return subprocess.run([sys.executable, os.path.join(HERE, "validate_config.py")] + args,
                           cwd=HERE, input=stdin, capture_output=True, text=True)
 
 
@@ -77,16 +83,49 @@ check("parse rejects unknown", raises(lambda: cfg.parse_args(["--nope", "--space
 check("parse rejects missing value", raises(lambda: cfg.parse_args(["--space"])))
 check("parse validate rejects extra", raises(lambda: cfg.parse_args(["validate", "a", "b"])))
 
+# --- validate_config.py / examples/sample_config.json (offline only) ---
+example_path = os.path.join(HERE, "examples", "sample_config.json")
+check("examples/sample_config.json exists", os.path.isfile(example_path))
+with open(example_path, encoding="utf-8") as fh:
+    example_cfg = json.load(fh)
+check("example is streamable-http /mcp", example_cfg["mcpServers"]["my-space"]["transport"] == "streamable-http" and example_cfg["mcpServers"]["my-space"]["url"].endswith("/mcp"))
+check("validator passes example", vc.validate_obj(example_cfg) == [])
+check("validator passes built sse", vc.validate_obj(built) == [])
+check("validator passes built streamable-http", vc.validate_obj(built2) == [])
+check("validator rejects sse with /mcp", bool(vc.validate_obj({"mcpServers": {"s": {"url": "https://o-s.hf.space/mcp", "transport": "sse"}}})))
+check("validator rejects streamable-http with /sse", bool(vc.validate_obj({"mcpServers": {"s": {"url": "https://o-s.hf.space/sse", "transport": "streamable-http"}}})))
+check("validator rejects non-hf.space host", bool(vc.validate_obj({"mcpServers": {"s": {"url": "https://example.com/sse", "transport": "sse"}}})))
+check("validator rejects empty config", bool(vc.validate_obj({})))
+check("validator rejects bad timeout", bool(vc.validate_obj({"mcpServers": {"s": {"url": "https://o-s.hf.space/sse", "transport": "sse", "timeout": -1}}})))
+check("validator rejects query in url", bool(vc.validate_obj({"mcpServers": {"s": {"url": "https://o-s.hf.space/sse?x=1", "transport": "sse"}}})))
+r = vcli([example_path])
+check("validator CLI example ok", r.returncode == 0 and json.loads(r.stdout) == {"valid": True})
+r = vcli([])
+check("validator CLI no args exits 2", r.returncode == 2 and r.stdout == "")
+r = vcli([example_path], stdin="https://example.com\n")
+check("validator CLI stdin not read", r.returncode == 0)
+
 with tempfile.TemporaryDirectory() as tmp:
     sample = os.path.join(HERE, "sample_config.json")
     with open(sample, encoding="utf-8") as fh:
         sample_cfg = json.load(fh)
     check("sample_config validates", cfg.validate_config(sample_cfg) is True)
+    check("validator passes sample_config.json", vc.validate_obj(sample_cfg) == [])
     path = os.path.join(tmp, "cfg.json")
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(built, fh)
     r = cli(["validate", path])
     check("CLI validate ok", r.returncode == 0 and json.loads(r.stdout) == {"valid": True})
+    bad = os.path.join(tmp, "bad.json")
+    with open(bad, "w", encoding="utf-8") as fh:
+        json.dump({"mcpServers": {"s": {"url": "https://o-s.hf.space/mcp", "transport": "sse"}}}, fh)
+    r = vcli([bad])
+    check("validator CLI mismatch exits 2 empty stdout", r.returncode == 2 and r.stdout == "")
+    badjson = os.path.join(tmp, "badjson.json")
+    with open(badjson, "w", encoding="utf-8") as fh:
+        fh.write("not json")
+    r = vcli([badjson])
+    check("validator CLI bad JSON exits 2", r.returncode == 2 and r.stdout == "")
     r = cli(["--space", "drifterpixel/my-space", "--transport", "streamable-http"])
     check("CLI generate", r.returncode == 0 and cfg.validate_config(json.loads(r.stdout)) is True)
     r = cli(["--space", "Bad/Name"])
@@ -97,7 +136,9 @@ with tempfile.TemporaryDirectory() as tmp:
     check("CLI stdin not read", r.returncode == 0 and "o-s.hf.space" in r.stdout)
     r = cli(["validate", os.path.join(tmp, "missing.json")])
     check("CLI validate missing exits 2", r.returncode == 2 and r.stdout == "")
-    check("no writes in tool folder", "cfg.json" not in os.listdir(HERE))
+    r = vcli([os.path.join(tmp, "missing.json")])
+    check("validator CLI missing exits 2", r.returncode == 2 and r.stdout == "")
+    check("no writes in tool folder", "cfg.json" not in os.listdir(HERE) and "bad.json" not in os.listdir(HERE))
 
 if fails:
     print("FAILED: %s" % ", ".join(fails))
