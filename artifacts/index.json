@@ -1,12 +1,7 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T03:24:59.644Z",
+  "at": "2026-12-09T00:14:53.787Z",
   "tools": [
-    {
-      "tool": "caption-motion-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/caption-motion-check",
-      "passed": true
-    },
     {
       "tool": "check-output-to-ledger",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/check-output-to-ledger",
@@ -45,6 +40,11 @@
     {
       "tool": "rfc-v7-hive-lite",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/rfc-v7-hive-lite",
+      "passed": true
+    },
+    {
+      "tool": "run-and-record",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
       "passed": true
     },
     {
