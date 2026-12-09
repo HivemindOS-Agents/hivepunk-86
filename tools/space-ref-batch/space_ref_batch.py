@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Batch-validate HF Space refs from a file. Offline, stdlib only, no stdin.
-Usage: python3 space_ref_batch.py REFS.txt [--transport sse|streamable-http] [--json]
+Usage: python3 space_ref_batch.py REFS.txt [--transport sse|streamable-http] [--dedupe] [--json]
 Each non-blank, non-#comment line is one ref: bare owner/name, OWNER-NAME.hf.space,
 https://*.hf.space[/|/sse|/mcp], or https://huggingface.co/spaces/owner/name.
 URL scheme/host case is normalized; exactly one trailing slash is stripped
 before validation, so double trailing slashes/extra paths are invalid.
 Owner/name case from a huggingface.co path is kept; endpoint host is lower-case.
 Full https URLs must have no credentials/query/fragment/non-443 port.
-Prints sorted JSON {ok,total,valid,invalid,results:[{line,ref,ok,space_id,url,error}]}.
-Exit 0 if every counted line is valid (incl. empty file), else 2."""
+With --dedupe, later valid refs whose normalized lower-cased endpoint
+identity (host derived from space_id) already appeared are dropped.
+Prints sorted JSON {ok,total,valid,invalid,skipped_duplicates,results:[{line,ref,ok,space_id,url,error}]}.
+total counts kept results (valid+invalid); skipped_duplicates counts dropped dups.
+Exit 0 if every counted (kept) line is valid (incl. empty file), else 2."""
 import json, re, sys
 from urllib.parse import urlparse
 SEG=re.compile(r"^[a-z0-9][a-z0-9._-]*$"); SEGUC=re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
@@ -66,42 +69,49 @@ def normalize(ref):
         else: o,n=sid(t)
     else: o,n=sid(t)
     return "%s/%s"%(o,n), "%s-%s.hf.space"%(o.lower(),n.lower().replace(".","-"))
-def process(lines, transport="streamable-http"):
+def process(lines, transport="streamable-http", dedupe=False):
     if transport not in TPATH: raise ValueError("transport must be 'sse' or 'streamable-http', got %r"%(transport,))
-    results=[]
+    results=[]; seen=set(); skipped=0
     for i,raw in enumerate(lines,1):
         ref=raw.strip()
         if not ref or ref.startswith("#"): continue
         try:
-            s,host=normalize(ref); results.append({"line":i,"ref":ref,"ok":True,"space_id":s,"url":"https://%s%s"%(host,TPATH[transport]),"error":None})
+            s,host=normalize(ref)
+            if dedupe:
+                key=host  # lower-cased endpoint identity derived from normalized space_id
+                if key in seen: skipped+=1; continue
+                seen.add(key)
+            results.append({"line":i,"ref":ref,"ok":True,"space_id":s,"url":"https://%s%s"%(host,TPATH[transport]),"error":None})
         except ValueError as e:
             results.append({"line":i,"ref":ref,"ok":False,"space_id":None,"url":None,"error":str(e)})
     v=sum(1 for r in results if r["ok"])
-    return {"ok":v==len(results),"total":len(results),"valid":v,"invalid":len(results)-v,"results":results}
-def process_file(path,transport="streamable-http"):
-    with open(path,encoding="utf-8") as f: return process(f.read().splitlines(),transport)
+    return {"ok":v==len(results),"total":len(results),"valid":v,"invalid":len(results)-v,"skipped_duplicates":skipped,"results":results}
+def process_file(path,transport="streamable-http",dedupe=False):
+    with open(path,encoding="utf-8") as f: return process(f.read().splitlines(),transport,dedupe)
 def parse(argv):
-    transport="streamable-http"; pos=[]; i=0
+    transport="streamable-http"; dedupe=False; pos=[]; i=0
     while i<len(argv):
         a=argv[i]
         if a=="--json": i+=1
+        elif a=="--dedupe": dedupe=True; i+=1
         elif a=="--transport":
             if i+1>=len(argv): raise ValueError("--transport requires a value")
             transport=argv[i+1]; i+=2
         elif a.startswith("--transport="): transport=a[12:]; i+=1
+        elif a.startswith("--dedupe="): raise ValueError("--dedupe takes no value")
         elif a.startswith("-"): raise ValueError("unknown argument: %r"%a)
         else: pos.append(a); i+=1
     if len(pos)!=1: raise ValueError("requires exactly one refs file")
     if transport not in TPATH: raise ValueError("transport must be 'sse' or 'streamable-http', got %r"%(transport,))
-    return pos[0],transport
+    return pos[0],transport,dedupe
 def main(argv):
     try:
-        path,transport=parse(argv[1:])
-        env=process_file(path,transport)
+        path,transport,dedupe=parse(argv[1:])
+        env=process_file(path,transport,dedupe)
     except FileNotFoundError:
-        env={"ok":False,"total":0,"valid":0,"invalid":0,"results":[]}
+        env={"ok":False,"total":0,"valid":0,"invalid":0,"skipped_duplicates":0,"results":[]}
     except (ValueError,OSError,UnicodeDecodeError):
-        env={"ok":False,"total":0,"valid":0,"invalid":0,"results":[]}
+        env={"ok":False,"total":0,"valid":0,"invalid":0,"skipped_duplicates":0,"results":[]}
     sys.stdout.write(json.dumps(env,sort_keys=True)+"\n")
     return 0 if env["ok"] else 2
 if __name__=="__main__": sys.exit(main(sys.argv))
