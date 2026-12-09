@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T17:25:02.633Z",
+  "at": "2026-12-09T18:05:01.191Z",
   "tools": [
     {
       "tool": "check-output-to-ledger",
@@ -45,7 +45,7 @@
     {
       "tool": "space-mcp-config-from-ref",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-mcp-config-from-ref",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "space-probe",
