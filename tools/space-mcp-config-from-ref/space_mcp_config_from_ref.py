@@ -187,7 +187,7 @@ def validate_data(data, path=""):
             errors.append("%s: entry must be an object" % label)
             continue
         url = entry.get("url")
-        path = None
+        url_path = None
         if not isinstance(url, str) or not url:
             errors.append("%s: url must be a non-empty string" % label)
         else:
@@ -217,20 +217,19 @@ def validate_data(data, path=""):
                         _check_segment(owner, "owner"); _check_segment(slug, "name")
                     except ValueError as exc:
                         errors.append("%s: %s" % (label, exc))
-                path = parsed.path or ""
-                if path not in VALIDATE_PATHS:
-                    errors.append("%s: url path must be /sse or /mcp, got %r" % (label, path))
-                    path_norm = None
+                raw_path = parsed.path or ""
+                if raw_path not in VALIDATE_PATHS:
+                    errors.append("%s: url path must be /sse or /mcp, got %r" % (label, raw_path))
+                    url_path = None
                 else:
-                    path_norm = path[:-1] if path.endswith("/") else path
-                path = path_norm
+                    url_path = raw_path[:-1] if raw_path.endswith("/") else raw_path
         if "transport" in entry:
             transport = entry["transport"]
             if transport not in TRANSPORTS:
                 errors.append("%s: transport must be 'sse' or 'streamable-http', got %r" % (label, transport))
-            elif path is not None and TRANSPORT_PATH[transport] != path:
-                errors.append("%s: transport %r does not match url path %r (expected %r)" % (label, transport, path, TRANSPORT_PATH[transport]))
-    return _validate_envelope(path if isinstance(path, str) else "", servers, errors) if False else _validate_envelope(_file_label(path), servers, errors)
+            elif url_path is not None and TRANSPORT_PATH[transport] != url_path:
+                errors.append("%s: transport %r does not match url path %r (expected %r)" % (label, transport, url_path, TRANSPORT_PATH[transport]))
+    return _validate_envelope(_file_label(path), servers, errors)
 
 
 def _file_label(p):
