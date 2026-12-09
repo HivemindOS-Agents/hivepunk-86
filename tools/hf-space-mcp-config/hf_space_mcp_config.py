@@ -4,10 +4,19 @@
 Usage:
   python3 hf_space_mcp_config.py --space OWNER/NAME [--transport sse|streamable-http] [--name NAME] [--timeout SECONDS]
   python3 hf_space_mcp_config.py validate CONFIG.json
+  python3 hf_space_mcp_config.py validate --json CONFIG.json
+  python3 hf_space_mcp_config.py validate CONFIG.json --json
 
 Offline and stdlib only. No network, never reads stdin.
 Prints the config JSON to stdout. Exit 0 on success, 2 on
 usage/invalid input (reason on stderr, nothing on stdout).
+
+Validate --json mode (stable schema, same checks, exit unchanged):
+single JSON object on stdout in all cases, nothing on stderr:
+  {"valid": bool, "file": str|null, "servers": [str, ...],
+   "errors": [str, ...]}
+Without --json, validate output is unchanged: exit 0 and
+{"valid": true} on stdout, exit 2 reason on stderr otherwise.
 """
 import json
 import re
@@ -87,9 +96,12 @@ def validate_config(config):
 def parse_args(argv):
     args = list(argv)
     if args and args[0] == "validate":
-        if len(args) != 2:
+        rest = args[1:]
+        json_mode = "--json" in rest
+        positional = [a for a in rest if a != "--json"]
+        if len(positional) != 1 or any(a.startswith("-") for a in positional):
             raise ValueError("validate requires exactly one file path")
-        return ("validate", args[1])
+        return ("validate", positional[0], json_mode)
     space = None
     transport = "sse"
     name = None
@@ -136,20 +148,45 @@ def parse_args(argv):
     return ("generate", space, transport, name, timeout)
 
 
+def _server_names(config):
+    if isinstance(config, dict) and isinstance(config.get("mcpServers"), dict):
+        return sorted(str(k) for k in config["mcpServers"].keys())
+    return []
+
+
+def _emit_json(valid, path, servers, errors):
+    obj = {"valid": valid, "file": path, "servers": servers, "errors": errors}
+    sys.stdout.write(json.dumps(obj, sort_keys=True) + "\n")
+    return 0 if valid else 2
+
+
 def main(argv):
+    json_mode = False
+    validate_path = None
     try:
         parsed = parse_args(argv[1:])
     except ValueError as exc:
+        raw = list(argv[1:])
+        if raw and raw[0] == "validate" and "--json" in raw:
+            pos = [a for a in raw[1:] if a != "--json" and not a.startswith("-")]
+            return _emit_json(False, pos[0] if len(pos) == 1 else None, [], [str(exc)])
         print("hf_space_mcp_config: " + str(exc), file=sys.stderr)
         return 2
     if parsed[0] == "validate":
+        _, validate_path, json_mode = parsed
+        config = None
         try:
-            with open(parsed[1], encoding="utf-8") as fh:
+            with open(validate_path, encoding="utf-8") as fh:
                 config = json.load(fh)
             validate_config(config)
         except (OSError, ValueError) as exc:
-            print("hf_space_mcp_config: invalid config: %s" % exc, file=sys.stderr)
+            msg = "invalid config: %s" % exc
+            if json_mode:
+                return _emit_json(False, validate_path, _server_names(config), [msg])
+            print("hf_space_mcp_config: " + msg, file=sys.stderr)
             return 2
+        if json_mode:
+            return _emit_json(True, validate_path, _server_names(config), [])
         sys.stdout.write(json.dumps({"valid": True}) + "\n")
         return 0
     _, space, transport, name, timeout = parsed
