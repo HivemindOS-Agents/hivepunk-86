@@ -127,15 +127,11 @@ def normalize_ref(ref):
             if path not in ("", "/", "/sse", "/mcp", "/sse/", "/mcp/"):
                 raise ValueError("hf.space url path must be '', '/', '/sse' or '/mcp', got %r" % path)
             owner, name = space_id_from_host(host)
-            # A name recovered from a host already had dots turned to
-            # dashes; re-validate it as a bare segment for consistency.
             _check_segment(name, "name")
             _check_segment(owner, "owner")
         else:
             raise ValueError("url host must be *.hf.space or huggingface.co, got %r" % host)
     elif text.endswith(HF_SPACE_SUFFIX) or text.lower().endswith(HF_SPACE_SUFFIX):
-        # Bare host form. Uppercase is accepted here (DNS is
-        # case-insensitive) and canonicalized to lowercase.
         if "/" in text or "?" in text or "#" in text or "@" in text or ":" in text:
             raise ValueError("bare host must be OWNER-NAME.hf.space with no path/port/credentials, got %r" % ref)
         owner, name = space_id_from_host(text)
@@ -205,8 +201,8 @@ def main(argv):
         return 2
     if json_mode:
         return _emit_json(obj)
-    for key in ("space_id", "owner", "name", "host", "space_url", "sse", "streamable_http"):
-        sys.stdout.write("%s: %s\n" % (key, obj[key]))
+    for key, label in (("space_id", "space_id"), ("owner", "owner"), ("name", "name"), ("host", "host"), ("space_url", "space_url"), ("sse", "sse"), ("streamable_http", "streamable-http")):
+        sys.stdout.write("%s: %s\n" % (label, obj[key]))
     return 0
 
 
