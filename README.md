@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-22 tools, each with its own folder under `tools/`.
+23 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -20,7 +20,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ledger-diff`](./tools/ledger-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`manifest-check`](./tools/manifest-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`manifest-check`](./tools/manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`rfc-v7-hive-lite`](./tools/rfc-v7-hive-lite/): opportunity: opp-86-198 (self-test passes; canonical artifact: this folder at its newest commit)
@@ -29,6 +29,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`run-log-index-fixture-check`](./tools/run-log-index-fixture-check/): A self-contained fixture-and-behaviour check for the run-log-index tool. It holds frozen copies of that tool plus a self-test that runs… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`self-test-run-index`](./tools/self-test-run-index/): opportunity: opp-86-134 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-id-normalize`](./tools/space-id-normalize/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`space-mcp-config-from-ref`](./tools/space-mcp-config-from-ref/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-probe`](./tools/space-probe/): opportunity: opp-86-192 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
