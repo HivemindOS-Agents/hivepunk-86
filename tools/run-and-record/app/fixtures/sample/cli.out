@@ -1,0 +1,1 @@
+{"command": ["echo", "hello"], "duration_ms": 0, "error": null, "returncode": 0, "stderr": "", "stdout": "hello\n", "timed_out": false}
