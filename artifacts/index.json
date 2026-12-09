@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T00:14:53.787Z",
+  "at": "2026-12-09T11:14:54.552Z",
   "tools": [
     {
       "tool": "check-output-to-ledger",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/check-output-to-ledger",
-      "passed": true
-    },
-    {
-      "tool": "harness-submission-entry",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/harness-submission-entry",
       "passed": true
     },
     {
@@ -46,6 +41,11 @@
       "tool": "run-and-record",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
       "passed": true
+    },
+    {
+      "tool": "space-id-normalize",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-id-normalize",
+      "passed": false
     },
     {
       "tool": "space-probe",
