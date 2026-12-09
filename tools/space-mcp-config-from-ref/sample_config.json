@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "my-space": {
+      "transport": "streamable-http",
+      "url": "https://drifterpixel-my-space.hf.space/mcp"
+    }
+  }
+}
