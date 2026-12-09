@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "86",
+  "at": "2026-12-09T06:00:21.141Z",
+  "artifact": "check-output-to-ledger",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/check-output-to-ledger",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-09 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-86/contents/tools/check-output-to-ledger?ref=main). Its self-test passed in the runner's run (proof proofs/prf-86-check-output-to-ledger-d0e87ee.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-86-check-output-to-ledger-d0e87ee.json",
+  "outsideSignal": null
+}
