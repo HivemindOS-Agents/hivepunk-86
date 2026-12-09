@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build an MCP client config from a Hugging Face Space reference.
+"""Build and validate MCP client configs from HF Space references.
 
 Offline, stdlib only; no network, never reads stdin.
 
-Accepted references:
+Accepted references (build mode):
   - bare Space ID:        owner/name
   - bare hf.space host:   owner-name.hf.space
   - https URL on *.hf.space host, path '', '/', '/sse' or '/mcp'
@@ -14,11 +14,23 @@ non-443 port.
 
 Usage:
   python3 space_mcp_config_from_ref.py REF [--transport sse|streamable-http] [--json]
+  python3 space_mcp_config_from_ref.py --validate CONFIG.json [--json]
+  python3 space_mcp_config_from_ref.py --validate=CONFIG.json [--json]
 
-Output is always one JSON envelope on stdout:
+Build output is always one JSON envelope on stdout:
   success: {"ok": true, "config": {"mcpServers": {NAME: {"url": ENDPOINT, "transport": TRANSPORT}}}}
   failure: {"ok": false, "error": "..."}
 Exit 0 on success, 2 on any invalid input.
+
+Validate output is always:
+  {"ok": bool, "valid": bool, "file": PATH, "servers": [NAME, ...], "errors": ["...", ...]}
+Exit 0 when valid, 2 otherwise. Validation checks, per server in
+mcpServers: entry is an object, url is https on a valid *.hf.space
+host with path /sse or /mcp (optional trailing slash, no
+credentials/query/fragment/non-443 port), and any declared
+transport is sse/streamable-http matching the path
+(sse -> /sse, streamable-http -> /mcp). A missing transport is
+accepted if the path is /sse or /mcp.
 
 Endpoints: sse -> https://OWNER-SLUG.hf.space/sse
            streamable-http -> https://OWNER-SLUG.hf.space/mcp
@@ -33,6 +45,8 @@ HOST_SEG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 HF_SPACE_SUFFIX = ".hf.space"
 TRANSPORTS = ("sse", "streamable-http")
 DEFAULT_TRANSPORT = "streamable-http"
+TRANSPORT_PATH = {"sse": "/sse", "streamable-http": "/mcp"}
+VALIDATE_PATHS = ("/sse", "/mcp", "/sse/", "/mcp/")
 
 
 def _check_segment(value, what):
@@ -141,41 +155,191 @@ def build_config(ref, transport=DEFAULT_TRANSPORT):
     return {"ok": True, "config": {"mcpServers": {info["name"]: {"url": endpoint, "transport": transport}}}}
 
 
+def _validate_envelope(path, servers, errors):
+    valid = not errors
+    return {"ok": valid, "valid": valid, "file": path, "servers": list(servers), "errors": list(errors)}
+
+
+def validate_data(data, path=""):
+    errors = []
+    servers = []
+    if not isinstance(data, dict):
+        errors.append("top level must be a JSON object")
+        return _validate_envelope(path, servers, errors)
+    if "mcpServers" not in data:
+        errors.append("missing mcpServers object")
+        return _validate_envelope(path, servers, errors)
+    mcp = data["mcpServers"]
+    if not isinstance(mcp, dict):
+        errors.append("mcpServers must be an object")
+        return _validate_envelope(path, servers, errors)
+    if not mcp:
+        errors.append("mcpServers must not be empty")
+        return _validate_envelope(path, servers, errors)
+    servers = sorted(mcp.keys(), key=lambda x: str(x))
+    for name in servers:
+        label = "server %r" % (name,)
+        if not isinstance(name, str) or not name:
+            errors.append("%s: name must be a non-empty string" % label)
+            continue
+        entry = mcp[name]
+        if not isinstance(entry, dict):
+            errors.append("%s: entry must be an object" % label)
+            continue
+        url = entry.get("url")
+        path = None
+        if not isinstance(url, str) or not url:
+            errors.append("%s: url must be a non-empty string" % label)
+        else:
+            parsed = urlparse(url)
+            if parsed.scheme != "https":
+                errors.append("%s: url must use https, got %r" % (label, parsed.scheme))
+            elif parsed.username or parsed.password:
+                errors.append("%s: url must have no credentials" % label)
+            elif parsed.query:
+                errors.append("%s: url must have no query" % label)
+            elif parsed.fragment:
+                errors.append("%s: url must have no fragment" % label)
+            else:
+                try:
+                    port = parsed.port
+                except ValueError:
+                    errors.append("%s: url has an invalid port" % label)
+                    port = None
+                if port not in (None, 443):
+                    errors.append("%s: url port must be absent or 443, got %r" % (label, port))
+                host = (parsed.hostname or "").lower()
+                if not host.endswith(HF_SPACE_SUFFIX):
+                    errors.append("%s: url host must be *.hf.space, got %r" % (label, host))
+                else:
+                    try:
+                        owner, slug = space_id_from_host(host)
+                        _check_segment(owner, "owner"); _check_segment(slug, "name")
+                    except ValueError as exc:
+                        errors.append("%s: %s" % (label, exc))
+                path = parsed.path or ""
+                if path not in VALIDATE_PATHS:
+                    errors.append("%s: url path must be /sse or /mcp, got %r" % (label, path))
+                    path_norm = None
+                else:
+                    path_norm = path[:-1] if path.endswith("/") else path
+                path = path_norm
+        if "transport" in entry:
+            transport = entry["transport"]
+            if transport not in TRANSPORTS:
+                errors.append("%s: transport must be 'sse' or 'streamable-http', got %r" % (label, transport))
+            elif path is not None and TRANSPORT_PATH[transport] != path:
+                errors.append("%s: transport %r does not match url path %r (expected %r)" % (label, transport, path, TRANSPORT_PATH[transport]))
+    return _validate_envelope(path if isinstance(path, str) else "", servers, errors) if False else _validate_envelope(_file_label(path), servers, errors)
+
+
+def _file_label(p):
+    return p if isinstance(p, str) else ""
+
+
+def validate_file(path):
+    label = path if isinstance(path, str) else ""
+    if not isinstance(path, str) or not path:
+        return _validate_envelope(label, [], ["file path must be a non-empty string"])
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            text = fh.read()
+    except FileNotFoundError:
+        return _validate_envelope(label, [], ["file not found: %s" % path])
+    except OSError as exc:
+        return _validate_envelope(label, [], ["cannot read file %s: %s" % (path, exc.strerror or exc)])
+    except UnicodeDecodeError as exc:
+        return _validate_envelope(label, [], ["file is not valid UTF-8: %s" % exc])
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        return _validate_envelope(label, [], ["invalid JSON: %s" % exc])
+    return validate_data(data, label)
+
+
 def _emit(obj):
     sys.stdout.write(json.dumps(obj, sort_keys=True) + "\n")
     return 0 if obj.get("ok") else 2
 
 
-def parse_args(argv):
+def _validate_file_from_argv(argv):
+    args = list(argv)
+    for i, a in enumerate(args):
+        if a.startswith("--validate="):
+            return a[len("--validate="):]
+        if a == "--validate" and i + 1 < len(args):
+            return args[i + 1]
+    return ""
+
+
+def parse_structured(argv):
     args = list(argv)
     transport = DEFAULT_TRANSPORT
+    transport_given = False
+    validate_file_arg = None
+    validate_given = False
     positional = []
     i = 0
     while i < len(args):
         a = args[i]
         if a == "--json":
             i += 1
+        elif a == "--validate":
+            if validate_given:
+                raise ValueError("--validate given more than once")
+            validate_given = True
+            if i + 1 >= len(args):
+                raise ValueError("--validate requires a config file path")
+            validate_file_arg = args[i + 1]; i += 2
+        elif a.startswith("--validate="):
+            if validate_given:
+                raise ValueError("--validate given more than once")
+            validate_given = True
+            validate_file_arg = a[len("--validate="):]; i += 1
+            if not validate_file_arg:
+                raise ValueError("--validate requires a config file path")
         elif a == "--transport":
             if i + 1 >= len(args):
                 raise ValueError("--transport requires a value")
-            transport = args[i + 1]; i += 2
+            transport = args[i + 1]; transport_given = True; i += 2
         elif a.startswith("--transport="):
-            transport = a[len("--transport="):]; i += 1
+            transport = a[len("--transport="):]; transport_given = True; i += 1
         elif a.startswith("-"):
             raise ValueError("unknown argument: %r" % a)
         else:
             positional.append(a); i += 1
+    if validate_given:
+        if positional:
+            raise ValueError("--validate takes no Space reference")
+        if transport_given:
+            raise ValueError("--transport cannot be used with --validate")
+        if not validate_file_arg:
+            raise ValueError("--validate requires a config file path")
+        return {"mode": "validate", "file": validate_file_arg, "transport": None}
     if len(positional) != 1:
         raise ValueError("requires exactly one Space reference (owner/name, *.hf.space host, or https URL)")
     validate_transport(transport)
-    return positional[0], transport
+    return {"mode": "ref", "ref": positional[0], "transport": transport, "file": None}
+
+
+def parse_args(argv):
+    parsed = parse_structured(argv)
+    if parsed["mode"] != "ref":
+        raise ValueError("--validate mode requires --validate, not a Space reference")
+    return parsed["ref"], parsed["transport"]
 
 
 def main(argv):
+    args = argv[1:]
+    is_validate = any(a == "--validate" or a.startswith("--validate=") for a in args)
     try:
-        ref, transport = parse_args(argv[1:])
-        return _emit(build_config(ref, transport))
+        parsed = parse_structured(args)
+        if parsed["mode"] == "validate":
+            return _emit(validate_file(parsed["file"]))
+        return _emit(build_config(parsed["ref"], parsed["transport"]))
     except ValueError as exc:
+        if is_validate:
+            return _emit(_validate_envelope(_validate_file_from_argv(args), [], [str(exc)]))
         return _emit({"ok": False, "error": str(exc)})
 
 
