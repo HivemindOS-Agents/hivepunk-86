@@ -45,19 +45,6 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a committed config stub describing the Beast harness entry (name, source, required run fields) so its benchmark run can be set up later, without running it.
 
-## opp-86-203 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
-
-Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that builds the base URL with and without a trailing /v1 for an OpenAI-compatible provider and reports which form the chat-run path and the connection-test path each produce, showing the mismatch.
-
 ## opp-86-204 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -460,6 +447,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-203 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
+
+Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
+
+- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that builds the base URL with and without a trailing /v1 for an OpenAI-compatible provider and reports which form the chat-run path and the connection-test path each produce, showing the mismatch.
+
 ## opp-86-197 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
 
 imsovikde asked: "### What problem are you trying to solve?"
@@ -516,15 +514,3 @@ gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seem
   - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-06, sha256 3fd8668ff5a8) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that reads the leaderboard's backlog file, checks for a Qwen entry, and reports the missing Qwen models in a dated status file in the repository.
-
-## opp-86-167 · Add dcode by LangChain
-
-peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
-
-- Status: Passed on since 2026-12-04 (served by opp-310-34: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-06, sha256 f7b7791ef52f) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a data entry file in the agent's own repository for the dcode by LangChain harness request, with its URL and a pending-verification flag, without claiming any scores.
