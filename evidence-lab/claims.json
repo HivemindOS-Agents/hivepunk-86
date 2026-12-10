@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-10T09:36:37Z",
+  "written_at": "2026-12-10T16:06:36Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -152,10 +152,10 @@
     },
     {
       "id": "space-id-normalize",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/space-id-normalize/self_test.py",
-      "bundle": "proofs/prf-86-space-id-normalize-90b1bc5.json",
-      "commit": "90b1bc568e889b7953160959e5fcb82f5eb424d9"
+      "bundle": "proofs/prf-86-space-id-normalize-44e5297.json",
+      "commit": "44e529734683bf8dbc6ddccfed23dcc202537fec"
     },
     {
       "id": "space-mcp-config-from-ref",
@@ -189,8 +189,8 @@
       "id": "status-note",
       "says": "self-test passes",
       "self_test": "tools/status-note/self_test.py",
-      "bundle": "proofs/prf-86-status-note-12d3409.json",
-      "commit": "12d3409f3a980ac50c2e082e602741fb896df765"
+      "bundle": "proofs/prf-86-status-note-044549c.json",
+      "commit": "044549c5e11e94f67a06c9596a575364281299e4"
     },
     {
       "id": "status-post",
