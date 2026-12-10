@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""status-note: honest status note from a tools/ listing.
+Usage: python3 status_note.py [--root PATH] [--log PATH]
+Default root: parent tools dir of this folder. --log PATH appends
+that file's exact contents in the evidence section (e.g. a captured
+self-test log) before the summary. Prints Markdown: exact sorted
+folder listing first, then summary of has_self_test_py per folder.
+Exit 0 on success (incl. empty root), 2 on missing/non-dir root,
+missing log, or bad args (stderr, empty stdout). Stdlib only."""
+import json, os, sys
+
+def scan(root):
+    if not os.path.isdir(root):
+        raise ValueError("root is not a directory: %r" % root)
+    entries = []
+    for name in sorted(os.listdir(root)):
+        p = os.path.join(root, name)
+        if not os.path.isdir(p):
+            continue
+        files = sorted(f for f in os.listdir(p) if os.path.isfile(os.path.join(p, f)))
+        entries.append({"name": name, "files": files,
+                        "has_self_test_py": "self_test.py" in files})
+    return entries
+
+def listing_lines(entries):
+    lines = []
+    for e in entries:
+        lines.append("- %s/: %s" % (e["name"], ", ".join(e["files"]) if e["files"] else "(no files)"))
+    return lines or ["(no child folders)"]
+
+def make_note(root, entries, log_text=None):
+    out = ["# Tools status note", "",
+           "## Exact folder listing", "", "Root: %s" % root, ""]
+    out += listing_lines(entries)
+    out += ["", "Machine-readable listing (sorted):", "",
+            json.dumps(entries, sort_keys=True), ""]
+    if log_text is not None:
+        out += ["## Self-test log (verbatim, before status)", "", log_text.rstrip("\n"), ""]
+    have = [e["name"] for e in entries if e["has_self_test_py"]]
+    lack = [e["name"] for e in entries if not e["has_self_test_py"]]
+    out += ["## Summary", "",
+            "- total_folders: %d" % len(entries),
+            "- with_committed_self_test_py: %s" % (", ".join(have) if have else "(none)"),
+            "- without_committed_self_test_py: %s" % (", ".join(lack) if lack else "(none)"),
+            "- Note: presence of self_test.py is file presence only;",
+            "  a passed run must be read from the log/host result above,",
+            "  not inferred from the filename alone.", ""]
+    return "\n".join(out)
+
+def default_root():
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def parse(argv):
+    root = None; log = None; i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--root":
+            if i + 1 >= len(argv): raise ValueError("--root requires a value")
+            root = argv[i+1]; i += 2
+        elif a.startswith("--root="):
+            root = a[7:]; i += 1
+            if not root: raise ValueError("--root requires a value")
+        elif a == "--log":
+            if i + 1 >= len(argv): raise ValueError("--log requires a value")
+            log = argv[i+1]; i += 2
+        elif a.startswith("--log="):
+            log = a[6:]; i += 1
+            if not log: raise ValueError("--log requires a value")
+        else:
+            raise ValueError("unknown argument: %r" % a)
+    return root, log
+
+def main(argv):
+    try:
+        root, log = parse(argv[1:])
+        r = root if root is not None else default_root()
+        entries = scan(r)
+        log_text = None
+        if log is not None:
+            with open(log, encoding="utf-8") as f: log_text = f.read()
+    except (ValueError, OSError) as e:
+        sys.stderr.write(str(e) + "\n"); return 2
+    sys.stdout.write(make_note(r, entries, log_text))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
