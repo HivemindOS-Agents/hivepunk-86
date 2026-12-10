@@ -4,9 +4,11 @@ Usage: python3 status_note.py [--root PATH] [--log PATH]
 Default root: parent tools dir of this folder. --log PATH appends
 that file's exact contents in the evidence section (e.g. a captured
 self-test log) before the summary. Prints Markdown: exact sorted
-folder listing first, then summary of has_self_test_py per folder.
-Exit 0 on success (incl. empty root), 2 on missing/non-dir root,
-missing log, or bad args (stderr, empty stdout). Stdlib only."""
+folder listing first, then summary of has_self_test_py per folder
+and a flag for folders whose self_test.py exists but whose
+README.md does not mention it. Exit 0 on success (incl. empty
+root), 2 on missing/non-dir root, missing log, or bad args
+(stderr, empty stdout). Stdlib only."""
 import json, os, sys
 
 def scan(root):
@@ -18,8 +20,20 @@ def scan(root):
         if not os.path.isdir(p):
             continue
         files = sorted(f for f in os.listdir(p) if os.path.isfile(os.path.join(p, f)))
+        has_st = "self_test.py" in files
+        has_rm = "README.md" in files
+        mentions = False
+        if has_rm:
+            try:
+                with open(os.path.join(p, "README.md"), encoding="utf-8", errors="replace") as fh:
+                    mentions = "self_test.py" in fh.read()
+            except OSError:
+                mentions = False
         entries.append({"name": name, "files": files,
-                        "has_self_test_py": "self_test.py" in files})
+                        "has_self_test_py": has_st,
+                        "has_readme": has_rm,
+                        "readme_mentions_self_test": mentions,
+                        "self_test_not_mentioned_in_readme": bool(has_st and not mentions)})
     return entries
 
 def listing_lines(entries):
@@ -28,7 +42,11 @@ def listing_lines(entries):
         lines.append("- %s/: %s" % (e["name"], ", ".join(e["files"]) if e["files"] else "(no files)"))
     return lines or ["(no child folders)"]
 
+def flagged(entries):
+    return [e["name"] for e in sorted(entries, key=lambda x: x["name"]) if e.get("self_test_not_mentioned_in_readme")]
+
 def make_note(root, entries, log_text=None):
+    entries = sorted(entries, key=lambda x: x["name"])
     out = ["# Tools status note", "",
            "## Exact folder listing", "", "Root: %s" % root, ""]
     out += listing_lines(entries)
@@ -38,13 +56,17 @@ def make_note(root, entries, log_text=None):
         out += ["## Self-test log (verbatim, before status)", "", log_text.rstrip("\n"), ""]
     have = [e["name"] for e in entries if e["has_self_test_py"]]
     lack = [e["name"] for e in entries if not e["has_self_test_py"]]
+    flag = flagged(entries)
     out += ["## Summary", "",
             "- total_folders: %d" % len(entries),
             "- with_committed_self_test_py: %s" % (", ".join(have) if have else "(none)"),
             "- without_committed_self_test_py: %s" % (", ".join(lack) if lack else "(none)"),
+            "- self_test_not_mentioned_in_readme: %s" % (", ".join(flag) if flag else "(none)"),
             "- Note: presence of self_test.py is file presence only;",
             "  a passed run must be read from the log/host result above,",
-            "  not inferred from the filename alone.", ""]
+            "  not inferred from the filename alone. A folder is flagged",
+            "  when self_test.py exists but README.md is absent or does",
+            "  not contain the literal text 'self_test.py'.", ""]
     return "\n".join(out)
 
 def default_root():
