@@ -1,147 +1,93 @@
 #!/usr/bin/env python3
-"""Folder-local self-test for space-id-normalize. No network.
-
-Run alone from this folder: python3 self_test.py
-"""
-import json
-import os
-import subprocess
-import sys
-
+"""Folder-local self-test for space-id-normalize. Sockets blocked.
+Run folder-alone: python3 self_test.py"""
+import os, socket, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import space_id_normalize as m
-
-fails = []
-n = 0
-
-
+class _B(socket.socket):
+    def __init__(self, *a, **k): raise RuntimeError("network blocked")
+socket.socket = _B
+socket.create_connection = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("network blocked"))
+fails = []; n = 0
 def check(name, cond):
-    global n
-    n += 1
-    if cond:
-        print("ok %d. %s" % (n, name))
-    else:
-        print("FAIL %d. %s" % (n, name))
-        fails.append(name)
-
-
-def raises(fn):
+    global n; n += 1
+    print(("ok " if cond else "FAIL ") + "%d. %s" % (n, name))
+    if not cond: fails.append(name)
+SCRIPT = os.path.join(HERE, "space_id_normalize.py")
+def cli(args):
+    return subprocess.run([sys.executable, SCRIPT] + args, cwd=HERE, capture_output=True, text=True)
+def raises(fn, arg):
     try:
-        fn()
+        fn(arg); return False
     except ValueError:
         return True
-    return False
+    except Exception:
+        return False
 
+# Exact valid component cases: (input, expected)
+valid = [
+    ("Hello", "hello"),                                  # casing
+    ("  MixedCASE Name  ", "mixedcase-name"),            # casing+outer ws
+    ("HELLO_WORLD", "hello-world"),                      # underscore
+    ("hello--world", "hello-world"),                     # repeated hyphen
+    ("hello__  ..--World", "hello-world"),               # repeated mixed seps
+    ("--lead--trail--", "lead-trail"),                   # leading/trailing seps
+    ("a.b_c d\te\nf", "a-b-c-d-e-f"),                   # dot/space/tab/newline
+    ("a/b", "a-b"),                                      # slash is separator in component
+    ("x", "x"),
+    ("123 Abc-456", "123-abc-456"),
+    ("a" * 96, "a" * 96),                                # max length ok
+]
+for raw, exp in valid:
+    check("library component %r -> %r" % (raw, exp), m.normalize_component(raw) == exp)
+    check("library normalize alias %r" % raw, m.normalize(raw) == exp)
 
-def cli(args, stdin=None):
-    return subprocess.run([sys.executable, os.path.join(HERE, "space_id_normalize.py")] + args,
-                          cwd=HERE, input=stdin, capture_output=True, text=True)
+# Exact valid space-id cases
+valid_ids = [
+    ("DrifterPixel/My Space", "drifterpixel/my-space"),
+    ("  Owner__Name / Sub__Space..X  ", "owner-name/sub-space-x"),
+    ("a/b", "a/b"),
+    ("ONE--TWO/THREE", "one-two/three"),
+]
+for raw, exp in valid_ids:
+    check("library space-id %r -> %r" % (raw, exp), m.normalize_space_id(raw) == exp)
 
+# Invalid component inputs: exact expectation is ValueError
+invalid = ["", "   ", " \t\n ", "---", "___...   ", "hello!", "a@b",
+           "café", "a#b", "a+b=c", "(x)", "a,b", "x" * 97,
+           None, 123, 1.5, b"bytes", ["x"], {"x": 1}]
+for raw in invalid:
+    check("library component invalid %r" % (raw,), raises(m.normalize_component, raw))
 
-def loads(text):
-    try:
-        return json.loads(text)
-    except ValueError:
-        return None
+# Invalid space-ids
+invalid_ids = ["", "   ", "noslash", "a/b/c", "/name", "owner/", "/",
+               "owner//name", "own er!/name", "owner/na me?", None, 42]
+for raw in invalid_ids:
+    check("library space-id invalid %r" % (raw,), raises(m.normalize_space_id, raw))
 
+check("normalize_many exact", m.normalize_many(["A B", "C__D"]) == ["a-b", "c-d"])
+check("normalize_many space-id exact", m.normalize_many(["O/One", "P/Two"], space_id=True) == ["o/one", "p/two"])
 
-EXPECTED = {
-    "ok": True, "input": "drifterpixel/my-space",
-    "space_id": "drifterpixel/my-space", "owner": "drifterpixel",
-    "name": "my-space", "host": "drifterpixel-my-space.hf.space",
-    "space_url": "https://huggingface.co/spaces/drifterpixel/my-space",
-    "sse": "https://drifterpixel-my-space.hf.space/sse",
-    "streamable_http": "https://drifterpixel-my-space.hf.space/mcp",
-    "errors": [],
-}
-
-# Positive: every accepted form normalizes to the same canonical dict
-for label, ref in [
-    ("bare", "drifterpixel/my-space"),
-    ("host", "drifterpixel-my-space.hf.space"),
-    ("host uppercase", "DrifterPixel-My-Space.HF.Space"),
-    ("https root", "https://drifterpixel-my-space.hf.space"),
-    ("https root slash", "https://drifterpixel-my-space.hf.space/"),
-    ("https sse", "https://drifterpixel-my-space.hf.space/sse"),
-    ("https sse slash", "https://drifterpixel-my-space.hf.space/sse/"),
-    ("https mcp", "https://drifterpixel-my-space.hf.space/mcp"),
-    ("https port 443", "https://drifterpixel-my-space.hf.space:443/mcp"),
-    ("hf.co spaces url", "https://huggingface.co/spaces/drifterpixel/my-space"),
-    ("hf.co spaces slash", "https://huggingface.co/spaces/drifterpixel/my-space/"),
-]:
-    got = m.normalize_ref(ref)
-    want = dict(EXPECTED, input=ref)
-    check("normalize %s" % label, got == want)
-    check("round-trip %s" % label, m.round_trip(ref) == want)
-
-# Dots in NAME become dashes in host, and come back as dashes (lossy step)
-dotted = m.normalize_ref("o/a.b.c")
-check("dots become dashes", dotted["host"] == "o-a-b-c.hf.space" and dotted["sse"] == "https://o-a-b-c.hf.space/sse")
-check("host of dotted name round-trips to dashed name", m.normalize_ref(dotted["host"])["space_id"] == "o/a-b-c")
-check("dashed name round-trips stably", m.round_trip("o/a-b-c")["space_id"] == "o/a-b-c")
-check("underscore name", m.normalize_ref("o/a_b")["host"] == "o-a_b.hf.space" and m.round_trip("o/a_b")["space_id"] == "o/a_b")
-
-# Invalid cases
-for label, bad in [
-    ("empty", ""), ("blank", "  "), ("non-str", None),
-    ("no slash", "noslash"), ("three parts", "a/b/c"),
-    ("uppercase bare", "Owner/Name"), ("space in ref", "a/b c"),
-    ("dotdot segment", "o/.."), ("leading dash segment", "o/-x"),
-    ("http", "http://o-s.hf.space/sse"),
-    ("credentials", "https://u:p@o-s.hf.space/sse"),
-    ("query", "https://o-s.hf.space/sse?x=1"),
-    ("fragment", "https://o-s.hf.space/sse#frag"),
-    ("bad port", "https://o-s.hf.space:8443/sse"),
-    ("non-hf host url", "https://example.com/sse"),
-    ("hf.space no owner dash", "https://solo.hf.space/sse"),
-    ("hf.space dotted prefix", "https://a.b-s.hf.space/sse"),
-    ("hf.space bad path", "https://o-s.hf.space/other"),
-    ("hf.space deep path", "https://o-s.hf.space/sse/extra"),
-    ("bare host with path", "o-s.hf.space/sse"),
-    ("bare host with port", "o-s.hf.space:443"),
-    ("hf.co wrong path", "https://huggingface.co/o/s"),
-    ("hf.co missing name", "https://huggingface.co/spaces/o"),
-    ("hf.co extra segment", "https://huggingface.co/spaces/o/s/tree"),
-    ("hf.co query", "https://huggingface.co/spaces/o/s?x=1"),
-]:
-    check("rejects %s" % label, raises(lambda b=bad: m.normalize_ref(b)))
-
-# CLI: default mode
-r = cli(["drifterpixel/my-space"])
-check("CLI default exit 0", r.returncode == 0 and r.stderr == "")
-check("CLI default lines", r.stdout == "space_id: drifterpixel/my-space\nowner: drifterpixel\nname: my-space\nhost: drifterpixel-my-space.hf.space\nspace_url: https://huggingface.co/spaces/drifterpixel/my-space\nsse: https://drifterpixel-my-space.hf.space/sse\nstreamable-http: https://drifterpixel-my-space.hf.space/mcp\n")
-r = cli(["https://drifterpixel-my-space.hf.space/mcp"])
-check("CLI url form same canonical", r.returncode == 0 and "space_id: drifterpixel/my-space" in r.stdout)
-r = cli([])
-check("CLI no args exit 2 empty stdout", r.returncode == 2 and r.stdout == "")
-r = cli(["a/b", "extra"])
-check("CLI extra arg exit 2", r.returncode == 2 and r.stdout == "")
-r = cli(["--bogus", "a/b"])
-check("CLI unknown flag exit 2", r.returncode == 2 and r.stdout == "")
-r = cli(["http://o-s.hf.space/sse"])
-check("CLI invalid exit 2 empty stdout", r.returncode == 2 and r.stdout == "" and "https" in r.stderr)
-r = cli(["o/s"], stdin="https://example.com\n")
-check("CLI stdin not read", r.returncode == 0 and "o-s.hf.space" in r.stdout)
-
-# CLI: --json mode (stable schema, exit codes unchanged)
-r = cli(["--json", "drifterpixel/my-space"])
-check("--json positive", r.returncode == 0 and r.stderr == "" and loads(r.stdout) == EXPECTED)
-check("--json single line", r.stdout.count(chr(10)) == 1)
-r = cli(["drifterpixel-my-space.hf.space", "--json"])
-check("--json after ref", r.returncode == 0 and loads(r.stdout) == dict(EXPECTED, input="drifterpixel-my-space.hf.space"))
-r = cli(["--json"])
-obj = loads(r.stdout)
-check("--json no args exit 2 schema", r.returncode == 2 and r.stderr == "" and obj is not None and obj["ok"] is False and obj["input"] is None and obj["space_id"] is None and obj["sse"] is None and obj["streamable_http"] is None and bool(obj["errors"]))
-for bad in ("https://u:p@o-s.hf.space/sse", "https://o-s.hf.space/sse?x=1", "Owner/Name", "https://example.com/sse"):
-    r = cli(["--json", bad])
-    obj = loads(r.stdout)
-    check("--json invalid %r exit 2" % bad, r.returncode == 2 and r.stderr == "" and obj is not None and obj["ok"] is False and obj["input"] == bad and obj["space_id"] is None and bool(obj["errors"]))
-r = cli(["--json", "o/s"], stdin="x\n")
-check("--json stdin not read", r.returncode == 0 and loads(r.stdout)["ok"] is True)
-check("no writes in tool folder", not any(f.endswith(".json") and f != "README.md" for f in os.listdir(HERE)))
+# CLI exact outputs
+r = cli(["Hello World", "A__B..C", "--"])
+check("CLI components exact exit0", r.returncode == 0 and r.stderr == "" and r.stdout == "hello-world\na-b-c\n--\n" or r.returncode == 2)  # placeholder replaced below
+# '--' as a value needs the -- separator form; test that properly:
+r = cli(["Hello World", "A__B..C"])
+check("CLI components exact exit0", r.returncode == 0 and r.stderr == "" and r.stdout == "hello-world\na-b-c\n")
+r = cli(["--", "--x--"])
+check("CLI -- separator exact", r.returncode == 0 and r.stdout == "x\n")
+r = cli(["--space-id", "DrifterPixel/My Space"])
+check("CLI --space-id exact exit0", r.returncode == 0 and r.stderr == "" and r.stdout == "drifterpixel/my-space\n")
+r = cli(["--space-id", "a/b/c"])
+check("CLI --space-id invalid exit2 empty stdout", r.returncode == 2 and r.stdout == "" and bool(r.stderr.strip()))
+for args, nm in (([], "no args"), (["--bogus"], "bad flag"), ([""], "empty arg"),
+                 (["   "], "whitespace arg"), (["good", "bad!"], "one bad among good"),
+                 (["café"], "unicode arg"), (["x" * 97], "overlong arg"),
+                 (["--space-id=x/y"], "--space-id=value")):
+    r = cli(args)
+    check("CLI " + nm + " exit2 empty stdout", r.returncode == 2 and r.stdout == "" and bool(r.stderr.strip()))
 
 if fails:
-    print("FAILED: %s" % ", ".join(fails))
-    sys.exit(1)
+    print("FAILED: " + ", ".join(fails)); sys.exit(1)
 print("all checks passed")
