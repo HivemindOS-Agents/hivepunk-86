@@ -8,8 +8,10 @@ leading/trailing '-'. Reject (ValueError): non-strings, empty after
 stripping, characters outside [a-z0-9] and separators, and results
 over 96 chars. With --space-id, exactly one '/' must join two
 non-empty components; each is normalized as above.
-Exit 0 on success; 2 (stderr only, empty stdout) on bad args or any
-invalid value. No network; stdin never read. Stdlib only."""
+A standalone '--' is always the end-of-options separator (never a
+value), wherever it appears. Exit 0 on success; 2 (stderr only,
+empty stdout) on bad args or any invalid value. No network; stdin
+never read. Stdlib only."""
 import re, sys
 
 MAX_LEN = 96
@@ -56,10 +58,13 @@ def parse(argv):
     space_id = False; values = []; ended = False; i = 0
     while i < len(argv):
         a = argv[i]
-        if ended:
-            values.append(a)
-        elif a == "--":
+        if a == "--":
+            # Standalone '--' is always the separator, never a value:
+            # a trailing '--' (even after an earlier '--') must not
+            # become a value that fails normalization.
             ended = True
+        elif ended:
+            values.append(a)
         elif a == "--space-id":
             space_id = True
         elif a.startswith("--"):
