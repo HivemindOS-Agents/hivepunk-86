@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "86",
+  "tool": "space-id-normalize",
+  "repair": "rp-86-t-space-id-normalize",
+  "episode": 1,
+  "change": "86/space-id-normalize/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-09T10:04:42.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48277308713",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-09T11:07:11.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48288059616",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-10T11:27:31.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48535490804",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/space-id-normalize/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json",
+  "sha256": "91e823c413f1e07a66d88fb341afe53bdcfb6fa1aec837cf74953096baa946e2"
+}
