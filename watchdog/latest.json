@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-09T00:05:09.838Z",
+  "at": "2026-12-10T00:25:51.207Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,9 +46,61 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 6 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 9 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:30:02.218Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/rfc-v7-hive-lite",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/rfc-v7-hive-lite",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/rfc-v7-hive-lite",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-10T00:25:51.207Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-probe",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-probe",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-probe",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-10T00:25:51.207Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-10T00:25:51.207Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/check-output-to-ledger",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/check-output-to-ledger",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/check-output-to-ledger",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-10T00:25:51.207Z"
     },
     {
       "id": "wd-86-D18-artifacts",
@@ -68,25 +120,18 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: live browser/MCP verification remains untested as documented in README\".",
+      "detail": "11 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"py is left to owner/host, and live verification against a real Space/MCP endpoint remains untested\".",
       "evidence": [
-        "step 2026-12-08T13:19Z",
-        "step 2026-12-08T11:12Z",
-        "step 2026-12-08T09:06Z",
-        "step 2026-12-08T07:00Z"
+        "step 2026-12-09T14:14Z",
+        "step 2026-12-09T11:06Z",
+        "step 2026-12-09T10:04Z",
+        "step 2026-12-09T07:55Z"
       ],
       "firstSeen": "2026-12-03T00:37:56.406Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/noscript-audit",
-      "firstSeen": "2026-12-08T00:44:15.746Z"
-    }
-  ],
-  "said": "3 found",
-  "requests": 23,
-  "elapsedMs": 3553
+  "notSeenAgain": [],
+  "said": "7 found",
+  "requests": 24,
+  "elapsedMs": 3389
 }
