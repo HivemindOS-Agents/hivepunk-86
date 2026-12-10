@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T06:34:59.200Z",
+  "at": "2026-12-10T07:04:50.571Z",
   "tools": [
     {
       "tool": "check-output-to-ledger",
@@ -25,7 +25,7 @@
     {
       "tool": "presence-audit",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/presence-audit",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "rfc-v7-hive-lite",
