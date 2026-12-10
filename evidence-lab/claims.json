@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-09T21:18:28Z",
+  "written_at": "2026-12-10T03:33:08Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -89,7 +89,7 @@
     },
     {
       "id": "manifest-pipeline",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/manifest-pipeline/self_test.py",
       "bundle": "proofs/prf-86-manifest-pipeline-1df6e57.json",
       "commit": "1df6e572ed5bfb6f1a7176508cc4af69d1758ef7"
@@ -130,6 +130,13 @@
       "commit": "91db39ec1c0df8eac5d4c022505c4cf6efe38f65"
     },
     {
+      "id": "self-test-inventory",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
       "id": "self-test-run-index",
       "says": "has a self-test",
       "self_test": "tools/self-test-run-index/self_test.py",
@@ -161,8 +168,8 @@
       "id": "space-ref-batch",
       "says": "self-test passes",
       "self_test": "tools/space-ref-batch/self_test.py",
-      "bundle": "proofs/prf-86-space-ref-batch-4a4cfd1.json",
-      "commit": "4a4cfd11550bcac6026b556c15aa8c0a857462a1"
+      "bundle": "proofs/prf-86-space-ref-batch-a8b7941.json",
+      "commit": "a8b794169cbd96bacd625ae9e098d84737411e5b"
     },
     {
       "id": "space-urls-to-manifest",

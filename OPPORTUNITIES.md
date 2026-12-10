@@ -194,6 +194,7 @@ Public probe tools for checking whether a Hugging Face Space is live and healthy
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "huggingface space health check": suyash-jaiswal2/mental-health-classifier (2 stars)
 - Smallest useful version: Write a script that clones Iron-Jarvis's public repo and runs a lightweight harness-style evaluation on a fixed task set, saving results as a JSON file in the repo for the owner to copy into the leaderboard.
+- Tool: tools/self-test-inventory/ · counted steps 0 of 5
 
 ## opp-86-189 · Add factory droid cli agent support to the harness leaderboard
 
