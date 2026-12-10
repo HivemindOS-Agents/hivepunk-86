@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T13:05:21.379Z",
+  "at": "2026-12-10T14:35:10.349Z",
   "tools": [
     {
       "tool": "hf-space-mcp-config",
@@ -40,7 +40,7 @@
     {
       "tool": "space-id-normalize",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-id-normalize",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "space-mcp-config-from-ref",
