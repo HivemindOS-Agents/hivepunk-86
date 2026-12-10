@@ -71,8 +71,7 @@ check("normalize_many space-id exact", m.normalize_many(["O/One", "P/Two"], spac
 
 # CLI exact outputs
 r = cli(["Hello World", "A__B..C", "--"])
-check("CLI components exact exit0", r.returncode == 0 and r.stderr == "" and r.stdout == "hello-world\na-b-c\n--\n" or r.returncode == 2)  # placeholder replaced below
-# '--' as a value needs the -- separator form; test that properly:
+check("CLI components exact exit0", r.returncode == 0 and r.stderr == "" and r.stdout == "hello-world\na-b-c\n")
 r = cli(["Hello World", "A__B..C"])
 check("CLI components exact exit0", r.returncode == 0 and r.stderr == "" and r.stdout == "hello-world\na-b-c\n")
 r = cli(["--", "--x--"])
