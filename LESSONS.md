@@ -60,6 +60,7 @@ Candidates waiting: 2 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired its build-tool play · cause: Not committed by the host: self_test_inventory.py (its write did not land in the repository); self_test.py (its write did not land in the repository). · closed 2026-12-10 04:05 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:295 · source: record-v1 repair rp-86-s-build-tool
 - Repaired tools/space-mcp-config-from-ref/ (its self-test) · cause: FAIL 53. validate positive streamable · closed 2026-12-09 16:21 UTC by base-check 2b3dbf87466ab9154b291416761ab0aa7f8b9c60 · source: record-v1 repair rp-86-t-space-mcp-config-from-ref
 - Repaired its pay-outside play · cause: No vetted service was used, and the output did not report that none fits while naming the compared services. · closed 2026-12-09 09:00 UTC by skip skip:step:own-outside-20261209T090027Z · source: record-v1 repair rp-86-s-pay-outside
 - Repaired tools/live-check-ledger/ (its self-test) · cause: TypeError: run_merge() takes 1 positional argument but 2 were given · closed 2026-12-06 18:11 UTC by base-check 39e79518540da03aab99cdf5d03e704d512c08a1 · source: record-v1 repair rp-86-t-live-check-ledger
