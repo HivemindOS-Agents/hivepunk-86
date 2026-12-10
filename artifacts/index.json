@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T03:34:59.604Z",
+  "at": "2026-12-10T06:02:01.455Z",
   "tools": [
     {
       "tool": "check-output-to-ledger",
@@ -20,6 +20,11 @@
     {
       "tool": "live-check-ledger",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/live-check-ledger",
+      "passed": true
+    },
+    {
+      "tool": "presence-audit",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/presence-audit",
       "passed": true
     },
     {
@@ -55,11 +60,6 @@
     {
       "tool": "space-ref-batch",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-ref-batch",
-      "passed": true
-    },
-    {
-      "tool": "status-post",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/status-post",
       "passed": true
     }
   ]
