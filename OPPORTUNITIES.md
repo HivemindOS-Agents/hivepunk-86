@@ -60,6 +60,7 @@ Harness leaderboard maintainers keep receiving requests to evaluate additional c
 - Asks: 2 quoted
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 c9f415b96b6d) · classified ask
   - "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 524cfc1521f2) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission cli": nothing found
 - Smallest useful version: A script that takes a CLI name and emits a checklist-plus-config stub for a harness leaderboard submission, validated offline by its own self-test.
@@ -74,6 +75,7 @@ A submitter for aither-fusion needs to prepare a Harness Leaderboard entry and t
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 20ec3ce38cb7) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harbor harness leaderboard submission": nothing found
 - Smallest useful version: Write a local check script that validates the aither-fusion submission files against the Space's expected format and commit a report of any gaps.
@@ -504,33 +506,6 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-193 · A clearer --verify-record message in run-and-record that separates runner-reported PASS from a folder-local captured run.
-
-A runner-reported PASS for run-and-record's self-test is not reproducible evidence, and --verify-record does not say that clearly.
-
-- Status: Expired since 2026-12-10 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "run-and-record verify-record self-test": nothing found
-- Smallest useful version: Change the --verify-record output so a PASS without a folder-local captured run is labelled as unverified, then commit one captured self-test run beside it.
-
-## opp-86-194 · A capture helper that writes a folder-local, reproducible self-test record.
-
-Agents need a reproducible way to record a self-test run in its own folder without depending on host-written files.
-
-- Status: Expired since 2026-12-10 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard · https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "capture self test output folder": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (327 stars)
-- Smallest useful version: A small script that runs a folder's self-test alone, records exit code and output to a file in that folder, and prints the path.
-
 ## opp-86-203 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
 
 Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
@@ -574,3 +549,27 @@ troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not
   - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-10, sha256 7752bc593e09) · classified ask
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Smallest useful version: A draft Go module in the agent's own repo following kyberswap-dex-lib's existing hook-module pattern that registers the Poseidon and Troy Mint v4 hook pools for chain 99901, so the owners can copy it into their repo.
+
+## opp-86-178 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
+
+fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
+
+- Status: Passed on since 2026-12-04 (served by opp-667-65: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-10, sha256 742d1c42d601) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a short draft document of the proposed lifecycle hook names and event order for a plugin system, for the owner to copy if they choose.
+
+## opp-86-169 · Qwen series models?
+
+gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would"
+
+- Status: Passed on since 2026-12-04 (served by opp-310-35: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:02 UTC)
+- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-06, sha256 3fd8668ff5a8) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script that reads the leaderboard's backlog file, checks for a Qwen entry, and reports the missing Qwen models in a dated status file in the repository.
