@@ -32,18 +32,27 @@ bad arguments, with a message on stderr and nothing on stdout.
 
 ## Self-test
 
-Run alone in this folder:
+Run folder-alone (this folder contains everything needed):
+
+~~~
+python3 self_test.py
+~~~
+
+Folder-local, sockets blocked, temp files only. It runs
+`presence_audit.py --self-test` in a subprocess and asserts
+exit `0`; builds a fixture tree (folders with/without
+`self_test.py` and `README.md`, an empty folder, a stray
+top-level file, a nested folder) and asserts the exact sorted
+JSON inventory via the library function and the CLI; asserts
+empty-root `[]` exit `0` and missing-root / file-as-root /
+bad-argument exit `2` with empty stdout. Exits `0` only when
+every check passes.
+
+Also available, built into the tool itself:
 
 ~~~
 python3 presence_audit.py --self-test
 ~~~
-
-Built-in, sockets blocked, temp files only. Builds a fixture
-tree (folders with/without `self_test.py` and `README.md`, an
-empty folder, a stray top-level file, a nested folder) and
-asserts the exact sorted inventory via the library function
-and the CLI, plus empty-root, missing-root, file-as-root, and
-bad-argument behaviour. Exits `0` only when every check passes.
 
 ## Untested
 
