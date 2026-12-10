@@ -7,8 +7,9 @@ URL scheme/host case is normalized; exactly one trailing slash is stripped
 before validation, so double trailing slashes/extra paths are invalid.
 Owner/name case from a huggingface.co path is kept; endpoint host is lower-case.
 Full https URLs must have no credentials/query/fragment/non-443 port.
-With --dedupe, later valid refs whose normalized lower-cased endpoint
-identity (host derived from space_id) already appeared are dropped.
+With --dedupe, later valid refs whose normalized space_id, lower-cased,
+already appeared are dropped (not the endpoint host, which is lossy:
+'.' in a name becomes '-' there, aliasing distinct spaces).
 Prints sorted JSON {ok,total,valid,invalid,skipped_duplicates,results:[{line,ref,ok,space_id,url,error}]}.
 total counts kept results (valid+invalid); skipped_duplicates counts dropped dups.
 Exit 0 if every counted (kept) line is valid (incl. empty file), else 2."""
@@ -78,7 +79,7 @@ def process(lines, transport="streamable-http", dedupe=False):
         try:
             s,host=normalize(ref)
             if dedupe:
-                key=host  # lower-cased endpoint identity derived from normalized space_id
+                key=s.lower()  # normalized space_id, lower-cased; NOT the lossy endpoint host
                 if key in seen: skipped+=1; continue
                 seen.add(key)
             results.append({"line":i,"ref":ref,"ok":True,"space_id":s,"url":"https://%s%s"%(host,TPATH[transport]),"error":None})
