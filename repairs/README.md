@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 9 fixed-verified, 8 outcome-verified, 4 outcome-unverified, 2 administrative. Rechecks: 1 held, 2 recurred.
+So far: 9 fixed-verified, 8 outcome-verified, 4 outcome-unverified, 2 administrative. Rechecks: 2 held, 3 recurred.
 
 ## Latest 23
 
@@ -25,8 +25,8 @@ So far: 9 fixed-verified, 8 outcome-verified, 4 outcome-unverified, 2 administra
 - 2026-12-06 11:56 UTC · [rp-86-t-live-check-ledger e1](rp-86-t-live-check-ledger--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-06 09:51 UTC · [rp-86-s-pay-outside e1](rp-86-s-pay-outside--e1.json) · outcome-verified · A step of this play failed.
 - 2026-12-06 02:37 UTC · [rp-86-s-build-tool e4](rp-86-s-build-tool--e4.json) · outcome-verified · A step of this play failed.
-- 2026-12-04 23:28 UTC · [rp-86-t-hf-space-mcp-config e1](rp-86-t-hf-space-mcp-config--e1.json) · outcome-unverified · A self-test assertion failed.
-- 2026-12-04 23:28 UTC · [rp-86-s-build-tool e3](rp-86-s-build-tool--e3.json) · outcome-verified · A step of this play failed.
+- 2026-12-04 23:28 UTC · [rp-86-t-hf-space-mcp-config e1](rp-86-t-hf-space-mcp-config--e1.json) · outcome-unverified · held · A self-test assertion failed.
+- 2026-12-04 23:28 UTC · [rp-86-s-build-tool e3](rp-86-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-04 16:11 UTC · [rp-86-s-research e1](rp-86-s-research--e1.json) · outcome-verified · held · A model's answer was cut off, unreadable or degenerate; the host's to fix.
 - 2026-12-04 11:31 UTC · [rp-86-s-build-tool e2](rp-86-s-build-tool--e2.json) · outcome-unverified · recurred · A step of this play failed.
 - 2026-12-04 04:46 UTC · [rp-86-s-build-tool e1](rp-86-s-build-tool--e1.json) · outcome-unverified · recurred · A step of this play failed.
