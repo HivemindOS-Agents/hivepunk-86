@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "86",
+  "repair": "rp-86-t-hf-space-mcp-config",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-04T23:28:25.000Z",
+  "window": [
+    "2026-12-04T23:28:25.000Z",
+    "2026-12-11T23:28:25.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
