@@ -30,15 +30,17 @@ PASS = "print('child ok')\n"
 FAIL = "import sys; print('child bad'); sys.exit(3)\n"
 SLOW = "import time; time.sleep(5)\n"
 # library regressions
-check('parse defaults', m.parse([]) == (None, False, False, False, 120))
-check('parse strict json', m.parse(['--strict', '--json']) == (None, True, False, True, 120))
-check('parse run json timeout', m.parse(['--run-self-tests', '--json', '--timeout', '2']) == (None, False, True, True, 2))
+check('parse defaults', m.parse([]) == (None, False, False, False, 120, False))
+check('parse strict json', m.parse(['--strict', '--json']) == (None, True, False, True, 120, False))
+check('parse run json timeout', m.parse(['--run-self-tests', '--json', '--timeout', '2']) == (None, False, True, True, 2, False))
+check('parse quiet', m.parse(['--quiet', '--json']) == (None, False, False, True, 120, True))
+check('parse quiet with root', m.parse(['--quiet', '/tmp/x']) == ('/tmp/x', False, False, False, 120, True))
 check('parse root', m.parse(['/tmp/x', '--json'])[0] == '/tmp/x')
 check('run_self_tests_ok empty is False', m.run_self_tests_ok([]) is False)
 check('run_self_tests_ok all pass', m.run_self_tests_ok([{'status': 'pass'}]) is True)
 check('run_self_tests_ok fail', m.run_self_tests_ok([{'status': 'pass'}, {'status': 'fail'}]) is False)
 check('default root parent', m.default_root() == os.path.dirname(HERE))
-for bad in (['--json=x'], ['--strict=x'], ['--run-self-tests=x'], ['--bogus'], ['--timeout'], ['--timeout='], ['--timeout=0'], ['--timeout=-1'], ['--timeout=abc'], ['extra1', 'extra2'], ['-x']):
+for bad in (['--json=x'], ['--strict=x'], ['--run-self-tests=x'], ['--quiet=x'], ['--quiet='], ['--quiet=x', '--json'], ['--bogus'], ['--timeout'], ['--timeout='], ['--timeout=0'], ['--timeout=-1'], ['--timeout=abc'], ['extra1', 'extra2'], ['-x']):
     try:
         m.parse(bad); okc = False
     except ValueError:
@@ -89,11 +91,22 @@ with tempfile.TemporaryDirectory() as td:
     check('json run mixed summary', p and p['summary']['timeout'] == 1 and p['summary']['missing'] == 1 and p['summary']['fail'] == 1 and p['summary']['failing'] == 3 and p['summary']['ok'] is False)
     r = cli(['--json', '--run-self-tests', empty]); p = jload(r); check('json run empty exit1 total0', r.returncode == 1 and p and p['summary']['total'] == 0 and p['summary']['run_ok'] is False)
     r = cli(['--json', '--run-self-tests', '--strict', good]); p = jload(r); check('json run+strict good exit0', r.returncode == 0 and p and p['ok'] is True)
-    # exits 2 / 1 with empty stdout, even with --json
+    # --quiet: success silent plain and --json
+    for args, label in [(['--quiet', good], 'plain'), (['--quiet', '--json', good], 'json plain'), (['--quiet', '--strict', good], 'strict'), (['--quiet', '--json', '--strict', good], 'json strict'), (['--quiet', '--run-self-tests', good], 'run'), (['--quiet', '--json', '--run-self-tests', good], 'json run'), (['--quiet', empty], 'empty plain'), (['--quiet', '--strict', empty], 'empty strict')]:
+        r = cli(args); check('quiet %s success exit0 silent' % label, r.returncode == 0 and r.stdout == '')
+    # --quiet: failures still emit normal output
+    r = cli(['--quiet', '--strict', mixed]); check('quiet strict mixed exit1 plain output', r.returncode == 1 and 'cmissing: missing_self_test' in r.stdout)
+    r = cli(['--quiet', '--json', '--strict', mixed]); p = jload(r); check('quiet json strict mixed exit1 parse', r.returncode == 1 and p and p['ok'] is False and p['exit_code'] == 1 and p.get('quiet') is True and p['summary']['missing'] == 1)
+    r = cli(['--quiet', '--json', mixed]); p = jload(r); check('quiet json scan mixed exit1 parse', r.returncode == 1 and p and p['ok'] is False)
+    r = cli(['--quiet', '--run-self-tests', '--timeout', '1', mixed]); check('quiet run mixed exit1 plain output', r.returncode == 1 and 'bfail: self_test=fail exit=3' in r.stdout and 'dslow: self_test=timeout' in r.stdout)
+    r = cli(['--quiet', '--json', '--run-self-tests', '--timeout', '1', mixed]); p = jload(r); check('quiet json run mixed exit1 parse', r.returncode == 1 and p and p['exit_code'] == 1 and p['summary']['timeout'] == 1 and p['summary']['failing'] == 3)
+    r = cli(['--quiet', '--run-self-tests', empty]); check('quiet run empty exit1', r.returncode == 1 and r.stdout == '')
+    r = cli(['--quiet', '--json', '--run-self-tests', empty]); p = jload(r); check('quiet json run empty exit1 still emits', r.returncode == 1 and p and p['summary']['total'] == 0 and p['summary']['run_ok'] is False and p.get('quiet') is True)
+    # exits 2 / 1 with empty stdout, even with --json / --quiet
     missing = os.path.join(td, 'no-such-root')
-    for args, code in [(['--json', missing], 2), (['--json', '--strict', missing], 2), (['--json', '--run-self-tests', missing], 1), ([missing], 2)]:
+    for args, code in [(['--json', missing], 2), (['--json', '--strict', missing], 2), (['--json', '--run-self-tests', missing], 1), ([missing], 2), (['--quiet', missing], 2), (['--quiet', '--json', missing], 2), (['--quiet', '--json', '--run-self-tests', missing], 1), (['--quiet', '--run-self-tests', missing], 1)]:
         r = cli(args); check('missing root %r exit%d empty stdout' % (args, code), r.returncode == code and r.stdout == '')
-    for args in (['--json', '--bogus'], ['--bogus'], ['--json=x'], ['--strict=x', good], ['--run-self-tests=x'], ['--timeout=0', '--json', good], ['--timeout', '--json'], [good, 'extra'], ['--json', good, 'extra']):
+    for args in (['--json', '--bogus'], ['--bogus'], ['--json=x'], ['--quiet=x'], ['--quiet=x', '--json', good], ['--json', '--quiet=x'], ['--quiet', '--bogus'], ['--strict=x', good], ['--run-self-tests=x'], ['--timeout=0', '--json', good], ['--timeout', '--json'], [good, 'extra'], ['--json', good, 'extra'], ['--quiet', good, 'extra']):
         r = cli(args); check('bad args %r exit2 empty stdout' % (args,), r.returncode == 2 and r.stdout == '')
 if fails:
     print('FAILED: ' + ', '.join(fails)); sys.exit(1)
