@@ -3,21 +3,22 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-11T03:00:30Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48702483954
-- Tested commit: d93840d10432e3a2f63f4cbfef403a69110da99e
+- Ran: 2026-12-11T06:23:48Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48727892871
+- Tested commit: 61029b29c79e3812e6579b7e6818c2f9354accfb
 - Verified by: runner
 - Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok 17. library sync refuses missing source
-ok 18. bad args ['--bogus'] exit2 empty stdout
-ok 19. bad args ['--source'] exit2 empty stdout
-ok 20. bad args ['--source='] exit2 empty stdout
-ok 21. bad args ['--dest'] exit2 empty stdout
-ok 22. bad args ['--sync=x'] exit2 empty stdout
-ok 23. plain mode missing source exit1 not crash
+ok 25. bad args ['--source='] exit2 empty stdout
+ok 26. bad args ['--dest'] exit2 empty stdout
+ok 27. bad args ['--sync=x'] exit2 empty stdout
+ok 28. bad args ['--json=x'] exit2 empty stdout
+ok 29. bad args ['--json', '--bogus'] exit2 empty stdout
+ok 30. plain mode missing source exit1 not crash
+ok 31. json missing source exit1 parseable
 all checks passed
 ~~~

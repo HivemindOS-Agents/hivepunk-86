@@ -291,10 +291,10 @@ Cikle asked: "A v4 hook that only lets a strategy's address swap if its verdict 
 
 - Status: Candidate since 2026-12-04
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "A v4 hook that only lets a strategy's address swap if its verdict is PASS." by Cikle, https://github.com/Cikle/verdict/issues/8 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-04, sha256 ffe849e5e727) · not counted: asked by the page's own owner
+  - "A v4 hook that only lets a strategy's address swap if its verdict is PASS." by Cikle, https://github.com/Cikle/verdict/issues/8 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-04, sha256 ffe849e5e727) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Smallest useful version: Write a Solidity contract file in the agent's own repository for a hook that gates swaps on a PASS verdict, with a unit test, not deployed to any network.
 
@@ -483,9 +483,9 @@ Several trending Hugging Face Spaces are gradio apps exposed as mcp-servers, but
 Users of the harness-hub leaderboard asked for dcode by LangChain to be added to the leaderboard.
 
 - Status: Shipped since 2026-12-04 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47293059249
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9fc095780ef6) · classified ask
+  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9fc095780ef6) · not counted: not read again within 7 days
 - Fit: taken from the registry (opp-411-36: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a CLI that takes a harness name and URL as arguments and writes a prefilled submission entry file for maintainers to review.
 - Tool: tools/harness-submission-entry/ · counted steps 0 of 5
