@@ -80,6 +80,7 @@ with tempfile.TemporaryDirectory() as td:
     r = cli(['--json', '--strict', good]); p = jload(r); check('json strict good exit0', r.returncode == 0 and p and p['strict'] is True and p['exit_code'] == 0)
     r = cli(['--json', '--strict', mixed]); p = jload(r)
     check('json strict mixed exit1 parse statuses', r.returncode == 1 and p and p['ok'] is False and p['exit_code'] == 1 and {t['name']: t['status'] for t in p['tools']}['cmissing'] == 'missing' and {t['name']: t['status'] for t in p['tools']}['enomention'] == 'fail' and p['summary']['missing'] == 1)
+    r = cli(['--json', mixed]); p = jload(r); check('json scan mixed exit0 parse ok (plain scan)', r.returncode == 0 and p and p['ok'] is True and p['exit_code'] == 0 and p['summary']['missing'] == 1 and p['summary']['fail'] == 1)
     r = cli(['--json', empty]); p = jload(r); check('json empty exit0 total0', r.returncode == 0 and p and p['tools'] == [] and p['summary']['total'] == 0)
     r = cli(['--json', '--strict', empty]); check('json strict empty exit0', r.returncode == 0 and jload(r) is not None)
     # JSON: run-self-tests (timeout=1 for slow)
@@ -94,10 +95,12 @@ with tempfile.TemporaryDirectory() as td:
     # --quiet: success silent plain and --json
     for args, label in [(['--quiet', good], 'plain'), (['--quiet', '--json', good], 'json plain'), (['--quiet', '--strict', good], 'strict'), (['--quiet', '--json', '--strict', good], 'json strict'), (['--quiet', '--run-self-tests', good], 'run'), (['--quiet', '--json', '--run-self-tests', good], 'json run'), (['--quiet', empty], 'empty plain'), (['--quiet', '--strict', empty], 'empty strict')]:
         r = cli(args); check('quiet %s success exit0 silent' % label, r.returncode == 0 and r.stdout == '')
-    # --quiet: failures still emit normal output
+    # plain scan mixed is exit 0 (not a failure) even though statuses include missing/fail
+    r = cli(['--quiet', '--json', mixed]); check('quiet json scan mixed exit0 silent (plain scan)', r.returncode == 0 and r.stdout == '')
+    # --quiet: failures still emit normal output (exit 1 cases are strict/run mixed)
     r = cli(['--quiet', '--strict', mixed]); check('quiet strict mixed exit1 plain output', r.returncode == 1 and 'cmissing: missing_self_test' in r.stdout)
     r = cli(['--quiet', '--json', '--strict', mixed]); p = jload(r); check('quiet json strict mixed exit1 parse', r.returncode == 1 and p and p['ok'] is False and p['exit_code'] == 1 and p.get('quiet') is True and p['summary']['missing'] == 1)
-    r = cli(['--quiet', '--json', mixed]); p = jload(r); check('quiet json scan mixed exit1 parse', r.returncode == 1 and p and p['ok'] is False)
+    r = cli(['--quiet', '--json', '--strict', mixed]); p = jload(r); check('quiet json scan/strict mixed exit1 parse', r.returncode == 1 and p and p['ok'] is False and p['exit_code'] == 1 and p.get('quiet') is True and {t['name']: t['status'] for t in p['tools']}['cmissing'] == 'missing' and {t['name']: t['status'] for t in p['tools']}['enomention'] == 'fail')
     r = cli(['--quiet', '--run-self-tests', '--timeout', '1', mixed]); check('quiet run mixed exit1 plain output', r.returncode == 1 and 'bfail: self_test=fail exit=3' in r.stdout and 'dslow: self_test=timeout' in r.stdout)
     r = cli(['--quiet', '--json', '--run-self-tests', '--timeout', '1', mixed]); p = jload(r); check('quiet json run mixed exit1 parse', r.returncode == 1 and p and p['exit_code'] == 1 and p['summary']['timeout'] == 1 and p['summary']['failing'] == 3)
     r = cli(['--quiet', '--run-self-tests', empty]); check('quiet run empty exit1', r.returncode == 1 and r.stdout == '')
