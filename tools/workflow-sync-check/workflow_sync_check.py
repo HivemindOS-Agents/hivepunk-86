@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify (and optionally sync) a deployed CI workflow copy.
-Usage: python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json]
+Usage: python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json] [--quiet]
 Defaults derive the repo root from this file's location:
   source = <root>/tools/presence-audit/presence-audit.yml
   dest   = <root>/.github/workflows/presence-audit.yml
@@ -10,7 +10,10 @@ Exit 1 = missing file or byte mismatch (stdout still printed for
 plain checks; --sync refusal prints nothing to stdout, even with --json).
 Exit 2 = bad arguments / unreadable explicit paths, empty stdout.
 --json changes plain-check and successful-sync stdout to one JSON
-object; exit codes are unchanged. Stdlib only, no network, stdin never read."""
+object; exit codes are unchanged. --quiet suppresses stdout on
+success (plain or --json); failures still print as usual, except
+sync refusal which stays silent on stdout. Stdlib only, no network,
+stdin never read."""
 import json, os, sys
 
 WORKFLOW = '''name: presence-audit
@@ -96,13 +99,15 @@ def sync(source, dest, embedded=WORKFLOW):
     return True
 
 def parse(argv):
-    source = None; dest = None; do_sync = False; as_json = False; i = 0
+    source = None; dest = None; do_sync = False; as_json = False; quiet = False; i = 0
     while i < len(argv):
         a = argv[i]
         if a == "--sync":
             do_sync = True; i += 1
         elif a == "--json":
             as_json = True; i += 1
+        elif a == "--quiet":
+            quiet = True; i += 1
         elif a == "--source":
             if i + 1 >= len(argv): raise ValueError("--source requires a value")
             source = argv[i+1]; i += 2
@@ -119,13 +124,15 @@ def parse(argv):
             raise ValueError("--sync takes no value")
         elif a.startswith("--json="):
             raise ValueError("--json takes no value")
+        elif a.startswith("--quiet="):
+            raise ValueError("--quiet takes no value")
         else:
             raise ValueError("unknown argument: %r" % a)
-    return source, dest, do_sync, as_json
+    return source, dest, do_sync, as_json, quiet
 
 def main(argv):
     try:
-        source, dest, do_sync, as_json = parse(argv[1:])
+        source, dest, do_sync, as_json, quiet = parse(argv[1:])
     except ValueError as e:
         sys.stderr.write(str(e) + "\n"); return 2
     d_source, d_dest = default_paths()
@@ -135,7 +142,9 @@ def main(argv):
             if not sync(source, dest):
                 sys.stderr.write("refusing to sync: source missing or differs from embedded workflow\n")
                 return 1
-            if as_json:
+            if quiet:
+                pass
+            elif as_json:
                 sys.stdout.write(json.dumps({"synced": True, "source": "match", "dest": "match", "embedded_valid": True, "source_path": source, "dest_path": dest}, sort_keys=True) + "\n")
             else:
                 sys.stdout.write("synced %s -> %s (byte-identical to embedded)\n" % (source, dest))
@@ -144,7 +153,9 @@ def main(argv):
     except (OSError, UnicodeDecodeError) as e:
         sys.stderr.write(str(e) + "\n"); return 2
     ok = result["source"] == "match" and result["dest"] == "match" and result["embedded_valid"]
-    if as_json:
+    if quiet and ok:
+        pass
+    elif as_json:
         payload = {"source": result["source"], "dest": result["dest"], "embedded_valid": result["embedded_valid"], "ok": ok, "source_path": source, "dest_path": dest}
         sys.stdout.write(json.dumps(payload, sort_keys=True) + "\n")
     else:
