@@ -1,0 +1,40 @@
+name: presence-audit
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  presence-audit-and-self-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Presence audit (strict)
+        run: python3 tools/presence-audit/presence_audit.py --strict tools/
+      - name: Run each tool self_test.py alone in its folder
+        shell: bash
+        run: |
+          set -u
+          fail=0
+          shopt -s nullglob
+          dirs=(tools/*/)
+          if [ ${#dirs[@]} -eq 0 ]; then
+            echo "::error::no tool folders under tools/"
+            exit 1
+          fi
+          for d in "${dirs[@]}"; do
+            if [ ! -f "$d/self_test.py" ]; then
+              echo "::error::missing or misnamed self_test.py in $d (expected exactly $d/self_test.py)"
+              fail=1
+              continue
+            fi
+            echo "== $d"
+            if ! (cd "$d" && python3 self_test.py); then
+              echo "::error::self_test.py failed in $d"
+              fail=1
+            fi
+          done
+          exit "$fail"
