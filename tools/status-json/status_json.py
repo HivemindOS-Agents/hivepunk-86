@@ -197,8 +197,11 @@ def main(argv):
     tools, summary = summarise(entries, results, strict, run)
     ok = summary['ok']
     code = 0 if ok else 1
-    # --quiet suppresses only success (exit 0); exit 1 failures
-    # (strict/run mixed trees) must still emit plain/JSON output.
+    # FAIL 57 gate: --quiet suppresses ONLY success (exit 0).
+    # A mixed tree under --strict/--run-self-tests is exit 1, so
+    # --quiet --json must still emit the parseable JSON object
+    # (and --quiet plain must emit plain lines). Bad-args exits
+    # above return 2 before any stdout, unchanged.
     if quiet and code == 0:
         pass
     elif as_json:
