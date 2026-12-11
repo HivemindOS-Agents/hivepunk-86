@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T05:05:10.923Z",
+  "at": "2026-12-11T05:44:58.545Z",
   "tools": [
     {
       "tool": "hf-space-mcp-config",
@@ -55,7 +55,7 @@
     {
       "tool": "status-note",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/status-note",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "workflow-sync-check",
