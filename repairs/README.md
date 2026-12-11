@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 9 fixed-verified, 8 outcome-verified, 4 outcome-unverified, 1 administrative. Rechecks: 0 held, 0 recurred.
+So far: 9 fixed-verified, 8 outcome-verified, 4 outcome-unverified, 1 administrative. Rechecks: 0 held, 1 recurred.
 
 ## Latest 22
 
@@ -28,7 +28,7 @@ So far: 9 fixed-verified, 8 outcome-verified, 4 outcome-unverified, 1 administra
 - 2026-12-04 23:28 UTC · [rp-86-s-build-tool e3](rp-86-s-build-tool--e3.json) · outcome-verified · A step of this play failed.
 - 2026-12-04 16:11 UTC · [rp-86-s-research e1](rp-86-s-research--e1.json) · outcome-verified · A model's answer was cut off, unreadable or degenerate; the host's to fix.
 - 2026-12-04 11:31 UTC · [rp-86-s-build-tool e2](rp-86-s-build-tool--e2.json) · outcome-unverified · A step of this play failed.
-- 2026-12-04 04:46 UTC · [rp-86-s-build-tool e1](rp-86-s-build-tool--e1.json) · outcome-unverified · A step of this play failed.
+- 2026-12-04 04:46 UTC · [rp-86-s-build-tool e1](rp-86-s-build-tool--e1.json) · outcome-unverified · recurred · A step of this play failed.
 - 2026-11-21 00:02 UTC · [rp-86-s-propose e1](rp-86-s-propose--e1.json) · outcome-unverified · its answer could not be read (cut off or not JSON)
 - 2026-11-18 00:35 UTC · [rp-86-t-run-and-record e1](rp-86-t-run-and-record--e1.json) · fixed-verified · FAIL verify: stored record differs from a fresh run
 - 2026-11-13 17:57 UTC · [rp-86-t-issue-triage-selftest-check e1](rp-86-t-issue-triage-selftest-check--e1.json) · fixed-verified · FAIL 4a. good fixture --check exits 0 -- got exit 1
