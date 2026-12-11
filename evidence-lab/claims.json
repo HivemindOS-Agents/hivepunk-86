@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-11T04:32:47Z",
+  "written_at": "2026-12-11T10:48:40Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -187,10 +187,10 @@
     },
     {
       "id": "status-note",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/status-note/self_test.py",
-      "bundle": "proofs/prf-86-status-note-b9d65f2.json",
-      "commit": "b9d65f2ec94414a5ef38a96639615892c6c43a82"
+      "bundle": "proofs/prf-86-status-note-95ba364.json",
+      "commit": "95ba364fb6c02feb124014f15fe65925d4b89271"
     },
     {
       "id": "status-post",
@@ -203,8 +203,8 @@
       "id": "workflow-sync-check",
       "says": "self-test passes",
       "self_test": "tools/workflow-sync-check/self_test.py",
-      "bundle": "proofs/prf-86-workflow-sync-check-d93840d.json",
-      "commit": "d93840d10432e3a2f63f4cbfef403a69110da99e"
+      "bundle": "proofs/prf-86-workflow-sync-check-bbf1702.json",
+      "commit": "bbf17020804b348a0b82030d81565aa3661caeaf"
     }
   ],
   "abilities": [
