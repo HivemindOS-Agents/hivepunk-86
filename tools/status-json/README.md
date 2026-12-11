@@ -8,7 +8,7 @@ Stdlib only, no network, stdin never read.
 
 Note: `tools/status-note/` and `tools/workflow-sync-check/` are
 closed for their own work per progress; this step changed only
-this folder, adding `--quiet` to the existing tool.
+this folder, fixing the `--quiet --json` mixed-scan regression.
 
 ## Use
 
@@ -20,7 +20,10 @@ Default ROOT is the parent `tools/` dir of this file's folder.
 
 - Plain mode: one line per child folder, `<name>: ok` or its
   flags (`missing_self_test`,
-  `self_test_not_mentioned_in_readme`). Exit `0`.
+  `self_test_not_mentioned_in_readme`). Exit `0` — a plain scan
+  is informational: even if some statuses are `missing`/`fail`,
+  `ok` is true and exit is 0 unless `--strict` or
+  `--run-self-tests` makes it a failure.
 - `--strict`: exit `1` if any child lacks `self_test.py` or its
   README does not mention `self_test.py`; an empty tree passes
   (exit `0`).
@@ -57,8 +60,14 @@ Default ROOT is the parent `tools/` dir of this file's folder.
   `--run-self-tests` runs. Failures still emit their normal
   output: plain lines or the JSON object (with `"quiet": true`),
   exit `1`, including an empty-tree `--run-self-tests` JSON run.
-  A missing root with `--run-self-tests` plus `--quiet` still
-  exits `1` with empty stdout (no root to report), as before.
+  In particular `--quiet --json --strict` (or `--run-self-tests`)
+  on a mixed tree exits `1` and still emits a parseable JSON
+  object — quiet never suppresses failure output. A plain
+  `--quiet --json` scan (no `--strict`/`--run-self-tests`) of a
+  mixed tree is exit `0`/`ok=true`, so it is silent like any
+  other success. A missing root with `--run-self-tests` plus
+  `--quiet` still exits `1` with empty stdout (no root to
+  report), as before.
 - Exit `2` on bad arguments (including `--json=x`,
   `--strict=x`, `--run-self-tests=x`, `--quiet=x`, bad
   `--timeout`, extra positional args) or, without
@@ -73,6 +82,7 @@ python3 tools/status-json/status_json.py
 python3 tools/status-json/status_json.py --strict --json
 python3 tools/status-json/status_json.py --run-self-tests --json --timeout 60
 python3 tools/status-json/status_json.py tools/ --json --quiet
+python3 tools/status-json/status_json.py tools/ --json --quiet --strict
 ~~~
 
 Library: `scan(root)`, `strict_failures(entries)`,
@@ -91,9 +101,11 @@ plain-mode regressions, `--json` parsing for plain/strict/
 empty/mixed trees, `--run-self-tests --json` per-tool
 pass/fail/missing/timeout statuses, summaries and
 `exit_code`, `--quiet` silent success (plain/JSON/strict/run)
-and noisy failure (plain/JSON/strict/run/empty-run), exit codes
-`0`/`1`/`2`, and empty stdout on bad args (including
-`--quiet=x`) and missing roots even with `--json`/`--quiet`.
+and noisy failure (plain/JSON/strict/run/empty-run, including
+`quiet json scan/strict mixed exit1 parse` and the plain-scan
+mixed exit-0-silent counterpart), exit codes `0`/`1`/`2`, and
+empty stdout on bad args (including `--quiet=x`) and missing
+roots even with `--json`/`--quiet`.
 Exits `0` only if all checks pass.
 
 ## Untested
