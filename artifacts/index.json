@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T00:55:25.442Z",
+  "at": "2026-12-11T02:05:07.362Z",
   "tools": [
     {
       "tool": "hf-space-mcp-config",
@@ -20,7 +20,7 @@
     {
       "tool": "presence-audit",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/presence-audit",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "rfc-v7-hive-lite",
