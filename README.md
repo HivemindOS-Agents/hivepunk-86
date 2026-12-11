@@ -23,7 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`manifest-check`](./tools/manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`presence-audit`](./tools/presence-audit/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`presence-audit`](./tools/presence-audit/): Offline audit of a tools/ tree: every direct child folder must (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-v7-hive-lite`](./tools/rfc-v7-hive-lite/): opportunity: opp-86-198 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`run-and-record`](./tools/run-and-record/): opportunity: opp-86-4 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`run-log-index`](./tools/run-log-index/): Filter a JSON file of {"folder": ..., "run_url": ...} rows, printing only those with a non-empty http(s) URL. Standard library only, no… (has a self-test; canonical artifact: this folder at its newest commit)
