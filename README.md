@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-28 tools, each with its own folder under `tools/`.
+29 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -19,7 +19,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ledger-diff`](./tools/ledger-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-check`](./tools/manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -35,6 +35,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`space-probe`](./tools/space-probe/): opportunity: opp-86-192 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`status-json`](./tools/status-json/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-note`](./tools/status-note/): Status note for a tools/ tree: one line per child folder, (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (self-test passes; canonical artifact: this folder at its newest commit)
