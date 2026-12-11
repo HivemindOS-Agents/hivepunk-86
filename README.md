@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-27 tools, each with its own folder under `tools/`.
+28 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -18,7 +18,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-space-mcp-config`](./tools/hf-space-mcp-config/): opportunity: opp-86-192 (Hugging Face Space tooling family) (self-test passes; canonical artifact: this folder at its newest commit)
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (has a self-test; canonical artifact: this folder at its newest commit)
-- [`ledger-diff`](./tools/ledger-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`ledger-diff`](./tools/ledger-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`manifest-check`](./tools/manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -37,6 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-note`](./tools/status-note/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`workflow-sync-check`](./tools/workflow-sync-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
 
