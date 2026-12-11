@@ -11,7 +11,7 @@ progress; this step changed only this folder.
 ## Use
 
 ~~~
-python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json] [--quiet]
+python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json] [--quiet] [--diff]
 ~~~
 
 Defaults (derived from this file's location):
@@ -40,6 +40,20 @@ Defaults (derived from this file's location):
   except sync refusal which still prints nothing to stdout.
   `--quiet` takes no value (`--quiet=x` exits `2`). Bad args
   still exit `2` with empty stdout.
+- `--diff`: on a plain check where both files exist and
+  differ, also prints a unified diff (`--- source`,
+  `+++ dest`, `-`/`+` lines) of source vs dest after the
+  normal output, exit `1` as usual. On match there is no
+  diff content and normal output/exit `0` are unchanged.
+  A missing side produces no diff (normal `missing` output,
+  exit `1`). With `--json` the payload gains a `diff` field:
+  the diff text on mismatch, `""` on match/missing. With
+  `--quiet`, success is still silent; failures still print
+  normal output plus the diff. With `--sync`, a successful
+  sync emits no diff (plain: normal line; JSON: `diff: ""`
+  if `--diff` given); sync refusal still exits `1` with
+  empty stdout even with `--diff`. `--diff` takes no value
+  (`--diff=x` exits `2` with empty stdout).
 
 Examples:
 
@@ -48,23 +62,29 @@ python3 tools/workflow-sync-check/workflow_sync_check.py
 python3 tools/workflow-sync-check/workflow_sync_check.py --json
 python3 tools/workflow-sync-check/workflow_sync_check.py --sync --json
 python3 tools/workflow-sync-check/workflow_sync_check.py --quiet
+python3 tools/workflow-sync-check/workflow_sync_check.py --diff
+python3 tools/workflow-sync-check/workflow_sync_check.py --diff --json
 ~~~
 
 Library: `WORKFLOW`, `repo_root()`, `default_paths(root)`,
 `check_texts(source, dest, embedded)`,
 `check_files(source, dest, embedded)`,
+`unified_diff_text(source_text, dest_text, source_path, dest_path)`,
 `sync(source, dest, embedded)`,
-`parse(argv) -> (source, dest, do_sync, as_json, quiet)`, `main(argv)`.
+`parse(argv) -> (source, dest, do_sync, as_json, quiet, do_diff)`, `main(argv)`.
 
 ## Self-test
 
 Run folder-alone: `python3 self_test.py` (sockets blocked,
 temp fixtures only). Covers embedded validity, match/
 mismatch/missing, sync creation and refusal (plain,
-`--json`, and `--quiet` combinations), CLI exit codes,
-JSON parsing for match/missing/mismatch, quiet success
-silence and quiet failure output, and bad-args exit `2`
-with empty stdout (including `--json=x` and `--quiet=x`).
+`--json`, `--quiet`, and `--diff` combinations), CLI exit
+codes, JSON parsing for match/missing/mismatch, quiet
+success silence and quiet failure output, `--diff` output
+on mismatch (plain/JSON/quiet, library `unified_diff_text`)
+and its absence on match/missing/successful sync, and
+bad-args exit `2` with empty stdout (including `--json=x`,
+`--quiet=x`, `--diff=x`).
 Exits `0` only if all checks pass.
 
 ## Untested
@@ -77,6 +97,9 @@ Exits `0` only if all checks pass.
   push/PR; that needs a real CI run, not this local check.
 - YAML semantics beyond the embedded structural checks
   (tabs/final-newline/key strings); no YAML parser is used.
+  The `--diff` output is a text unified diff only; its
+  rendering for binary/non-UTF-8 files is not handled
+  (unreadable files exit `2` via `OSError`/`UnicodeDecodeError`).
 - Symlinks, permissions errors on dest parent beyond
   `OSError` -> exit `2`, and concurrent modification during
   sync are untested.
