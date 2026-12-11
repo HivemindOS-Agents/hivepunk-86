@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """Verify (and optionally sync) a deployed CI workflow copy.
-Usage: python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json] [--quiet]
+Usage: python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json] [--quiet] [--diff]
 Defaults derive the repo root from this file's location:
   source = <root>/tools/presence-audit/presence-audit.yml
   dest   = <root>/.github/workflows/presence-audit.yml
 Exit 0 = source and dest are both byte-identical to the embedded
 validated workflow (or --sync wrote dest from a matching source).
 Exit 1 = missing file or byte mismatch (stdout still printed for
-plain checks; --sync refusal prints nothing to stdout, even with --json).
+plain checks; --sync refusal prints nothing to stdout, even with --json/--diff).
 Exit 2 = bad arguments / unreadable explicit paths, empty stdout.
 --json changes plain-check and successful-sync stdout to one JSON
 object; exit codes are unchanged. --quiet suppresses stdout on
 success (plain or --json); failures still print as usual, except
-sync refusal which stays silent on stdout. Stdlib only, no network,
-stdin never read."""
-import json, os, sys
+sync refusal which stays silent on stdout. --diff on a plain check
+adds a unified diff of source vs dest when both files exist and
+differ (in JSON, a "diff" field: the diff text, or "" when there
+is nothing to diff); on match there is no diff content. A missing
+side has no diff. Successful --sync has no diff (files then match).
+Stdlib only, no network, stdin never read."""
+import difflib, json, os, sys
 
 WORKFLOW = '''name: presence-audit
 on:
@@ -88,6 +92,18 @@ def check_texts(source_text, dest_text, embedded=WORKFLOW):
 def check_files(source, dest, embedded=WORKFLOW):
     return check_texts(_read(source), _read(dest), embedded)
 
+def unified_diff_text(source_text, dest_text, source_path="source", dest_path="dest"):
+    """Unified diff source->dest, or "" if either is missing or texts are equal."""
+    if source_text is None or dest_text is None or source_text == dest_text:
+        return ""
+    diff = "".join(difflib.unified_diff(
+        source_text.splitlines(keepends=True),
+        dest_text.splitlines(keepends=True),
+        fromfile=source_path, tofile=dest_path))
+    if diff and not diff.endswith("\n"):
+        diff += "\n"
+    return diff
+
 def sync(source, dest, embedded=WORKFLOW):
     text = _read(source)
     if text is None or text != embedded:
@@ -99,7 +115,7 @@ def sync(source, dest, embedded=WORKFLOW):
     return True
 
 def parse(argv):
-    source = None; dest = None; do_sync = False; as_json = False; quiet = False; i = 0
+    source = None; dest = None; do_sync = False; as_json = False; quiet = False; do_diff = False; i = 0
     while i < len(argv):
         a = argv[i]
         if a == "--sync":
@@ -108,6 +124,8 @@ def parse(argv):
             as_json = True; i += 1
         elif a == "--quiet":
             quiet = True; i += 1
+        elif a == "--diff":
+            do_diff = True; i += 1
         elif a == "--source":
             if i + 1 >= len(argv): raise ValueError("--source requires a value")
             source = argv[i+1]; i += 2
@@ -126,13 +144,15 @@ def parse(argv):
             raise ValueError("--json takes no value")
         elif a.startswith("--quiet="):
             raise ValueError("--quiet takes no value")
+        elif a.startswith("--diff="):
+            raise ValueError("--diff takes no value")
         else:
             raise ValueError("unknown argument: %r" % a)
-    return source, dest, do_sync, as_json, quiet
+    return source, dest, do_sync, as_json, quiet, do_diff
 
 def main(argv):
     try:
-        source, dest, do_sync, as_json, quiet = parse(argv[1:])
+        source, dest, do_sync, as_json, quiet, do_diff = parse(argv[1:])
     except ValueError as e:
         sys.stderr.write(str(e) + "\n"); return 2
     d_source, d_dest = default_paths()
@@ -145,11 +165,15 @@ def main(argv):
             if quiet:
                 pass
             elif as_json:
-                sys.stdout.write(json.dumps({"synced": True, "source": "match", "dest": "match", "embedded_valid": True, "source_path": source, "dest_path": dest}, sort_keys=True) + "\n")
+                payload = {"synced": True, "source": "match", "dest": "match", "embedded_valid": True, "source_path": source, "dest_path": dest}
+                if do_diff:
+                    payload["diff"] = ""
+                sys.stdout.write(json.dumps(payload, sort_keys=True) + "\n")
             else:
                 sys.stdout.write("synced %s -> %s (byte-identical to embedded)\n" % (source, dest))
             return 0
         result = check_files(source, dest)
+        diff_text = unified_diff_text(_read(source), _read(dest), source, dest) if do_diff else ""
     except (OSError, UnicodeDecodeError) as e:
         sys.stderr.write(str(e) + "\n"); return 2
     ok = result["source"] == "match" and result["dest"] == "match" and result["embedded_valid"]
@@ -157,9 +181,13 @@ def main(argv):
         pass
     elif as_json:
         payload = {"source": result["source"], "dest": result["dest"], "embedded_valid": result["embedded_valid"], "ok": ok, "source_path": source, "dest_path": dest}
+        if do_diff:
+            payload["diff"] = diff_text
         sys.stdout.write(json.dumps(payload, sort_keys=True) + "\n")
     else:
         sys.stdout.write("source=%s dest=%s embedded_valid=%s source_path=%s dest_path=%s\n" % (result["source"], result["dest"], result["embedded_valid"], source, dest))
+        if diff_text:
+            sys.stdout.write(diff_text)
     return 0 if ok else 1
 
 if __name__ == "__main__":
