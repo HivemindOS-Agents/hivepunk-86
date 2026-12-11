@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Status note (JSON) for a tools/ tree.
-Usage: python3 status_json.py [ROOT] [--strict] [--run-self-tests] [--json] [--timeout SECONDS]
+Usage: python3 status_json.py [ROOT] [--strict] [--run-self-tests] [--json] [--quiet] [--timeout SECONDS]
 Default ROOT is the parent tools dir of this file's folder.
 Plain mode prints one line per child folder (status-note format).
 --json prints one JSON object: {root, ok, exit_code, strict,
-run_self_tests, tools:[{name,path,status,has_self_test,
-readme_mentions_self_test,flags,returncode}], summary:{total,pass,
-fail,failing,missing,timeout,strict_ok,run_ok,ok}}.
+run_self_tests, quiet, tools:[{name,path,status,has_self_test,
+readme_mentions_self_test,flags,returncode}],
+summary:{total,pass,fail,failing,missing,timeout,strict_ok,run_ok,ok}}.
 In --run-self-tests mode each tool status is pass/fail/missing/
 timeout (failing counts fail-status tools); in scan/strict mode
 status is pass (self_test.py present and mentioned in README),
 fail (present but not mentioned), or missing (no self_test.py).
+--quiet suppresses stdout only on success (exit 0, plain or
+--json); failures still emit their normal output (exit 1).
 Exit 0 normally/strict-ok/vacuous-empty, or run mode only when at
 least one test ran and all pass. Exit 1 on strict failure, on
 missing/timeout/non-zero child test, and in --run-self-tests mode
@@ -22,7 +24,7 @@ when stdout is emitted). Stdlib only, no network, stdin never read.
 Library: scan(root), strict_failures(entries), strict_ok(entries),
 run_self_tests(root_or_entries, timeout, executable),
 run_self_tests_ok(results), summarise(...), parse(argv) ->
-(root_or_None, strict, run_self_tests_flag, as_json, timeout)."""
+(root_or_None, strict, run_self_tests_flag, as_json, timeout, quiet)."""
 import json, os, subprocess, sys
 
 def default_root():
@@ -118,7 +120,7 @@ def _timeout(v):
     return int(t) if t == int(t) else t
 
 def parse(argv):
-    root = None; strict = False; run = False; as_json = False; timeout = 120; i = 0
+    root = None; strict = False; run = False; as_json = False; quiet = False; timeout = 120; i = 0
     while i < len(argv):
         a = argv[i]
         if a == '--strict':
@@ -127,12 +129,14 @@ def parse(argv):
             run = True; i += 1
         elif a == '--json':
             as_json = True; i += 1
+        elif a == '--quiet':
+            quiet = True; i += 1
         elif a == '--timeout':
             if i + 1 >= len(argv): raise ValueError('--timeout requires a value')
             timeout = _timeout(argv[i+1]); i += 2
         elif a.startswith('--timeout='):
             timeout = _timeout(a[len('--timeout='):]); i += 1
-        elif a.startswith('--strict=') or a.startswith('--run-self-tests=') or a.startswith('--json='):
+        elif a.startswith('--strict=') or a.startswith('--run-self-tests=') or a.startswith('--json=') or a.startswith('--quiet='):
             raise ValueError('%s takes no value' % a.split('=', 1)[0])
         elif a.startswith('-'):
             raise ValueError('unknown argument: %r' % a)
@@ -140,7 +144,7 @@ def parse(argv):
             root = a; i += 1
         else:
             raise ValueError('extra argument: %r' % a)
-    return root, strict, run, as_json, timeout
+    return root, strict, run, as_json, timeout, quiet
 
 def summarise(entries, results, strict, run):
     tools = []
@@ -173,7 +177,7 @@ def summarise(entries, results, strict, run):
 
 def main(argv):
     try:
-        root, strict, run, as_json, timeout = parse(argv[1:])
+        root, strict, run, as_json, timeout, quiet = parse(argv[1:])
     except ValueError as e:
         sys.stderr.write(str(e) + '\n'); return 2
     root = root or default_root()
@@ -188,9 +192,11 @@ def main(argv):
     tools, summary = summarise(entries, results, strict, run)
     ok = summary['ok']
     code = 0 if ok else 1
-    if as_json:
+    if quiet and ok:
+        pass
+    elif as_json:
         payload = {'root': root, 'ok': ok, 'exit_code': code,
-                   'strict': strict, 'run_self_tests': run,
+                   'strict': strict, 'run_self_tests': run, 'quiet': quiet,
                    'tools': tools, 'summary': summary}
         sys.stdout.write(json.dumps(payload, sort_keys=True) + '\n')
     else:
