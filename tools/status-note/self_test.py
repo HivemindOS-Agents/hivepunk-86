@@ -18,19 +18,14 @@ SCRIPT = os.path.join(HERE, "status_note.py")
 def cli(args):
     return subprocess.run([sys.executable, SCRIPT] + args, cwd=HERE, capture_output=True, text=True)
 with tempfile.TemporaryDirectory() as td:
-    def folder(name, contents):
-        p = os.path.join(td, name); os.makedirs(p)
+    def folder(name, contents, base=None):
+        p = os.path.join(base or td, name); os.makedirs(p)
         for f, txt in contents.items():
             open(os.path.join(p, f), "w").write(txt)
-    # alpha: self_test.py mentioned in README -> not flagged
     folder("alpha", {"README.md": "Run python3 self_test.py\n", "self_test.py": "x\n", "alpha.py": "x\n"})
-    # beta: README only, no self_test -> not flagged
     folder("beta", {"README.md": "no tests here\n"})
-    # gamma: empty -> not flagged
     folder("gamma", {})
-    # delta: self_test.py + README without literal mention -> flagged
     folder("delta", {"README.md": "Run the tests\n", "self_test.py": "x\n"})
-    # epsilon: self_test.py, no README at all -> flagged
     folder("epsilon", {"self_test.py": "x\n", "epsilon.py": "x\n"})
     open(os.path.join(td, "stray.txt"), "w").write("ignore\n")
     logp = os.path.join(td, "log.txt")
@@ -47,6 +42,13 @@ with tempfile.TemporaryDirectory() as td:
     check("library flagged() exact sorted", m.flagged(entries) == ["delta", "epsilon"])
     check("library flagged() sorts reversed input", m.flagged(list(reversed(entries))) == ["delta", "epsilon"])
     check("library flagged empty", m.flagged([]) == [])
+    # Strict library: beta/gamma lack self_test.py; delta/epsilon fail mention.
+    check("library strict_failures exact sorted", m.strict_failures(entries) == ["beta", "delta", "epsilon", "gamma"])
+    check("library strict_failures sorts reversed input", m.strict_failures(list(reversed(entries))) == ["beta", "delta", "epsilon", "gamma"])
+    check("library strict_audit alias exact", m.strict_audit(entries) == ["beta", "delta", "epsilon", "gamma"])
+    check("library strict_ok mixed False", m.strict_ok(entries) is False)
+    check("library strict_failures empty []", m.strict_failures([]) == [])
+    check("library strict_ok empty True", m.strict_ok([]) is True)
     note = m.make_note(td, entries, log_text)
     check("listing before log before summary", note.index("## Exact folder listing") < note.index("## Self-test log") < note.index("## Summary"))
     check("exact listing lines present", "- alpha/: README.md, alpha.py, self_test.py" in note and "- gamma/: (no files)" in note and "- epsilon/: epsilon.py, self_test.py" in note)
@@ -60,21 +62,57 @@ with tempfile.TemporaryDirectory() as td:
     check("CLI without log has no log section", r.returncode == 0 and "## Self-test log" not in r.stdout)
     check("CLI flagged line exact sorted", "self_test_not_mentioned_in_readme: delta, epsilon" in r.stdout)
     check("CLI machine listing exact sorted json", json.dumps(expected, sort_keys=True) in r.stdout)
+    # Strict CLI on mixed tree: note still printed exactly, exit 1.
+    r_strict = cli(["--root", td, "--strict"])
+    check("CLI strict mixed exit1 exact note", r_strict.returncode == 1 and r_strict.stderr == "" and r_strict.stdout == m.make_note(td, entries))
+    r_strict_eq = cli(["--strict", "--root=" + td])
+    check("CLI strict before --root= exit1 exact note", r_strict_eq.returncode == 1 and r_strict_eq.stdout == r_strict.stdout)
+    r_strict_log = cli(["--root", td, "--log", logp, "--strict"])
+    check("CLI strict mixed with log exit1 exact note", r_strict_log.returncode == 1 and r_strict_log.stdout == note)
+    r = cli(["--root", td])
+    check("CLI non-strict mixed still exit0", r.returncode == 0)
+    # Strict pass fixture: every folder has self_test.py mentioned in README.
+    with tempfile.TemporaryDirectory() as ok_td:
+        folder("solo", {"README.md": "see self_test.py\n", "self_test.py": "x\n"}, base=ok_td)
+        folder("duo", {"README.md": "Run python3 self_test.py\n", "self_test.py": "x\n", "duo.py": "x\n"}, base=ok_td)
+        ok_entries = m.scan(ok_td)
+        check("strict pass library failures []", m.strict_failures(ok_entries) == [])
+        check("strict pass library ok True", m.strict_ok(ok_entries) is True)
+        r = cli(["--root", ok_td, "--strict"])
+        check("strict pass CLI exit0 exact note", r.returncode == 0 and r.stderr == "" and r.stdout == m.make_note(ok_td, ok_entries))
+        check("strict pass CLI flagged (none)", "self_test_not_mentioned_in_readme: (none)" in r.stdout)
+    # Strict fail by missing self_test.py only.
+    with tempfile.TemporaryDirectory() as miss_td:
+        folder("good", {"README.md": "self_test.py\n", "self_test.py": "x\n"}, base=miss_td)
+        folder("missing", {"README.md": "nothing\n"}, base=miss_td)
+        check("strict missing-only library exact", m.strict_failures(m.scan(miss_td)) == ["missing"])
+        r = cli(["--root", miss_td, "--strict"])
+        check("strict missing-only CLI exit1", r.returncode == 1 and "- missing/:" in r.stdout)
+    # Strict fail by README mention only (self_test.py present).
+    with tempfile.TemporaryDirectory() as ment_td:
+        folder("good", {"README.md": "self_test.py\n", "self_test.py": "x\n"}, base=ment_td)
+        folder("unmentioned", {"README.md": "tests exist\n", "self_test.py": "x\n"}, base=ment_td)
+        folder("noreadme", {"self_test.py": "x\n"}, base=ment_td)
+        mentioned_entries = m.scan(ment_td)
+        check("strict mention-only library exact sorted", m.strict_failures(mentioned_entries) == ["noreadme", "unmentioned"])
+        check("strict mention-only flagged exact", m.flagged(mentioned_entries) == ["noreadme", "unmentioned"])
+        r = cli(["--root", ment_td, "--strict"])
+        check("strict mention-only CLI exit1 exact note", r.returncode == 1 and r.stderr == "" and r.stdout == m.make_note(ment_td, mentioned_entries))
+        r = cli(["--root", ment_td])
+        check("non-strict mention-only CLI exit0", r.returncode == 0)
     with tempfile.TemporaryDirectory() as empty:
         check("empty root library []", m.scan(empty) == [])
+        check("empty root strict_ok True", m.strict_ok(m.scan(empty)) is True)
         r = cli(["--root", empty])
         check("empty root CLI exit0 + placeholder", r.returncode == 0 and "(no child folders)" in r.stdout and "total_folders: 0" in r.stdout)
         check("empty root flagged (none)", "self_test_not_mentioned_in_readme: (none)" in r.stdout)
-    with tempfile.TemporaryDirectory() as ok_td:
-        p = os.path.join(ok_td, "solo"); os.makedirs(p)
-        open(os.path.join(p, "README.md"), "w").write("see self_test.py\n")
-        open(os.path.join(p, "self_test.py"), "w").write("x\n")
-        check("all-mentioned library not flagged", m.flagged(m.scan(ok_td)) == [])
-        r = cli(["--root", ok_td])
-        check("all-mentioned CLI exit0 flagged (none)", r.returncode == 0 and "self_test_not_mentioned_in_readme: (none)" in r.stdout)
-    for args, nm in ((["--root", os.path.join(td, "nope")], "missing root"), (["--root", os.path.join(td, "stray.txt")], "file-as-root"), (["--bogus"], "bad arg"), (["--root"], "--root no value"), (["--log", os.path.join(td, "nope.log"), "--root", td], "missing log")):
+        r = cli(["--root", empty, "--strict"])
+        check("empty root strict CLI exit0", r.returncode == 0 and "total_folders: 0" in r.stdout)
+    for args, nm in ((["--root", os.path.join(td, "nope")], "missing root"), (["--root", os.path.join(td, "stray.txt")], "file-as-root"), (["--bogus"], "bad arg"), (["--root"], "--root no value"), (["--log", os.path.join(td, "nope.log"), "--root", td], "missing log"), (["--strict=x"], "--strict=value"), (["--strict", "--bogus"], "strict plus bad arg"), (["--root", os.path.join(td, "nope"), "--strict"], "strict missing root")):
         r = cli(args)
         check(nm + " exit2 empty stdout", r.returncode == 2 and r.stdout == "" and bool(r.stderr.strip()))
+    check("parse strict default False", m.parse([]) == (None, None, False))
+    check("parse strict True", m.parse(["--strict"])[2] is True)
     check("default root is parent tools dir", m.default_root() == os.path.dirname(HERE))
 if fails:
     print("FAILED: " + ", ".join(fails)); sys.exit(1)
