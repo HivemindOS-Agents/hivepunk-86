@@ -21,6 +21,7 @@ BAD = "import sys; print('no'); sys.exit(3)\n"
 SLOW = "import time; time.sleep(10)\n"
 
 def make(root, spec):
+    os.makedirs(root, exist_ok=True)
     for name, files in spec.items():
         p = os.path.join(root, name); os.makedirs(p)
         for f, txt in files.items():
@@ -57,13 +58,14 @@ with tempfile.TemporaryDirectory() as td:
     # library: missing
     res = m.run_self_tests(notest, timeout=10)
     check("library run missing status", [x["status"] for x in res] == ["pass", "missing"] and res[1]["returncode"] is None)
+    check("library run missing not ok", not m.run_self_tests_ok(res))
     # library: timeout
     slow = make(os.path.join(td, "slow"), {"a-tool": good_files(SLOW), "b-tool": good_files()})
     res = m.run_self_tests(slow, timeout=1)
     check("library run timeout status, continues", [x["status"] for x in res] == ["timeout", "pass"] and res[0]["returncode"] is None)
     # entries form equivalent to path form
     check("library accepts entries", m.run_self_tests(m.scan(good), timeout=10)[0]["status"] == "pass")
-    check("library empty not ok", m.run_self_tests_ok([]) is False)
+    check("library empty vacuous ok", m.run_self_tests_ok([]) is True)
     try:
         m.run_self_tests(good, timeout=0); raised = False
     except ValueError: raised = True
@@ -78,8 +80,10 @@ with tempfile.TemporaryDirectory() as td:
     r = cli([nomention, "--run-self-tests"]); check("CLI run alone ignores mention flag exit0", r.returncode == 0)
     r = cli([nomention, "--strict", "--run-self-tests"]); check("CLI strict+run mention exit1", r.returncode == 1)
     empty = make(os.path.join(td, "empty"), {})
-    r = cli([empty, "--run-self-tests"]); check("CLI run empty tree exit1", r.returncode == 1)
+    check("empty fixture dir exists", os.path.isdir(empty) and m.scan(empty) == [])
+    r = cli([empty, "--run-self-tests"]); check("CLI run empty tree exit0 vacuous", r.returncode == 0 and r.stdout == "")
     r = cli([empty, "--strict"]); check("CLI strict empty tree exit0", r.returncode == 0)
+    r = cli([empty, "--strict", "--run-self-tests"]); check("CLI strict+run empty tree exit0 vacuous", r.returncode == 0)
     # bad args: exit2 empty stdout
     for args in (["--bogus"], [good, "extra"], ["--timeout"], ["--timeout="], ["--timeout", "0", good], ["--timeout", "-1", good], ["--timeout", "abc", good], ["--strict=x", good], ["--run-self-tests=x", good], ["--strict", "--bogus", good], [os.path.join(td, "no-such-root")], [os.path.join(td, "no-such-root"), "--run-self-tests"]):
         r = cli(args)
