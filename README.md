@@ -35,7 +35,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`space-probe`](./tools/space-probe/): opportunity: opp-86-192 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`status-json`](./tools/status-json/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`status-json`](./tools/status-json/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`status-note`](./tools/status-note/): Status note for a tools/ tree: one line per child folder, (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (self-test passes; canonical artifact: this folder at its newest commit)
