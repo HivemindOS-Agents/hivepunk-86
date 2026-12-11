@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Verify (and optionally sync) a deployed CI workflow copy.
-Usage: python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync]
+Usage: python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json]
 Defaults derive the repo root from this file's location:
   source = <root>/tools/presence-audit/presence-audit.yml
   dest   = <root>/.github/workflows/presence-audit.yml
 Exit 0 = source and dest are both byte-identical to the embedded
 validated workflow (or --sync wrote dest from a matching source).
 Exit 1 = missing file or byte mismatch (stdout still printed for
-plain checks; --sync refusal prints nothing to stdout).
+plain checks; --sync refusal prints nothing to stdout, even with --json).
 Exit 2 = bad arguments / unreadable explicit paths, empty stdout.
-Stdlib only, no network, stdin never read."""
-import os, sys
+--json changes plain-check and successful-sync stdout to one JSON
+object; exit codes are unchanged. Stdlib only, no network, stdin never read."""
+import json, os, sys
 
 WORKFLOW = '''name: presence-audit
 on:
@@ -55,7 +56,6 @@ jobs:
 '''
 
 def repo_root():
-    # tools/<this-tool>/workflow_sync_check.py -> repo root is 3 levels up
     return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def default_paths(root=None):
@@ -73,7 +73,6 @@ def _read(path):
         raise
 
 def check_texts(source_text, dest_text, embedded=WORKFLOW):
-    """Return dict describing each side vs embedded. None means missing."""
     def state(text):
         if text is None:
             return "missing"
@@ -87,8 +86,6 @@ def check_files(source, dest, embedded=WORKFLOW):
     return check_texts(_read(source), _read(dest), embedded)
 
 def sync(source, dest, embedded=WORKFLOW):
-    """Copy source to dest only if source is byte-identical to embedded.
-    Returns True on write, False on refusal (missing/mismatch source)."""
     text = _read(source)
     if text is None or text != embedded:
         return False
@@ -99,11 +96,13 @@ def sync(source, dest, embedded=WORKFLOW):
     return True
 
 def parse(argv):
-    source = None; dest = None; do_sync = False; i = 0
+    source = None; dest = None; do_sync = False; as_json = False; i = 0
     while i < len(argv):
         a = argv[i]
         if a == "--sync":
             do_sync = True; i += 1
+        elif a == "--json":
+            as_json = True; i += 1
         elif a == "--source":
             if i + 1 >= len(argv): raise ValueError("--source requires a value")
             source = argv[i+1]; i += 2
@@ -118,13 +117,15 @@ def parse(argv):
             if not dest: raise ValueError("--dest requires a value")
         elif a.startswith("--sync="):
             raise ValueError("--sync takes no value")
+        elif a.startswith("--json="):
+            raise ValueError("--json takes no value")
         else:
             raise ValueError("unknown argument: %r" % a)
-    return source, dest, do_sync
+    return source, dest, do_sync, as_json
 
 def main(argv):
     try:
-        source, dest, do_sync = parse(argv[1:])
+        source, dest, do_sync, as_json = parse(argv[1:])
     except ValueError as e:
         sys.stderr.write(str(e) + "\n"); return 2
     d_source, d_dest = default_paths()
@@ -134,14 +135,21 @@ def main(argv):
             if not sync(source, dest):
                 sys.stderr.write("refusing to sync: source missing or differs from embedded workflow\n")
                 return 1
-            sys.stdout.write("synced %s -> %s (byte-identical to embedded)\n" % (source, dest))
+            if as_json:
+                sys.stdout.write(json.dumps({"synced": True, "source": "match", "dest": "match", "embedded_valid": True, "source_path": source, "dest_path": dest}, sort_keys=True) + "\n")
+            else:
+                sys.stdout.write("synced %s -> %s (byte-identical to embedded)\n" % (source, dest))
             return 0
         result = check_files(source, dest)
     except (OSError, UnicodeDecodeError) as e:
         sys.stderr.write(str(e) + "\n"); return 2
-    sys.stdout.write("source=%s dest=%s embedded_valid=%s source_path=%s dest_path=%s\n"
-                     % (result["source"], result["dest"], result["embedded_valid"], source, dest))
-    return 0 if (result["source"] == "match" and result["dest"] == "match" and result["embedded_valid"]) else 1
+    ok = result["source"] == "match" and result["dest"] == "match" and result["embedded_valid"]
+    if as_json:
+        payload = {"source": result["source"], "dest": result["dest"], "embedded_valid": result["embedded_valid"], "ok": ok, "source_path": source, "dest_path": dest}
+        sys.stdout.write(json.dumps(payload, sort_keys=True) + "\n")
+    else:
+        sys.stdout.write("source=%s dest=%s embedded_valid=%s source_path=%s dest_path=%s\n" % (result["source"], result["dest"], result["embedded_valid"], source, dest))
+    return 0 if ok else 1
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
