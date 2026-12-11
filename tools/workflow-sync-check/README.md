@@ -11,7 +11,7 @@ progress; this step changed only this folder.
 ## Use
 
 ~~~
-python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json]
+python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync] [--json] [--quiet]
 ~~~
 
 Defaults (derived from this file's location):
@@ -34,6 +34,12 @@ Defaults (derived from this file's location):
   refusal still prints nothing to stdout (message on stderr),
   even with `--json`. Bad args still exit `2` with empty
   stdout. `--json` takes no value (`--json=x` is a bad arg).
+- `--quiet`: suppresses stdout on success only (plain,
+  `--json`, and successful `--sync`), exit `0`. Failures
+  still print their normal plain/JSON output and exit `1`,
+  except sync refusal which still prints nothing to stdout.
+  `--quiet` takes no value (`--quiet=x` exits `2`). Bad args
+  still exit `2` with empty stdout.
 
 Examples:
 
@@ -41,22 +47,25 @@ Examples:
 python3 tools/workflow-sync-check/workflow_sync_check.py
 python3 tools/workflow-sync-check/workflow_sync_check.py --json
 python3 tools/workflow-sync-check/workflow_sync_check.py --sync --json
+python3 tools/workflow-sync-check/workflow_sync_check.py --quiet
 ~~~
 
 Library: `WORKFLOW`, `repo_root()`, `default_paths(root)`,
 `check_texts(source, dest, embedded)`,
 `check_files(source, dest, embedded)`,
 `sync(source, dest, embedded)`,
-`parse(argv) -> (source, dest, do_sync, as_json)`, `main(argv)`.
+`parse(argv) -> (source, dest, do_sync, as_json, quiet)`, `main(argv)`.
 
 ## Self-test
 
 Run folder-alone: `python3 self_test.py` (sockets blocked,
 temp fixtures only). Covers embedded validity, match/
-mismatch/missing, sync creation and refusal (plain and
-`--json`), CLI exit codes, JSON parsing for match/missing/
-mismatch, and bad-args exit `2` with empty stdout
-(including `--json=x`). Exits `0` only if all checks pass.
+mismatch/missing, sync creation and refusal (plain,
+`--json`, and `--quiet` combinations), CLI exit codes,
+JSON parsing for match/missing/mismatch, quiet success
+silence and quiet failure output, and bad-args exit `2`
+with empty stdout (including `--json=x` and `--quiet=x`).
+Exits `0` only if all checks pass.
 
 ## Untested
 
