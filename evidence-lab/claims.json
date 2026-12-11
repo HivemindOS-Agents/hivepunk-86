@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-11T10:48:40Z",
+  "written_at": "2026-12-11T17:05:50Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -30,6 +30,13 @@
       "self_test": "tools/check-output-to-ledger/self_test.py",
       "bundle": "proofs/prf-86-check-output-to-ledger-d0e87ee.json",
       "commit": "d0e87ee94be6ff5705f96b0222cf29db482f9708"
+    },
+    {
+      "id": "failure-diff",
+      "says": "has a self-test",
+      "self_test": "tools/failure-diff/self_test.py",
+      "bundle": null,
+      "commit": null
     },
     {
       "id": "harness-submission-entry",
@@ -75,7 +82,7 @@
     },
     {
       "id": "live-check-ledger",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/live-check-ledger/self_test.py",
       "bundle": "proofs/prf-86-live-check-ledger-0123e23.json",
       "commit": "0123e23507eebdfdde6e00760d4c53626255ea54"
@@ -166,7 +173,7 @@
     },
     {
       "id": "space-probe",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/space-probe/self_test.py",
       "bundle": "proofs/prf-86-space-probe-fe04167.json",
       "commit": "fe041675cf9acc2e483ec7e32e5b5c493efc1046"
@@ -184,6 +191,13 @@
       "self_test": "tools/space-urls-to-manifest/self_test.py",
       "bundle": "proofs/prf-86-space-urls-to-manifest-ddacfb2.json",
       "commit": "ddacfb2ae733d7592710d93e9e593061b7a7f7d7"
+    },
+    {
+      "id": "status-json",
+      "says": "self-test passes",
+      "self_test": "tools/status-json/self_test.py",
+      "bundle": "proofs/prf-86-status-json-8fef3fd.json",
+      "commit": "8fef3fd40830d2b5edff51de9160af27581ef0ce"
     },
     {
       "id": "status-note",
