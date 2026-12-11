@@ -7,14 +7,13 @@ optionally, each tool's `self_test.py` run alone in its folder.
 Stdlib only, no network, stdin never read.
 
 Note: `tools/status-note/` and `tools/workflow-sync-check/` are
-closed for their own work per progress; this step created and
-changed only this folder, carrying on the status-note semantics
-with `--json` added.
+closed for their own work per progress; this step changed only
+this folder, adding `--quiet` to the existing tool.
 
 ## Use
 
 ~~~
-python3 status_json.py [ROOT] [--strict] [--run-self-tests] [--json] [--timeout SECONDS]
+python3 status_json.py [ROOT] [--strict] [--run-self-tests] [--json] [--quiet] [--timeout SECONDS]
 ~~~
 
 Default ROOT is the parent `tools/` dir of this file's folder.
@@ -36,7 +35,7 @@ Default ROOT is the parent `tools/` dir of this file's folder.
 
 ~~~json
 {"root": "...", "ok": true, "exit_code": 0, "strict": false,
- "run_self_tests": true,
+ "run_self_tests": true, "quiet": false,
  "tools": [{"name": "alpha", "path": "...", "status": "pass",
    "has_self_test": true, "readme_mentions_self_test": true,
    "flags": [], "returncode": 0}],
@@ -53,11 +52,19 @@ Default ROOT is the parent `tools/` dir of this file's folder.
   `null` for missing/timeout/scan mode. `summary.failing`
   counts fail+timeout+missing in run mode (fail+missing
   otherwise); `summary.run_ok` is `null` when not running tests.
+- `--quiet`: stdout is empty on success (exit `0`) in both plain
+  and `--json` modes, for plain, `--strict`, and
+  `--run-self-tests` runs. Failures still emit their normal
+  output: plain lines or the JSON object (with `"quiet": true`),
+  exit `1`, including an empty-tree `--run-self-tests` JSON run.
+  A missing root with `--run-self-tests` plus `--quiet` still
+  exits `1` with empty stdout (no root to report), as before.
 - Exit `2` on bad arguments (including `--json=x`,
-  `--strict=x`, `--run-self-tests=x`, bad `--timeout`, extra
-  positional args) or, without `--run-self-tests`, a
-  missing/non-directory ROOT — stdout is empty in all these
-  cases, even with `--json` (the error goes to stderr).
+  `--strict=x`, `--run-self-tests=x`, `--quiet=x`, bad
+  `--timeout`, extra positional args) or, without
+  `--run-self-tests`, a missing/non-directory ROOT — stdout is
+  empty in all these cases, even with `--json`/`--quiet`
+  (the error goes to stderr).
 
 Examples:
 
@@ -65,7 +72,7 @@ Examples:
 python3 tools/status-json/status_json.py
 python3 tools/status-json/status_json.py --strict --json
 python3 tools/status-json/status_json.py --run-self-tests --json --timeout 60
-python3 tools/status-json/status_json.py tools/ --json
+python3 tools/status-json/status_json.py tools/ --json --quiet
 ~~~
 
 Library: `scan(root)`, `strict_failures(entries)`,
@@ -73,7 +80,7 @@ Library: `scan(root)`, `strict_failures(entries)`,
 `run_self_tests(root_or_entries, timeout, executable)`,
 `run_self_tests_ok(results)`,
 `summarise(entries, results, strict, run)`,
-`parse(argv) -> (root_or_None, strict, run, as_json, timeout)`,
+`parse(argv) -> (root_or_None, strict, run, as_json, timeout, quiet)`,
 `main(argv)`.
 
 ## Self-test
@@ -83,8 +90,10 @@ temp fixtures only). Covers library scan/strict/parse,
 plain-mode regressions, `--json` parsing for plain/strict/
 empty/mixed trees, `--run-self-tests --json` per-tool
 pass/fail/missing/timeout statuses, summaries and
-`exit_code`, exit codes `0`/`1`/`2`, and empty stdout on bad
-args and missing roots even with `--json`.
+`exit_code`, `--quiet` silent success (plain/JSON/strict/run)
+and noisy failure (plain/JSON/strict/run/empty-run), exit codes
+`0`/`1`/`2`, and empty stdout on bad args (including
+`--quiet=x`) and missing roots even with `--json`/`--quiet`.
 Exits `0` only if all checks pass.
 
 ## Untested
@@ -99,6 +108,8 @@ Exits `0` only if all checks pass.
 - Symlinked child folders, unreadable READMEs beyond the
   `OSError -> not mentioned` fallback, and non-UTF-8 README
   content (read with replacement) are untested.
+- `--quiet` on a successful run is checked via temp fixtures;
+  stderr on quiet success/failure is not asserted.
 - No passing host output is claimed from the writing step;
   the folder-alone host run after commit is the confirming
   check.
