@@ -1,97 +1,132 @@
 # presence-audit
 
-opportunity: none
+Offline audit of a `tools/` tree: every direct child folder must
+contain a file named exactly `self_test.py`. `--strict` exits `1`
+when any folder lacks it (including a misnamed test such as
+`self-test.py` or `test_self.py`), `0` otherwise; bad arguments
+or a missing/non-directory root exit `2` with empty stdout.
+This folder also carries the CI workflow that gates merges on
+that audit plus every folder's own test. Presence of
+`self_test.py` alone proves nothing about a passed run - the
+workflow below actually executes each one.
 
-Offline, stdlib-only audit of tool-folder presence: for each
-direct child folder of a root directory, whether it has a
-self-test file and a README. No network; stdin is never read.
+## CI workflow
 
-## Use
-
-~~~
-python3 presence_audit.py [--root PATH] [--summary] [--strict]
-python3 presence_audit.py --root=PATH
-~~~
-
-Default `--root` is the parent tools directory of this tool's
-folder (the directory containing `presence-audit/`). For each
-direct child folder, sorted by name (plain string sort), one
-entry is reported as one sorted-JSON list on stdout:
+File in this folder: `presence-audit.yml`. In the repository it
+must live at `.github/workflows/presence-audit.yml` (GitHub only
+discovers workflows there). Copy it there once:
 
 ~~~
-[{"has_readme": true, "has_self_test": true, "name": "alpha"}]
+mkdir -p .github/workflows
+cp tools/presence-audit/presence-audit.yml .github/workflows/presence-audit.yml
+# or regenerate it exactly:
+python3 tools/presence-audit/presence_audit_ci.py --write .github/workflows/presence-audit.yml
 ~~~
 
-- `has_self_test`: `self_test.py` exists in the folder.
-- `has_readme`: `README.md` exists in the folder.
+On every `push` and `pull_request` it:
 
-Top-level files and nested folders are ignored; only direct
-child folders appear. Exit `0` on success, including an empty
-root (`[]`). Exit `2` on a missing or non-directory root or on
-bad arguments, with a message on stderr and nothing on stdout.
+1. Checks out the repo and sets up Python 3.
+2. Runs `python3 tools/presence-audit/presence_audit.py --strict tools/`
+   - a missing or misnamed `self_test.py` in any `tools/*/`
+     folder fails the job immediately.
+3. Runs each `tools/*/self_test.py` **alone from inside its own
+   folder** (`cd "$d" && python3 self_test.py`), so folder-local
+   imports/fixtures behave as in the folder-alone host runs.
+   The job fails if any folder lacks exactly `self_test.py`, if
+   there are no tool folders, or if any test exits non-zero;
+   remaining folders still run so all failures show in one log.
 
-### `--summary`
-
-Prints one sorted-JSON object instead of the list, with names in
-sorted order:
+Verbatim workflow (identical to `presence-audit.yml` and to
+`presence_audit_ci.WORKFLOW`):
 
 ~~~
-{"missing_readme": ["beta"], "missing_self_test": ["gamma"], "total": 2, "with_self_test": 1}
+name: presence-audit
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  presence-audit-and-self-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Presence audit (strict)
+        run: python3 tools/presence-audit/presence_audit.py --strict tools/
+      - name: Run each tool self_test.py alone in its folder
+        shell: bash
+        run: |
+          set -u
+          fail=0
+          shopt -s nullglob
+          dirs=(tools/*/)
+          if [ ${#dirs[@]} -eq 0 ]; then
+            echo "::error::no tool folders under tools/"
+            exit 1
+          fi
+          for d in "${dirs[@]}"; do
+            if [ ! -f "$d/self_test.py" ]; then
+              echo "::error::missing or misnamed self_test.py in $d (expected exactly $d/self_test.py)"
+              fail=1
+              continue
+            fi
+            echo "== $d"
+            if ! (cd "$d" && python3 self_test.py); then
+              echo "::error::self_test.py failed in $d"
+              fail=1
+            fi
+          done
+          exit "$fail"
 ~~~
 
-- `total`: number of direct child folders.
-- `with_self_test`: how many have `self_test.py`.
-- `missing_self_test` / `missing_readme`: sorted names lacking
-  that file.
+## Validate the workflow locally
 
-Library equivalent: `summarize(inventory(root))`.
+~~~
+python3 presence_audit_ci.py            # structural check, exit 0/1
+python3 presence_audit_ci.py --write PATH
+~~~
 
-### `--strict`
-
-Exits `1` if any direct child folder lacks `self_test.py`.
-The normal output (list, or the `--summary` object when combined
-with `--summary`) is still printed first. Missing README does
-not affect `--strict`. Exit `0` when every folder has
-`self_test.py` (including an empty root); errors stay exit `2`
-with empty stdout. `--summary`/`--strict` take no value
-(`--summary=x` is a bad argument), and cannot be combined with
-`--self-test`.
+With PyYAML installed the validator also full-parses the YAML
+and checks the triggers/run steps; without it, only structural
+checks run (no tabs, even indentation, required texts) and that
+must not be reported as a full YAML parse. Note `on:` parses as
+boolean `True` under YAML 1.1 - the validator accepts either.
 
 ## Self-test
 
-Run folder-alone (this folder contains everything needed):
+Run folder-alone:
 
 ~~~
 python3 self_test.py
 ~~~
 
-Folder-local, sockets blocked, temp files only. It runs
-`presence_audit.py --self-test` in a subprocess and asserts
-exit `0`; builds a fixture tree (folders with/without
-`self_test.py` and `README.md`, an empty folder, a stray
-top-level file, a nested folder) and asserts the exact sorted
-JSON inventory via the library function and the CLI; asserts
-`--summary` (library and CLI, exact sorted JSON), `--strict`
-exit `1` on a fixture with missing self-tests and exit `0`
-when all folders have one (alone, with `--summary`, and for an
-empty root); asserts empty-root `[]` exit `0` and missing-root /
-file-as-root / bad-argument / bad-flag-value exit `2` with
-empty stdout. Exits `0` only when every check passes.
-
-Also available, built into the tool itself:
-
-~~~
-python3 presence_audit.py --self-test
-~~~
+Sockets blocked, temp fixtures only. Asserts the embedded
+workflow is valid, `presence-audit.yml` is byte-identical to it,
+the strict command / triggers / per-folder loop are present,
+`--write` reproduces it exactly, bad args exit `2` with empty
+stdout, and a Python mirror of the bash loop passes an all-good
+tree and fails missing, misnamed (`self-test.py`,
+`test_self.py`), non-zero-exit, and empty trees.
 
 ## Untested
 
-- Beyond the temp fixtures: symlinked folders, hidden folders
-  (dot-folders are listed like any other child; their treatment
-  on other systems was not tested), unreadable folders/files,
-  and very large trees were not tested.
-- Only `self_test.py` / `README.md` (exact names, case-sensitive)
-  are counted; `self_test.mjs`/`self_test.sh` tools count as
-  missing a self-test for `--strict` too.
-- The default root was checked to equal the tool folder's
-  parent; a full audit of a real tools directory was not asserted.
+- The GitHub Actions workflow itself has **not** been run on
+  GitHub from here: placement under `.github/workflows/`, the
+  `actions/checkout@v4` / `actions/setup-python@v5` versions,
+  branch/PR triggers, and bash behaviour (`nullglob`, arrays)
+  on `ubuntu-latest` are unconfirmed until a real push/PR run.
+  The copies in this folder do not take effect until copied to
+  `.github/workflows/presence-audit.yml` in the repo root.
+- Full YAML parsing is only done when PyYAML is importable;
+  the stdlib structural check is a subset, not a parser.
+- The bash loop is mirrored in Python in the self-test, not
+  executed; quoting/edge cases (spaces or newlines in folder
+  names, symlinked folders) are untested.
+- Whether every current `tools/*/` folder passes `--strict`
+  and its own `self_test.py` depends on the live tree at merge
+  time; this step touched no other tool folder.
+- `self_test.mjs` / `self_test.sh` folders fail the strict
+  audit by design (exact `self_test.py` required).
