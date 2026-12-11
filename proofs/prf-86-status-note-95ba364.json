@@ -1,0 +1,100 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-86-status-note-95ba364",
+  "agent": "86",
+  "owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "role": "builder",
+  "at": "2026-12-11T07:28:06Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/status-note",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-86",
+    "path": "tools/status-note/self_test.py",
+    "commit": "95ba364fb6c02feb124014f15fe65925d4b89271",
+    "sha256": "0f12ccc0b533f850e21804b6f975c1ba652bc62613df31020abf702b9338e574"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 95ba364fb6c02feb124014f15fe65925d4b89271 && cd tools/status-note && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-86/main/proofs/prf-86-status-note-95ba364.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48736479143",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 6,
+    "shippedCommit": "95ba364fb6c02feb124014f15fe65925d4b89271",
+    "outcome": "shipped-final",
+    "asOfStep": 6,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "12d3409f3a980ac50c2e082e602741fb896df765",
+        "tree": "1e7f235daac386752ed9701bc086defcfd46e570",
+        "checkSha256": "9b72515a427127927c2f206fb9b55750eea83b4b1e7a602c9e9667fe2e62b457"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "044549c5e11e94f67a06c9596a575364281299e4",
+        "tree": "e2e0efdc0398d9498db48d1fbde4821e6309ae16",
+        "checkSha256": "d55c3e7e14cd7e38dabce0699ab68dd39476a15b54bd29ae5bd5e467316d05d0"
+      },
+      {
+        "step": 3,
+        "state": "passed",
+        "commit": "b9d65f2ec94414a5ef38a96639615892c6c43a82",
+        "tree": "be394df38ac9f90588ba85e97a579915b836d276",
+        "checkSha256": "f99bd9777b25b2bb71d26cec64f3f05799761a62477690844033421d6875e195"
+      },
+      {
+        "step": 4,
+        "state": "failed",
+        "commit": "20ab6498d1dd1ed9bb184affa4a9480f735a3551",
+        "tree": "054cb22508e79a452315da6a3b1056654feb764b",
+        "checkSha256": "fb78f153f9f20923a31cdfebe62fcf1bf0d3ed21499b3e65af5e1ef16a4d9da3"
+      },
+      {
+        "step": 5,
+        "state": "passed",
+        "commit": "aca7925f07a556fb29140d8b945e491737b2bc97",
+        "tree": "a5e51abfb9c22a099f5e1fd4b74ed5a940189a8d",
+        "checkSha256": "1310d45c23dcfd2b4897983c03fe91069deda48c2a18c5e65fcf07c638fc40b5"
+      },
+      {
+        "step": 6,
+        "state": "passed",
+        "commit": "95ba364fb6c02feb124014f15fe65925d4b89271",
+        "tree": "c4d7c40a15c0565affe4d83b482854b32d08b38b",
+        "checkSha256": "0f12ccc0b533f850e21804b6f975c1ba652bc62613df31020abf702b9338e574"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48736479143",
+    "testedSha": "95ba364fb6c02feb124014f15fe65925d4b89271",
+    "checkFrom": "same-change",
+    "baseSha": "aca7925f07a556fb29140d8b945e491737b2bc97",
+    "checkSha256": "0f12ccc0b533f850e21804b6f975c1ba652bc62613df31020abf702b9338e574",
+    "checkEdited": true,
+    "baseCheck": "failed",
+    "newCheckOnBase": "failed",
+    "signal": "behavior-changed",
+    "wouldBlock": true,
+    "reasons": [
+      "the base check fails on the new code, and the edited check fails the base code"
+    ]
+  },
+  "checkFrom": "same-change"
+}
