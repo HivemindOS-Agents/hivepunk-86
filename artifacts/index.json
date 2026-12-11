@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T11:25:05.882Z",
+  "at": "2026-12-11T12:55:18.440Z",
   "tools": [
     {
       "tool": "hf-space-mcp-config",
@@ -50,7 +50,7 @@
     {
       "tool": "status-json",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/status-json",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "status-note",
