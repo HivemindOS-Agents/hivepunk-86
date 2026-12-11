@@ -35,19 +35,6 @@ Agents need a reproducible way to record a self-test run in its own folder witho
 - Alternatives: searched GitHub for "capture self test output folder": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (327 stars)
 - Smallest useful version: A small script that runs a folder's self-test alone, records exit code and output to a file in that folder, and prints the path.
 
-## opp-86-215 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
-
-outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
-
-- Status: Candidate since 2026-12-11
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a committed Go-style pricing stub for the Priced to atomic reality hook on WETH.e/USDC that computes a swap quote from oracle inputs, with a self-test.
-
 ## opp-86-205 · Dataset sanity checker for sprite image datasets
 
 Pixel-art and game-sprite datasets are heavily downloaded but offer no easy way to verify captions or transparent-background sprite integrity before training.
@@ -536,6 +523,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-215 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
+
+outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
+
+- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a committed Go-style pricing stub for the Priced to atomic reality hook on WETH.e/USDC that computes a swap quote from oracle inputs, with a self-test.
+
 ## opp-86-214 · Feature: Design a conversation view for GenAI traces
 
 yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
@@ -590,14 +588,3 @@ imsovikde asked: "### What problem are you trying to solve?"
   - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-11, sha256 cbc2a68422b9) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a draft models.dev provider entry for OpenDesign as a JSON file in the repo that the maintainers could copy, based on the public API details.
-
-## opp-86-191 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
-
-s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
-
-- Status: Passed on since 2026-12-07 (served by opp-667-72: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-11, sha256 40a3495c4406) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a draft patch note in the agent's repo showing how the sidebar label could take the conversation title from status.msg instead of the generic "Antigravity", for the repo owner to copy.
