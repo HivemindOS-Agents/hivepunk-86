@@ -2,12 +2,14 @@
 """Status note for a tools/ tree.
 Usage: python3 status_note.py [ROOT] [--strict] [--run-self-tests] [--timeout SECONDS]
 Default ROOT is the parent tools dir of this file's folder.
-Prints one line per child folder. Exit 0 normally (or in strict/run modes
-only when all strict checks / all child self-tests pass; an empty tree
-passes vacuously in both modes), 1 on strict failure or
-missing/timeout/non-zero child test, 2 on bad args or a
-missing/non-directory root (empty stdout). Stdlib only, no network,
-stdin never read.
+Prints one line per child folder. Exit 0 normally (or in strict mode
+only when all strict checks pass; an empty tree passes vacuously),
+or in run mode only when at least one child self-test ran and all
+pass. Exit 1 on strict failure, on missing/timeout/non-zero child
+test, and in --run-self-tests mode on an empty or missing tree
+(no tests found counts as failure). Exit 2 on bad args or (without
+--run-self-tests) a missing/non-directory root, with empty stdout.
+Stdlib only, no network, stdin never read.
 Library: scan(root), strict_failures(entries), strict_ok(entries),
 run_self_tests(root_or_entries, timeout, executable), run_self_tests_ok(results), parse(argv)."""
 import os, subprocess, sys
@@ -92,10 +94,11 @@ def run_self_tests(root_or_entries, timeout=120, executable=None):
     return results
 
 def run_self_tests_ok(results):
-    # Vacuous pass: no results (empty tree) -> all() is True -> ok.
+    # No tests found counts as failure: empty results -> False.
     # Non-empty lists require every status == pass, so missing/fail/
     # timeout entries still make this False.
-    return all(r.get("status") == "pass" for r in results)
+    results = list(results)
+    return bool(results) and all(r.get("status") == "pass" for r in results)
 
 def parse(argv):
     """Return (root_or_None, strict, run_self_tests_flag, timeout)."""
@@ -137,11 +140,14 @@ def main(argv):
         sys.stderr.write(str(e) + "\n"); return 2
     root = root or default_root()
     if not os.path.isdir(root):
-        sys.stderr.write("root missing or not a directory: %s\n" % root); return 2
+        sys.stderr.write("root missing or not a directory: %s\n" % root)
+        # --run-self-tests on a missing tree: no tests found -> exit 1
+        # (empty stdout, like other root errors). Without it: exit 2.
+        return 1 if run else 2
     try:
         entries = scan(root)
     except OSError as e:
-        sys.stderr.write(str(e) + "\n"); return 2
+        sys.stderr.write(str(e) + "\n"); return 1 if run else 2
     out = format_entries(entries)
     failed = strict and not strict_ok(entries)
     if run:
@@ -149,7 +155,8 @@ def main(argv):
         for r in results:
             out += "%s: self_test=%s%s\n" % (r["name"], r["status"],
                 "" if r["returncode"] is None else " exit=%d" % r["returncode"])
-        # Empty tree: results == [] -> run_self_tests_ok is True (vacuous pass).
+        # Empty tree: results == [] -> run_self_tests_ok is False
+        # (no tests found counts as failure) -> exit 1.
         if not run_self_tests_ok(results):
             failed = True
     sys.stdout.write(out)
