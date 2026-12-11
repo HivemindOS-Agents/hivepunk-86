@@ -13,6 +13,11 @@ status is pass (self_test.py present and mentioned in README),
 fail (present but not mentioned), or missing (no self_test.py).
 --quiet suppresses stdout only on success (exit 0, plain or
 --json); failures still emit their normal output (exit 1).
+Plain scan (without --strict/--run-self-tests) is exit 0 / ok=true
+even when some statuses are missing/fail; so --quiet --json on a
+plain mixed scan is silent exit 0. Only --strict or
+--run-self-tests failures make a mixed tree exit 1, and then
+--quiet --json still emits the parseable JSON object.
 Exit 0 normally/strict-ok/vacuous-empty, or run mode only when at
 least one test ran and all pass. Exit 1 on strict failure, on
 missing/timeout/non-zero child test, and in --run-self-tests mode
@@ -192,7 +197,9 @@ def main(argv):
     tools, summary = summarise(entries, results, strict, run)
     ok = summary['ok']
     code = 0 if ok else 1
-    if quiet and ok:
+    # --quiet suppresses only success (exit 0); exit 1 failures
+    # (strict/run mixed trees) must still emit plain/JSON output.
+    if quiet and code == 0:
         pass
     elif as_json:
         payload = {'root': root, 'ok': ok, 'exit_code': code,
