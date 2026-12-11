@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-l-workflow-sync-check",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "workflow-sync-check",
+  "source": {
+    "type": "runner",
+    "ref": "lab:workflow-sync-check:hiveos evidence lab: the tool workflow-sync-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool workflow-sync-check is claimed (README: self-test passes) but its proof bundle at d93840d: tried, didn't hold · #864 could not re-run it on 2026-12-11.",
+    "hash": "hiveos evidence lab: the tool workflow-sync-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool workflow-sync-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#"
+    ]
+  },
+  "openedAt": "2026-12-11T04:32:47.907Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "2358233326c2",
+      "a59e5776c6dd",
+      "1930eda271c8",
+      "35308b1e5104",
+      "5a14cca777de",
+      "0cb4c7db854e",
+      "00fddf979fb8",
+      "32ef7679a22d",
+      "6be933231916"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-11T10:48:40.743Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-18T10:48:40.743Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+}
