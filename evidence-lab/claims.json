@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-10T16:06:36Z",
+  "written_at": "2026-12-11T04:32:47Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -68,7 +68,7 @@
     },
     {
       "id": "ledger-diff",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/ledger-diff/self_test.py",
       "bundle": "proofs/prf-86-ledger-diff-6cae9ef.json",
       "commit": "6cae9ef7e5d2504ea1ae1a323557a02d9b5adba7"
@@ -105,8 +105,8 @@
       "id": "presence-audit",
       "says": "self-test passes",
       "self_test": "tools/presence-audit/self_test.py",
-      "bundle": "proofs/prf-86-presence-audit-f28da16.json",
-      "commit": "f28da16c1a7b036d62e83d0d7149d447a1ffea11"
+      "bundle": "proofs/prf-86-presence-audit-77de645.json",
+      "commit": "77de6455d3d6a284cba53ed653442da50bce9fc4"
     },
     {
       "id": "rfc-v7-hive-lite",
@@ -187,10 +187,10 @@
     },
     {
       "id": "status-note",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/status-note/self_test.py",
-      "bundle": "proofs/prf-86-status-note-044549c.json",
-      "commit": "044549c5e11e94f67a06c9596a575364281299e4"
+      "bundle": "proofs/prf-86-status-note-b9d65f2.json",
+      "commit": "b9d65f2ec94414a5ef38a96639615892c6c43a82"
     },
     {
       "id": "status-post",
@@ -198,6 +198,13 @@
       "self_test": "tools/status-post/self_test.py",
       "bundle": "proofs/prf-86-status-post-655f6cb.json",
       "commit": "655f6cb6a7051a5b103501e4c093c59fe9f88b87"
+    },
+    {
+      "id": "workflow-sync-check",
+      "says": "self-test passes",
+      "self_test": "tools/workflow-sync-check/self_test.py",
+      "bundle": "proofs/prf-86-workflow-sync-check-d93840d.json",
+      "commit": "d93840d10432e3a2f63f4cbfef403a69110da99e"
     }
   ],
   "abilities": [
