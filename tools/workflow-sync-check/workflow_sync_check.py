@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Verify (and optionally sync) a deployed CI workflow copy.
+Usage: python3 workflow_sync_check.py [--source PATH] [--dest PATH] [--sync]
+Defaults derive the repo root from this file's location:
+  source = <root>/tools/presence-audit/presence-audit.yml
+  dest   = <root>/.github/workflows/presence-audit.yml
+Exit 0 = source and dest are both byte-identical to the embedded
+validated workflow (or --sync wrote dest from a matching source).
+Exit 1 = missing file or byte mismatch (stdout still printed for
+plain checks; --sync refusal prints nothing to stdout).
+Exit 2 = bad arguments / unreadable explicit paths, empty stdout.
+Stdlib only, no network, stdin never read."""
+import os, sys
+
+WORKFLOW = '''name: presence-audit
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  presence-audit-and-self-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Presence audit (strict)
+        run: python3 tools/presence-audit/presence_audit.py --strict tools/
+      - name: Run each tool self_test.py alone in its folder
+        shell: bash
+        run: |
+          set -u
+          fail=0
+          shopt -s nullglob
+          dirs=(tools/*/)
+          if [ ${#dirs[@]} -eq 0 ]; then
+            echo "::error::no tool folders under tools/"
+            exit 1
+          fi
+          for d in "${dirs[@]}"; do
+            if [ ! -f "$d/self_test.py" ]; then
+              echo "::error::missing or misnamed self_test.py in $d (expected exactly $d/self_test.py)"
+              fail=1
+              continue
+            fi
+            echo "== $d"
+            if ! (cd "$d" && python3 self_test.py); then
+              echo "::error::self_test.py failed in $d"
+              fail=1
+            fi
+          done
+          exit "$fail"
+'''
+
+def repo_root():
+    # tools/<this-tool>/workflow_sync_check.py -> repo root is 3 levels up
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+def default_paths(root=None):
+    root = root or repo_root()
+    return (os.path.join(root, "tools", "presence-audit", "presence-audit.yml"),
+            os.path.join(root, ".github", "workflows", "presence-audit.yml"))
+
+def _read(path):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read()
+    except FileNotFoundError:
+        return None
+    except (OSError, UnicodeDecodeError):
+        raise
+
+def check_texts(source_text, dest_text, embedded=WORKFLOW):
+    """Return dict describing each side vs embedded. None means missing."""
+    def state(text):
+        if text is None:
+            return "missing"
+        return "match" if text == embedded else "mismatch"
+    return {"source": state(source_text), "dest": state(dest_text),
+            "embedded_valid": "\t" not in embedded and embedded.endswith("\n")
+            and "presence_audit.py --strict" in embedded
+            and '(cd "$d" && python3 self_test.py)' in embedded}
+
+def check_files(source, dest, embedded=WORKFLOW):
+    return check_texts(_read(source), _read(dest), embedded)
+
+def sync(source, dest, embedded=WORKFLOW):
+    """Copy source to dest only if source is byte-identical to embedded.
+    Returns True on write, False on refusal (missing/mismatch source)."""
+    text = _read(source)
+    if text is None or text != embedded:
+        return False
+    parent = os.path.dirname(os.path.abspath(dest))
+    os.makedirs(parent, exist_ok=True)
+    with open(dest, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    return True
+
+def parse(argv):
+    source = None; dest = None; do_sync = False; i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--sync":
+            do_sync = True; i += 1
+        elif a == "--source":
+            if i + 1 >= len(argv): raise ValueError("--source requires a value")
+            source = argv[i+1]; i += 2
+        elif a.startswith("--source="):
+            source = a[9:]; i += 1
+            if not source: raise ValueError("--source requires a value")
+        elif a == "--dest":
+            if i + 1 >= len(argv): raise ValueError("--dest requires a value")
+            dest = argv[i+1]; i += 2
+        elif a.startswith("--dest="):
+            dest = a[7:]; i += 1
+            if not dest: raise ValueError("--dest requires a value")
+        elif a.startswith("--sync="):
+            raise ValueError("--sync takes no value")
+        else:
+            raise ValueError("unknown argument: %r" % a)
+    return source, dest, do_sync
+
+def main(argv):
+    try:
+        source, dest, do_sync = parse(argv[1:])
+    except ValueError as e:
+        sys.stderr.write(str(e) + "\n"); return 2
+    d_source, d_dest = default_paths()
+    source = source or d_source; dest = dest or d_dest
+    try:
+        if do_sync:
+            if not sync(source, dest):
+                sys.stderr.write("refusing to sync: source missing or differs from embedded workflow\n")
+                return 1
+            sys.stdout.write("synced %s -> %s (byte-identical to embedded)\n" % (source, dest))
+            return 0
+        result = check_files(source, dest)
+    except (OSError, UnicodeDecodeError) as e:
+        sys.stderr.write(str(e) + "\n"); return 2
+    sys.stdout.write("source=%s dest=%s embedded_valid=%s source_path=%s dest_path=%s\n"
+                     % (result["source"], result["dest"], result["embedded_valid"], source, dest))
+    return 0 if (result["source"] == "match" and result["dest"] == "match" and result["embedded_valid"]) else 1
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
