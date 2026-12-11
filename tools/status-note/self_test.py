@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Folder-local self-test for status-note. Sockets blocked, temp only.
-Run folder-alone: python3 self_test.py"""
-import json, os, socket, subprocess, sys, tempfile
+"""Folder-alone self-test for status-note. Sockets blocked, temp fixtures only."""
+import os, socket, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import status_note as m
@@ -14,106 +13,82 @@ def check(name, cond):
     global n; n += 1
     print(("ok " if cond else "FAIL ") + "%d. %s" % (n, name))
     if not cond: fails.append(name)
-SCRIPT = os.path.join(HERE, "status_note.py")
-def cli(args):
-    return subprocess.run([sys.executable, SCRIPT] + args, cwd=HERE, capture_output=True, text=True)
+def cli(args, cwd=HERE):
+    return subprocess.run([sys.executable, os.path.join(HERE, "status_note.py")] + args, cwd=cwd, capture_output=True, text=True)
+
+GOOD = "print('fixture ok')\n"
+BAD = "import sys; print('no'); sys.exit(3)\n"
+SLOW = "import time; time.sleep(10)\n"
+
+def make(root, spec):
+    for name, files in spec.items():
+        p = os.path.join(root, name); os.makedirs(p)
+        for f, txt in files.items():
+            with open(os.path.join(p, f), "w") as fh: fh.write(txt)
+    return root
+
+def good_files(test=GOOD):
+    return {"self_test.py": test, "README.md": "run python3 self_test.py\n"}
+
 with tempfile.TemporaryDirectory() as td:
-    def folder(name, contents, base=None):
-        p = os.path.join(base or td, name); os.makedirs(p)
-        for f, txt in contents.items():
-            open(os.path.join(p, f), "w").write(txt)
-    folder("alpha", {"README.md": "Run python3 self_test.py\n", "self_test.py": "x\n", "alpha.py": "x\n"})
-    folder("beta", {"README.md": "no tests here\n"})
-    folder("gamma", {})
-    folder("delta", {"README.md": "Run the tests\n", "self_test.py": "x\n"})
-    folder("epsilon", {"self_test.py": "x\n", "epsilon.py": "x\n"})
-    open(os.path.join(td, "stray.txt"), "w").write("ignore\n")
-    logp = os.path.join(td, "log.txt")
-    log_text = "ok 1. sample\nall checks passed\n"
-    open(logp, "w").write(log_text)
-    entries = m.scan(td)
-    expected = [
-        {"name": "alpha", "files": ["README.md", "alpha.py", "self_test.py"], "has_self_test_py": True, "has_readme": True, "readme_mentions_self_test": True, "self_test_not_mentioned_in_readme": False},
-        {"name": "beta", "files": ["README.md"], "has_self_test_py": False, "has_readme": True, "readme_mentions_self_test": False, "self_test_not_mentioned_in_readme": False},
-        {"name": "delta", "files": ["README.md", "self_test.py"], "has_self_test_py": True, "has_readme": True, "readme_mentions_self_test": False, "self_test_not_mentioned_in_readme": True},
-        {"name": "epsilon", "files": ["epsilon.py", "self_test.py"], "has_self_test_py": True, "has_readme": False, "readme_mentions_self_test": False, "self_test_not_mentioned_in_readme": True},
-        {"name": "gamma", "files": [], "has_self_test_py": False, "has_readme": False, "readme_mentions_self_test": False, "self_test_not_mentioned_in_readme": False}]
-    check("library scan exact sorted incl. readme-mention flags", entries == expected)
-    check("library flagged() exact sorted", m.flagged(entries) == ["delta", "epsilon"])
-    check("library flagged() sorts reversed input", m.flagged(list(reversed(entries))) == ["delta", "epsilon"])
-    check("library flagged empty", m.flagged([]) == [])
-    # Strict library: beta/gamma lack self_test.py; delta/epsilon fail mention.
-    check("library strict_failures exact sorted", m.strict_failures(entries) == ["beta", "delta", "epsilon", "gamma"])
-    check("library strict_failures sorts reversed input", m.strict_failures(list(reversed(entries))) == ["beta", "delta", "epsilon", "gamma"])
-    check("library strict_audit alias exact", m.strict_audit(entries) == ["beta", "delta", "epsilon", "gamma"])
-    check("library strict_ok mixed False", m.strict_ok(entries) is False)
-    check("library strict_failures empty []", m.strict_failures([]) == [])
-    check("library strict_ok empty True", m.strict_ok([]) is True)
-    note = m.make_note(td, entries, log_text)
-    check("listing before log before summary", note.index("## Exact folder listing") < note.index("## Self-test log") < note.index("## Summary"))
-    check("exact listing lines present", "- alpha/: README.md, alpha.py, self_test.py" in note and "- gamma/: (no files)" in note and "- epsilon/: epsilon.py, self_test.py" in note)
-    check("verbatim log embedded", log_text.strip() in note)
-    check("summary names correct", "with_committed_self_test_py: alpha, delta, epsilon" in note and "without_committed_self_test_py: beta, gamma" in note)
-    check("summary flagged exact sorted", "self_test_not_mentioned_in_readme: delta, epsilon" in note)
-    check("machine listing is sorted json", json.dumps(expected, sort_keys=True) in note)
-    r = cli(["--root", td, "--log", logp])
-    check("CLI exact note exit0 (exact sorted output)", r.returncode == 0 and r.stderr == "" and r.stdout == note)
-    r = cli(["--root=" + td])
-    check("CLI without log has no log section", r.returncode == 0 and "## Self-test log" not in r.stdout)
-    check("CLI flagged line exact sorted", "self_test_not_mentioned_in_readme: delta, epsilon" in r.stdout)
-    check("CLI machine listing exact sorted json", json.dumps(expected, sort_keys=True) in r.stdout)
-    # Strict CLI on mixed tree: note still printed exactly, exit 1.
-    r_strict = cli(["--root", td, "--strict"])
-    check("CLI strict mixed exit1 exact note", r_strict.returncode == 1 and r_strict.stderr == "" and r_strict.stdout == m.make_note(td, entries))
-    r_strict_eq = cli(["--strict", "--root=" + td])
-    check("CLI strict before --root= exit1 exact note", r_strict_eq.returncode == 1 and r_strict_eq.stdout == r_strict.stdout)
-    r_strict_log = cli(["--root", td, "--log", logp, "--strict"])
-    check("CLI strict mixed with log exit1 exact note", r_strict_log.returncode == 1 and r_strict_log.stdout == note)
-    r = cli(["--root", td])
-    check("CLI non-strict mixed still exit0", r.returncode == 0)
-    # Strict pass fixture: every folder has self_test.py mentioned in README.
-    with tempfile.TemporaryDirectory() as ok_td:
-        folder("solo", {"README.md": "see self_test.py\n", "self_test.py": "x\n"}, base=ok_td)
-        folder("duo", {"README.md": "Run python3 self_test.py\n", "self_test.py": "x\n", "duo.py": "x\n"}, base=ok_td)
-        ok_entries = m.scan(ok_td)
-        check("strict pass library failures []", m.strict_failures(ok_entries) == [])
-        check("strict pass library ok True", m.strict_ok(ok_entries) is True)
-        r = cli(["--root", ok_td, "--strict"])
-        check("strict pass CLI exit0 exact note", r.returncode == 0 and r.stderr == "" and r.stdout == m.make_note(ok_td, ok_entries))
-        check("strict pass CLI flagged (none)", "self_test_not_mentioned_in_readme: (none)" in r.stdout)
-    # Strict fail by missing self_test.py only.
-    with tempfile.TemporaryDirectory() as miss_td:
-        folder("good", {"README.md": "self_test.py\n", "self_test.py": "x\n"}, base=miss_td)
-        folder("missing", {"README.md": "nothing\n"}, base=miss_td)
-        check("strict missing-only library exact", m.strict_failures(m.scan(miss_td)) == ["missing"])
-        r = cli(["--root", miss_td, "--strict"])
-        check("strict missing-only CLI exit1", r.returncode == 1 and "- missing/:" in r.stdout)
-    # Strict fail by README mention only (self_test.py present).
-    with tempfile.TemporaryDirectory() as ment_td:
-        folder("good", {"README.md": "self_test.py\n", "self_test.py": "x\n"}, base=ment_td)
-        folder("unmentioned", {"README.md": "tests exist\n", "self_test.py": "x\n"}, base=ment_td)
-        folder("noreadme", {"self_test.py": "x\n"}, base=ment_td)
-        mentioned_entries = m.scan(ment_td)
-        check("strict mention-only library exact sorted", m.strict_failures(mentioned_entries) == ["noreadme", "unmentioned"])
-        check("strict mention-only flagged exact", m.flagged(mentioned_entries) == ["noreadme", "unmentioned"])
-        r = cli(["--root", ment_td, "--strict"])
-        check("strict mention-only CLI exit1 exact note", r.returncode == 1 and r.stderr == "" and r.stdout == m.make_note(ment_td, mentioned_entries))
-        r = cli(["--root", ment_td])
-        check("non-strict mention-only CLI exit0", r.returncode == 0)
-    with tempfile.TemporaryDirectory() as empty:
-        check("empty root library []", m.scan(empty) == [])
-        check("empty root strict_ok True", m.strict_ok(m.scan(empty)) is True)
-        r = cli(["--root", empty])
-        check("empty root CLI exit0 + placeholder", r.returncode == 0 and "(no child folders)" in r.stdout and "total_folders: 0" in r.stdout)
-        check("empty root flagged (none)", "self_test_not_mentioned_in_readme: (none)" in r.stdout)
-        r = cli(["--root", empty, "--strict"])
-        check("empty root strict CLI exit0", r.returncode == 0 and "total_folders: 0" in r.stdout)
-    for args, nm in ((["--root", os.path.join(td, "nope")], "missing root"), (["--root", os.path.join(td, "stray.txt")], "file-as-root"), (["--bogus"], "bad arg"), (["--root"], "--root no value"), (["--log", os.path.join(td, "nope.log"), "--root", td], "missing log"), (["--strict=x"], "--strict=value"), (["--strict", "--bogus"], "strict plus bad arg"), (["--root", os.path.join(td, "nope"), "--strict"], "strict missing root")):
+    # --strict / scan regressions
+    good = make(os.path.join(td, "good"), {"a-tool": good_files(), "b-tool": good_files()})
+    entries = m.scan(good)
+    check("scan good strict ok", m.strict_ok(entries) and m.strict_failures(entries) == [])
+    r = cli([good]); check("CLI default exit0 lists tools", r.returncode == 0 and "a-tool: ok" in r.stdout)
+    r = cli([good, "--strict"]); check("CLI strict pass exit0", r.returncode == 0 and r.stderr == "")
+    notest = make(os.path.join(td, "notest"), {"a-tool": good_files(), "b-tool": {"README.md": "self_test.py noted but absent\n"}})
+    check("strict catches missing self_test", m.strict_failures(m.scan(notest)) == ["b-tool"])
+    r = cli([notest, "--strict"]); check("CLI strict missing exit1 still prints", r.returncode == 1 and "b-tool" in r.stdout)
+    nomention = make(os.path.join(td, "nomention"), {"a-tool": {"self_test.py": GOOD, "README.md": "nothing\n"}})
+    check("strict catches readme not mentioning", m.strict_failures(m.scan(nomention)) == ["a-tool"])
+    r = cli([nomention, "--strict"]); check("CLI strict mention exit1", r.returncode == 1)
+    # --run-self-tests library: pass
+    res = m.run_self_tests(good, timeout=10)
+    check("library run pass all", [x["status"] for x in res] == ["pass", "pass"] and m.run_self_tests_ok(res))
+    check("library run returncodes 0", [x["returncode"] for x in res] == [0, 0])
+    # cwd check: fixture passes only when run inside its own folder
+    cwdtest = make(os.path.join(td, "cwd"), {"a-tool": {"self_test.py": "import os; assert os.path.basename(os.getcwd()) == 'a-tool'\n", "README.md": "self_test.py\n"}})
+    check("library runs alone inside own folder", m.run_self_tests(cwdtest, timeout=10)[0]["status"] == "pass")
+    # library: fail (non-zero), others still run
+    bad = make(os.path.join(td, "bad"), {"a-tool": good_files(BAD), "b-tool": good_files()})
+    res = m.run_self_tests(bad, timeout=10)
+    check("library run fail status+code, continues", [(x["status"], x["returncode"]) for x in res] == [("fail", 3), ("pass", 0)] and not m.run_self_tests_ok(res))
+    # library: missing
+    res = m.run_self_tests(notest, timeout=10)
+    check("library run missing status", [x["status"] for x in res] == ["pass", "missing"] and res[1]["returncode"] is None)
+    # library: timeout
+    slow = make(os.path.join(td, "slow"), {"a-tool": good_files(SLOW), "b-tool": good_files()})
+    res = m.run_self_tests(slow, timeout=1)
+    check("library run timeout status, continues", [x["status"] for x in res] == ["timeout", "pass"] and res[0]["returncode"] is None)
+    # entries form equivalent to path form
+    check("library accepts entries", m.run_self_tests(m.scan(good), timeout=10)[0]["status"] == "pass")
+    check("library empty not ok", m.run_self_tests_ok([]) is False)
+    try:
+        m.run_self_tests(good, timeout=0); raised = False
+    except ValueError: raised = True
+    check("library bad timeout ValueError", raised)
+    # --run-self-tests CLI
+    r = cli([good, "--run-self-tests"]); check("CLI run pass exit0", r.returncode == 0 and "a-tool: self_test=pass" in r.stdout)
+    r = cli([bad, "--run-self-tests"]); check("CLI run fail exit1", r.returncode == 1 and "a-tool: self_test=fail exit=3" in r.stdout and "b-tool: self_test=pass" in r.stdout)
+    r = cli([notest, "--run-self-tests"]); check("CLI run missing exit1", r.returncode == 1 and "b-tool: self_test=missing" in r.stdout)
+    r = cli([slow, "--run-self-tests", "--timeout", "1"]); check("CLI run timeout exit1", r.returncode == 1 and "a-tool: self_test=timeout" in r.stdout)
+    r = cli(["--run-self-tests", "--timeout=1", slow]); check("CLI run timeout= form exit1", r.returncode == 1 and "timeout" in r.stdout)
+    r = cli([good, "--strict", "--run-self-tests"]); check("CLI strict+run pass exit0", r.returncode == 0)
+    r = cli([nomention, "--run-self-tests"]); check("CLI run alone ignores mention flag exit0", r.returncode == 0)
+    r = cli([nomention, "--strict", "--run-self-tests"]); check("CLI strict+run mention exit1", r.returncode == 1)
+    empty = make(os.path.join(td, "empty"), {})
+    r = cli([empty, "--run-self-tests"]); check("CLI run empty tree exit1", r.returncode == 1)
+    r = cli([empty, "--strict"]); check("CLI strict empty tree exit0", r.returncode == 0)
+    # bad args: exit2 empty stdout
+    for args in (["--bogus"], [good, "extra"], ["--timeout"], ["--timeout="], ["--timeout", "0", good], ["--timeout", "-1", good], ["--timeout", "abc", good], ["--strict=x", good], ["--run-self-tests=x", good], ["--strict", "--bogus", good], [os.path.join(td, "no-such-root")], [os.path.join(td, "no-such-root"), "--run-self-tests"]):
         r = cli(args)
-        check(nm + " exit2 empty stdout", r.returncode == 2 and r.stdout == "" and bool(r.stderr.strip()))
-    check("parse strict default False", m.parse([]) == (None, None, False))
-    check("parse strict True", m.parse(["--strict"])[2] is True)
-    check("default root is parent tools dir", m.default_root() == os.path.dirname(HERE))
+        check("bad args %r exit2 empty stdout" % (args,), r.returncode == 2 and r.stdout == "")
+check("parse defaults", m.parse([]) == (None, False, False, 120))
+check("parse strict", m.parse(["--strict"]) == (None, True, False, 120))
+check("parse run+timeout", m.parse(["--run-self-tests", "--timeout", "5"]) == (None, False, True, 5))
+check("parse root", m.parse(["some/root"]) == ("some/root", False, False, 120))
+check("default root is parent tools dir", m.default_root() == os.path.dirname(HERE))
 if fails:
     print("FAILED: " + ", ".join(fails)); sys.exit(1)
 print("all checks passed")
