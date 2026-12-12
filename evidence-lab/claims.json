@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-12T05:44:57Z",
+  "written_at": "2026-12-12T11:47:06Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -159,10 +159,10 @@
     },
     {
       "id": "selftest-output",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/selftest-output/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-86-selftest-output-522ceed.json",
+      "commit": "522ceede67f636e83739db47281440605fa003e1"
     },
     {
       "id": "space-id-normalize",
