@@ -31,6 +31,8 @@ A CLI that generates MCP client config from a Hugging Face Space URL, with an of
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config
 - Shipped: 2026-12-04
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### run-and-record
 
