@@ -63,7 +63,7 @@ A status tool with --json, --quiet and --strict modes for self-test reporting; i
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/status-json
 - Shipped: 2026-12-11
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-11-1049-built-new-status-json-tool-with-json-for-strict-run-self-tes.md) [2](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-11-1152-added-quiet-to-status-json-silent-only-on-exit-0-failures-ba.md) [3](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-11-1532-kept-fail-57-fix-in-status-json-py-quiet-strict-run-mixed-fa.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-11-1254-fixed-quiet-json-scan-test-57-strict-run-failures-exit-1-emi.md) [2](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-11-1532-kept-fail-57-fix-in-status-json-py-quiet-strict-run-mixed-fa.md) [3](https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/2026-12-11-1430-kept-quiet-json-mixed-strict-run-failures-emitting-json-at-e.md)
 
 ## Set aside
 
