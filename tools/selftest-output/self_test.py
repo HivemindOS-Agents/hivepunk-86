@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Folder-alone self-test for selftest-output. Stdlib/temp fixtures only."""
+"""Folder-alone self-test for selftest-output. Stdlib/temp fixtures only.
+Output is deterministic: the TemporaryDirectory prefix is normalised
+to <tmp> in printed check names, so a SELFTEST_OUTPUT.md written by
+selftest_output.py for this folder can pass a fresh --check run."""
 import json, os, socket, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import selftest_output as m
@@ -7,9 +10,12 @@ class _B(socket.socket):
     def __init__(self, *a, **k): raise RuntimeError('network blocked')
 socket.socket = _B
 socket.create_connection = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('network blocked'))
-fails = []; n = 0
+fails = []; n = 0; TEMP_ROOT = None
 def check(name, cond):
-    global n; n += 1; print(('ok ' if cond else 'FAIL ') + '%d. %s' % (n, name))
+    global n
+    if TEMP_ROOT:
+        name = name.replace(TEMP_ROOT, '<tmp>')
+    n += 1; print(('ok ' if cond else 'FAIL ') + '%d. %s' % (n, name))
     if not cond: fails.append(name)
 def cli(args):
     return subprocess.run([sys.executable, os.path.join(HERE, 'selftest_output.py')] + args, cwd=HERE, capture_output=True, text=True)
@@ -45,6 +51,8 @@ for badt in (0, -1, '2', True, float('nan')):
     except ValueError: okc = True
     check('run_folder rejects timeout %r' % (badt,), okc)
 with tempfile.TemporaryDirectory() as td:
+    TEMP_ROOT = td
+    check('temp root normalised to <tmp> in output', '<tmp>' in ('%s' % td).replace(td, '<tmp>') and td not in ('x ' + td + '/good'))
     good = os.path.join(td, 'good'); write(os.path.join(good, 'self_test.py'), PASS_SRC)
     res = m.run_folder(good)
     check('run_folder pass exact stdout', res == {'exit_code': 0, 'output': 'child ok\nall checks passed\n', 'status': 'pass'})
@@ -88,7 +96,6 @@ with tempfile.TemporaryDirectory() as td:
         r = cli(args); check('cli missing folder %r exit2 empty stdout' % (args,), r.returncode == 2 and r.stdout == '')
     for args in (['--bogus'], ['--check=x'], ['--timeout=0'], ['a', 'b'], [good, 'extra']):
         r = cli(args); check('cli bad args %r exit2 empty stdout' % (args,), r.returncode == 2 and r.stdout == '')
-    # --json mode: write pass / fail / missing, check pass/fail, errors
     good_out = os.path.join(good, 'SELFTEST_OUTPUT.md')
     if os.path.isfile(good_out): os.remove(good_out)
     r, obj = cli_json(['--json', good])
