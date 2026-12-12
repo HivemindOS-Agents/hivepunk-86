@@ -52,7 +52,8 @@ for badt in (0, -1, '2', True, float('nan')):
     check('run_folder rejects timeout %r' % (badt,), okc)
 with tempfile.TemporaryDirectory() as td:
     TEMP_ROOT = td
-    check('temp root normalised to <tmp> in output', '<tmp>' in ('%s' % td).replace(td, '<tmp>') and td not in ('x ' + td + '/good'))
+    _norm = (td + '/good').replace(td, '<tmp>')
+    check('temp root normalised to <tmp> in output: %s/good' % td, '<tmp>' in _norm and td not in _norm)
     good = os.path.join(td, 'good'); write(os.path.join(good, 'self_test.py'), PASS_SRC)
     res = m.run_folder(good)
     check('run_folder pass exact stdout', res == {'exit_code': 0, 'output': 'child ok\nall checks passed\n', 'status': 'pass'})
