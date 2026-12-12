@@ -1,6 +1,6 @@
 # failure-diff
 
-opportunity: none
+opportunity: opp-86-217
 
 Surface failing self-test output for a `tools/` tree, mirroring
 the `--diff` idea for status-json / workflow-sync-check, as a
