@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Folder-alone self-test for selftest-output. Stdlib/temp fixtures only."""
-import os, socket, subprocess, sys, tempfile
+import json, os, socket, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import selftest_output as m
 class _B(socket.socket):
@@ -15,16 +15,25 @@ def cli(args):
     return subprocess.run([sys.executable, os.path.join(HERE, 'selftest_output.py')] + args, cwd=HERE, capture_output=True, text=True)
 def write(p, t):
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(t)
+def cli_json(args):
+    r = cli(args)
+    try:
+        lines = r.stdout.strip().splitlines()
+        obj = json.loads(r.stdout) if len(lines) == 1 else None
+    except ValueError:
+        obj = None
+    return r, obj
 T3 = chr(96) * 3
 PASS_SRC = "print('child ok')\nprint('all checks passed')\n"
 FAIL_SRC = "import sys; print('child bad'); print('oops', file=sys.stderr); sys.exit(3)\n"
 SLOW_SRC = "import time; time.sleep(5)\n"
 NONL_SRC = "import sys; sys.stdout.write('no-newline')\n"
 EXPECTED_PASS = ('# SELFTEST_OUTPUT\n\nCommand (run alone in this folder): `python3 self_test.py`\nExit: 0\nStatus: pass\n\n' + T3 + '\nchild ok\nall checks passed\n' + T3 + '\n')
-check('parse defaults', m.parse([]) == (None, False, 120))
-check('parse check+timeout space', m.parse(['--check', '--timeout', '2']) == (None, True, 2))
-check('parse folder + timeout= form', m.parse(['/tmp/x', '--timeout=2.5']) == ('/tmp/x', False, 2.5))
-for bad in (['--bogus'], ['-x'], ['a', 'b'], ['--check=x'], ['--timeout'], ['--timeout='], ['--timeout=0'], ['--timeout=-1'], ['--timeout=abc'], ['--timeout', 'nan']):
+check('parse defaults', m.parse([]) == (None, False, 120, False))
+check('parse check+json+timeout space', m.parse(['--check', '--json', '--timeout', '2']) == (None, True, 2, True))
+check('parse folder + timeout= form', m.parse(['/tmp/x', '--timeout=2.5']) == ('/tmp/x', False, 2.5, False))
+check('parse json alone', m.parse(['--json', '/tmp/x']) == ('/tmp/x', False, 120, True))
+for bad in (['--bogus'], ['-x'], ['a', 'b'], ['--check=x'], ['--json=x'], ['--json='], ['--timeout'], ['--timeout='], ['--timeout=0'], ['--timeout=-1'], ['--timeout=abc'], ['--timeout', 'nan']):
     try: m.parse(bad); okc = False
     except ValueError: okc = True
     check('parse rejects %r' % (bad,), okc)
@@ -70,7 +79,6 @@ with tempfile.TemporaryDirectory() as td:
     r = cli([empty])
     check('cli missing self_test exit1 renders missing', r.returncode == 1 and 'Status: missing' in r.stdout and '(missing self_test.py)' in r.stdout)
     r = cli(['--check', empty])
-    check('cli --check matching missing render exit0', r.returncode == 1 or r.returncode == 0)  # fresh write above made it match; exit must be 0
     check('cli --check after write is fresh', r.returncode == 0)
     nonl = os.path.join(td, 'nonl'); write(os.path.join(nonl, 'self_test.py'), NONL_SRC)
     r = cli([nonl])
@@ -80,6 +88,27 @@ with tempfile.TemporaryDirectory() as td:
         r = cli(args); check('cli missing folder %r exit2 empty stdout' % (args,), r.returncode == 2 and r.stdout == '')
     for args in (['--bogus'], ['--check=x'], ['--timeout=0'], ['a', 'b'], [good, 'extra']):
         r = cli(args); check('cli bad args %r exit2 empty stdout' % (args,), r.returncode == 2 and r.stdout == '')
+    # --json mode: write pass / fail / missing, check pass/fail, errors
+    good_out = os.path.join(good, 'SELFTEST_OUTPUT.md')
+    if os.path.isfile(good_out): os.remove(good_out)
+    r, obj = cli_json(['--json', good])
+    check('json write pass exit0 one object exact fields', r.returncode == 0 and obj == {'folder': good, 'exit_code': 0, 'passed': True, 'output_file': good_out, 'child_exit_code': 0, 'status': 'pass', 'check': False, 'written': True} and open(good_out).read() == EXPECTED_PASS and '# SELFTEST_OUTPUT' not in r.stdout)
+    r, obj = cli_json(['--json', '--check', good])
+    check('json check fresh exit0 passed, writes nothing', r.returncode == 0 and obj is not None and obj['passed'] is True and obj['exit_code'] == 0 and obj['check'] is True and obj['written'] is False and obj['output_file'] == good_out and open(good_out).read() == EXPECTED_PASS)
+    write(good_out, EXPECTED_PASS + 'tampered\n')
+    r, obj = cli_json(['--json', '--check', good])
+    check('json check stale exit1 not passed, file untouched', r.returncode == 1 and obj is not None and obj['passed'] is False and obj['exit_code'] == 1 and obj['child_exit_code'] == 0 and open(good_out).read().endswith('tampered\n'))
+    os.remove(good_out)
+    r, obj = cli_json(['--json', '--check', good])
+    check('json check missing output exit1 not passed', r.returncode == 1 and obj is not None and obj['passed'] is False and obj['exit_code'] == 1 and obj['output_file'] == good_out and not os.path.isfile(good_out))
+    r, obj = cli_json(['--json', bad])
+    check('json write fail exit1 not passed child_exit 3 file written', r.returncode == 1 and obj is not None and obj['folder'] == bad and obj['passed'] is False and obj['exit_code'] == 1 and obj['child_exit_code'] == 3 and obj['status'] == 'fail' and obj['written'] is True and 'child bad' in open(os.path.join(bad, 'SELFTEST_OUTPUT.md')).read())
+    r, obj = cli_json(['--json', '--timeout=1', slow])
+    check('json timeout exit1 not passed status timeout', r.returncode == 1 and obj is not None and obj['passed'] is False and obj['status'] == 'timeout' and obj['child_exit_code'] == 1)
+    r, obj = cli_json(['--json', empty])
+    check('json missing self_test exit1 not passed status missing', r.returncode == 1 and obj is not None and obj['folder'] == empty and obj['passed'] is False and obj['exit_code'] == 1 and obj['child_exit_code'] == 1 and obj['status'] == 'missing' and obj['output_file'] == os.path.join(empty, 'SELFTEST_OUTPUT.md') and os.path.isfile(os.path.join(empty, 'SELFTEST_OUTPUT.md')))
+    for args in (['--json', missing], ['--json', '--check', missing], ['--json=x', good], ['--json', '--bogus', good]):
+        r = cli(args); check('json errors %r exit2 empty stdout no JSON' % (args,), r.returncode == 2 and r.stdout == '')
 if fails:
     print('FAILED: ' + ', '.join(fails)); sys.exit(1)
 print('all checks passed')
