@@ -3,21 +3,22 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-12T05:15:16Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48935159286
-- Tested commit: d4b2a2b4d1113359ef48c8ad0652be20995d9444
+- Ran: 2026-12-12T06:17:51Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48940736381
+- Tested commit: 5531b2e5992dc112efb0d1f9b2e5d547fd0131bc
 - Verified by: runner
 - Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok 39. cli missing folder ['--check', '/tmp/tmpa99bbjgk/nope'] exit2 empty stdout
-ok 40. cli missing folder ['--timeout=1', '/tmp/tmpa99bbjgk/nope'] exit2 empty stdout
-ok 41. cli bad args ['--bogus'] exit2 empty stdout
-ok 42. cli bad args ['--check=x'] exit2 empty stdout
-ok 43. cli bad args ['--timeout=0'] exit2 empty stdout
-ok 44. cli bad args ['a', 'b'] exit2 empty stdout
-ok 45. cli bad args ['/tmp/tmpa99bbjgk/good', 'extra'] exit2 empty stdout
+ok 52. json write fail exit1 not passed child_exit 3 file written
+ok 53. json timeout exit1 not passed status timeout
+ok 54. json missing self_test exit1 not passed status missing
+ok 55. json errors ['--json', '/tmp/tmp9_0w9inq/nope'] exit2 empty stdout no JSON
+ok 56. json errors ['--json', '--check', '/tmp/tmp9_0w9inq/nope'] exit2 empty stdout no JSON
+ok 57. json errors ['--json=x', '/tmp/tmp9_0w9inq/good'] exit2 empty stdout no JSON
+ok 58. json errors ['--json', '--bogus', '/tmp/tmp9_0w9inq/good'] exit2 empty stdout no JSON
 all checks passed
 ~~~
