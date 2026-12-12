@@ -11,8 +11,15 @@ Why: a child self-test that prints its own absolute temp path
 every run, so `--check` can never pass afterwards. This tool replaces
 known temp roots (target-folder ancestors, `tempfile.gettempdir()`,
 any roots passed to the library) and generic `/tmp/tmp*` prefixes
-(including under `/private/tmp`) with `<tmp>` in child output before
-rendering, in both write and `--check` modes. Idempotent.
+(including under `/private/tmp`, `/var/tmp`, and macOS
+`/var/folders/.../T/tmp*`) with `<tmp>` in child output before
+rendering, in both write and `--check` modes. A post-root guard also
+collapses a leftover `<tmp>/tmp<random>/...` segment (e.g. when
+`gettempdir()` is a macOS `$TMPDIR` root). Idempotent.
+
+Note: `tools/hf-space-mcp-config/` was listed closed in this step's
+progress, so this change was made here in `selftest-normalizer/`
+instead; that folder was not touched.
 
 ## Use
 
@@ -39,13 +46,18 @@ Library: `normalize(text, roots=None)`, `run_folder(folder, timeout, roots=None)
 sockets blocked). Covers parse, normalize/render (known root, generic
 tmp prefix, idempotence), run_folder pass/fail/timeout/missing,
 CLI write + reproducible `--check`, byte-identical second write,
-`--json` fresh-check/fail, and exit 2 cases.
+`--json` fresh-check/fail, and exit 2 cases. The unchanged
+`self_test.py` does not assert the new `/var/...` prefixes directly;
+they are covered only by reasoning about the regexes.
 
 ## Untested
 
-- Windows/macOS temp layouts beyond `/private/tmp` and the gettempdir()
-  root passed explicitly; paths that merely look like `/tmp/tmp*` but are
-  not temp paths will also be normalised (accepted trade-off).
+- Windows temp layouts; macOS `/var/folders/.../T/tmp*` and
+  `/var/tmp/tmp*` patterns added here are not exercised by the
+  committed self-test (which runs under the host's temp dir).
+- Paths that merely look like `/tmp/tmp*` but are not temp paths
+  will also be normalised (accepted trade-off), as will a literal
+  `<tmp>/tmp<...>` segment.
 - `--json` with relative/default folder paths (fields follow given path;
   only absolute temp paths asserted), non-UTF-8 child output, stdin-
   reading children, symlinked folders, concurrent writes.
