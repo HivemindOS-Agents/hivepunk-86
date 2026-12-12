@@ -86,7 +86,11 @@ temp fixtures only). Covers parse/bad-args (incl.
 `0`/`1`/`2`, and `--json` on pass (write+check), fail,
 missing self_test, timeout, stale/missing `--check` output,
 and missing-folder/bad-arg errors (exit 2, empty stdout).
-Exits `0` only if all checks pass.
+Exits `0` only if all checks pass. Its printed output is
+deterministic: the temp-directory prefix is normalised to
+`<tmp>` in check names, so this folder's own
+`SELFTEST_OUTPUT.md` (written by this tool) can pass a fresh
+`--check` instead of differing every run by temp suffix.
 
 ## Untested
 
@@ -98,11 +102,14 @@ Exits `0` only if all checks pass.
   stdin is inherited from the caller in write mode.
 - Non-UTF-8 child output (decode errors will propagate),
   very large output (held fully in memory), and symlinked
-  folders.
+  folders. Child self-tests that print their own absolute
+  temp paths will likewise be run-nondeterministic; only
+  this folder's self_test normalises its temp prefix.
 - Concurrent writes to the same `SELFTEST_OUTPUT.md`.
 - Whether any particular target folder (e.g. status-note)
   passes: run this tool against it; no pass is claimed here
   for folders other than the temp fixtures in `self_test.py`.
 - No passing host output is claimed from the writing step;
   the folder-alone host run after commit is the confirming
-  check (`python3 self_test.py` in this folder).
+  check (`python3 self_test.py` in this folder), after which
+  `python3 selftest_output.py` / `--check` can be run here.
