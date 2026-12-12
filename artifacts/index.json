@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T11:05:17.320Z",
+  "at": "2026-12-12T14:05:07.886Z",
   "tools": [
     {
       "tool": "failure-diff",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff",
-      "passed": true
-    },
-    {
-      "tool": "hf-space-mcp-config",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hf-space-mcp-config",
       "passed": true
     },
     {
@@ -28,9 +23,14 @@
       "passed": false
     },
     {
+      "tool": "selftest-normalizer",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-normalizer",
+      "passed": false
+    },
+    {
       "tool": "selftest-output",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-output",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "space-id-normalize",
