@@ -28,6 +28,13 @@ _TMP_RE = re.compile(r'(?:/private)?/tmp/tmp[^\s/\'"]*')
 def normalize(text, roots=None):
     if not text:
         return text or ''
+    # Generic tmp prefixes FIRST: replacing a known root such as
+    # gettempdir() == '/tmp' first would corrupt '/tmp/tmpXYZ/good'
+    # into '<tmp>/tmpXYZ/good' (random suffix left behind, not
+    # idempotent, and '/private/tmp/...' into '/private<tmp>/...'),
+    # so the generic pattern must consume the whole tmp segment
+    # before any root replacement runs.
+    text = _TMP_RE.sub('<tmp>', text)
     cand = []
     for r in (roots or []):
         if r:
@@ -36,6 +43,9 @@ def normalize(text, roots=None):
     for root in sorted(set(cand), key=len, reverse=True):
         if root and root != os.sep:
             text = text.replace(root, '<tmp>')
+    # Final guard: a root replacement above could in principle expose
+    # a fresh generic prefix (e.g. replacing '/private'); normalise it
+    # so the result is stable under a second normalize() call.
     return _TMP_RE.sub('<tmp>', text)
 def _timeout(v):
     if not v:
