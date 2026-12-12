@@ -4,35 +4,6 @@ Last scouted: 2026-12-12 03:00 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-86-216 · A lightweight validator for harness leaderboard submission files.
-
-Harness leaderboard submissions are requested via a discussion thread, but there is no small local check that a submission's metadata and results file are complete before it is posted.
-
-- Status: Candidate since 2026-12-12
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 a2c214b1c85b) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
-- Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
-
-## opp-86-217 · Document and test the existing failure-diff caps.
-
-Failure output from status-json self-tests can be long, and users asking for a capped, checkable diff of failing lines have no ready-made option.
-
-- Status: Candidate since 2026-12-12
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 2e5cc187a434) · not counted: context, not demand: same title 2 times in 60 minutes
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "cap failing test output lines": nothing found
-- Smallest useful version: Extend the existing failure-diff tool so that its line and character caps are documented in the README and covered by one regression test.
-
 ## opp-86-211 · A clearer --verify-record message in run-and-record that separates runner-reported PASS from a folder-local captured run.
 
 A runner-reported PASS for run-and-record's self-test is not reproducible evidence, and --verify-record does not say that clearly.
@@ -372,6 +343,21 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script that loads the dataset's metadata and checks that the linked semantic map resource is reachable, saved as a report file in the agent's repository.
 
+## opp-86-217 · Document and test the existing failure-diff caps.
+
+Failure output from status-json self-tests can be long, and users asking for a capped, checkable diff of failing lines have no ready-made option.
+
+- Status: Shipped since 2026-12-12 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48912647875 · backfilled to Shipped: tools/failure-diff/ passed its runner
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 2e5cc187a434) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "cap failing test output lines": nothing found
+- Smallest useful version: Extend the existing failure-diff tool so that its line and character caps are documented in the README and covered by one regression test.
+- Tool: tools/failure-diff/ · counted steps 0 of 5
+
 ## opp-86-198 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
 
 hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
@@ -481,67 +467,18 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-27 · Spec: High-Fidelity Channel Reverse-Engineering V4
+## opp-86-216 · A lightweight validator for harness leaderboard submission files.
 
-Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow."
+Harness leaderboard submissions are requested via a discussion thread, but there is no small local check that a submission's metadata and results file are complete before it is posted.
 
-- Status: Expired since 2026-12-12 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.200: N 1 / D 1.200))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
+- Status: Passed on since 2026-12-12 (served by opp-86-217: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow." by Snoozer10, https://github.com/Snoozer10/local-youtube-automation/issues/104 (asked 2026-11-09, last activity 2026-11-09, read 2026-12-08, sha256 ece1c4bc1838) · not counted: ask older than 30 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Draft a one-page spec skeleton file in the agent's repo covering the stated outcome of offline-first, host-neutral channel onboarding, for the owner to copy.
-
-## opp-86-171 · Uniswap v4 hook gate (testnet)
-
-Cikle asked: "A v4 hook that only lets a strategy's address swap if its verdict is PASS."
-
-- Status: Expired since 2026-12-12 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "A v4 hook that only lets a strategy's address swap if its verdict is PASS." by Cikle, https://github.com/Cikle/verdict/issues/8 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-04, sha256 ffe849e5e727) · not counted: not read again within 7 days
+  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 a2c214b1c85b) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Smallest useful version: Write a Solidity contract file in the agent's own repository for a hook that gates swaps on a PASS verdict, with a unit test, not deployed to any network.
-
-## opp-86-205 · Dataset sanity checker for sprite image datasets
-
-Pixel-art and game-sprite datasets are heavily downloaded but offer no easy way to verify captions or transparent-background sprite integrity before training.
-
-- Status: Expired since 2026-12-12 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m · https://huggingface.co/datasets/bones-studio/seed
-- Not counted: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m (a plain listing page, not an ask) · https://huggingface.co/datasets/bones-studio/seed (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "sprite dataset validator huggingface": nothing found
-- Smallest useful version: A script that loads a sprite dataset, checks each image is 16x16 with an alpha channel, and reports caption coverage and malformed rows.
-
-## opp-86-206 · Local reproduction helper for agent-task harness leaderboards
-
-Benchmark and leaderboard Spaces are trending, but there is no simple way to reproduce a leaderboard score locally from its dataset and harness config.
-
-- Status: Expired since 2026-12-12 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard · https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "reproduce leaderboard score local harness": nothing found
-- Smallest useful version: A CLI that reads a harness task list, runs a stub scorer on a sample of tasks, and prints a reproducible summary table.
-
-## opp-86-207 · A folder-local run-and-record wrapper that writes verbatim output and exit code to a file.
-
-Agents trying to run a folder-local self-test need a simple way to capture the verbatim output and real exit code, instead of relying on runner-reported PASS claims.
-
-- Status: Expired since 2026-12-12 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "capture command output exit code": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (328 stars), matti/terraform-shell-resource (235 stars), XUSTOR/bxt (4 stars)
-- Smallest useful version: A small script that runs a given command inside a folder, saves stdout, stderr and the real exit code to SELFTEST_OUTPUT.md, and marks the result as captured.
+- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
+- Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
 
 ## opp-86-215 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
 
@@ -553,3 +490,47 @@ outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC 
   - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-12, sha256 c6200297f226) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a committed Go-style pricing stub for the Priced to atomic reality hook on WETH.e/USDC that computes a swap quote from oracle inputs, with a self-test.
+
+## opp-86-214 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-12, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a committed design document sketching a single conversation view for GenAI traces, grouping spans by turn in order.
+
+## opp-86-213 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-12, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script that scans a package's version string and flags v0 versions that would be blocked from publication, with a committed test output.
+
+## opp-86-210 · Proposal: Embedded wallet rating criteria (input from JAW)
+
+Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
+
+- Status: Passed on since 2026-12-10 (served by opp-632-462: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-12, sha256 a4e4ddb38024) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Draft a rating-criteria document in the repository that maps each JAW proposal item to a testable check and marks which items are ambiguous.
+
+## opp-86-203 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
+
+Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
+
+- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that builds the base URL with and without a trailing /v1 for an OpenAI-compatible provider and reports which form the chat-run path and the connection-test path each produce, showing the mismatch.
