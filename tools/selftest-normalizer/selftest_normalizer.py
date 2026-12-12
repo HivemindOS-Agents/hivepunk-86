@@ -6,11 +6,12 @@ the child's combined stdout/stderr, exit code and status.
 
 Temp-path normalisation (the point of this tool): before rendering, every
 known temp root and any generic tmp prefix (e.g. /tmp/tmpAbC123, also under
-/private/tmp) in child output is replaced with <tmp>. Known roots include
-the target folder itself when it is under a temp dir, tempfile.gettempdir(),
-and any roots passed to normalize()/render(). So a child that prints its
-own absolute temp path yields reproducible SELFTEST_OUTPUT.md that can
-pass a fresh --check. Normalisation is idempotent.
+/private/tmp, /var/tmp, and macOS /var/folders/.../T/tmp*) in child output
+is replaced with <tmp>. Known roots include the target folder itself when
+it is under a temp dir, tempfile.gettempdir(), and any roots passed to
+normalize()/render(). So a child that prints its own absolute temp path
+yields reproducible SELFTEST_OUTPUT.md that can pass a fresh --check.
+Normalisation is idempotent.
 
 --check: writes nothing; exit 0 only if file matches a fresh run.
 --json: one-line JSON {folder,exit_code,passed,output_file,child_exit_code,
@@ -24,7 +25,14 @@ import json, os, re, subprocess, sys, tempfile
 TICK3 = chr(96) * 3
 OUT_NAME = 'SELFTEST_OUTPUT.md'
 TEST_NAME = 'self_test.py'
-_TMP_RE = re.compile(r'(?:/private)?/tmp/tmp[^\s/\'"]*')
+# Generic per-run temp prefixes. /var/folders/.../T/tmp* is the macOS
+# $TMPDIR shape; /var/tmp/tmp* and /private/... variants are covered too.
+_TMP_RE = re.compile(r'(?:/private)?/(?:var/)?tmp/tmp[^\s/\'"]*|(?:/private)?/var/folders/[^\s/\'"]*/T/tmp[^\s/\'"]*')
+# After a known root (e.g. a macOS gettempdir() such as
+# /var/folders/xx/T) is replaced with <tmp>, a random tmp segment may
+# remain as '<tmp>/tmpAbC123/...'. Collapse that too so the result is
+# stable/idempotent and reproducible. Same for Linux /tmp roots.
+_TMP_AFTER_ROOT_RE = re.compile(r'<tmp>/tmp[^\s/\'"]*')
 def normalize(text, roots=None):
     if not text:
         return text or ''
@@ -43,9 +51,10 @@ def normalize(text, roots=None):
     for root in sorted(set(cand), key=len, reverse=True):
         if root and root != os.sep:
             text = text.replace(root, '<tmp>')
-    # Final guard: a root replacement above could in principle expose
-    # a fresh generic prefix (e.g. replacing '/private'); normalise it
-    # so the result is stable under a second normalize() call.
+    # Guards: root replacement can expose a fresh generic prefix or
+    # leave '<tmp>/tmp<random>/...' behind (e.g. macOS $TMPDIR roots).
+    # Normalise both so a second normalize() call is a no-op.
+    text = _TMP_AFTER_ROOT_RE.sub('<tmp>', text)
     return _TMP_RE.sub('<tmp>', text)
 def _timeout(v):
     if not v:
