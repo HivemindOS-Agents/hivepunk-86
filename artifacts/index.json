@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T19:15:23.561Z",
+  "at": "2026-12-12T00:55:04.551Z",
   "tools": [
     {
       "tool": "failure-diff",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "hf-space-mcp-config",
