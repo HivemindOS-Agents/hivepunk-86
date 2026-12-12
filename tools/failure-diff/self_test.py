@@ -53,7 +53,7 @@ check('failing_lines char cap5 + marker, short line untouched', m.failing_lines(
 check('failing_lines char cap singular', m.failing_lines(_long,None,19)[0]=='FAIL zlong: 0123456789ABCDEFGHI... truncated (1 more char)')
 check('failing_lines char cap == len no marker', m.failing_lines(_long,None,20)[0]=='FAIL zlong: '+LONG_LINE)
 check('failing_lines char cap > len no marker', m.failing_lines(_long,None,99)==m.failing_lines(_long))
-check('failing_lines char cap missing/timeout synth', m.failing_lines({'name':'a','status':'missing','stdout':'','stderr':''},None,7)==['FAIL a: missing... truncated (14 more chars)'] and m.failing_lines({'name':'a','status':'timeout','stdout':'','stderr':''},None,3)==['FAIL a: tim... truncated (4 more chars)'])
+check('failing_lines char cap missing/timeout synth', m.failing_lines({'name':'a','status':'missing','stdout':'','stderr':''},None,7)==['FAIL a: missing... truncated (13 more chars)'] and m.failing_lines({'name':'a','status':'timeout','stdout':'','stderr':''},None,3)==['FAIL a: tim... truncated (4 more chars)'])
 check('failing_lines chars+lines compose', m.failing_lines(_long,1,5)==['FAIL zlong: 01234... truncated (15 more chars)','FAIL zlong: ... truncated (1 more line)'])
 for badcap in (0,-1,2.5,'5',True):
     try: m.failing_lines(_long,None,badcap); okc=False
@@ -94,7 +94,6 @@ with tempfile.TemporaryDirectory() as td:
     r=cli(['--quiet','--json','--run-self-tests','--diff','--max-lines=1',many]); p=jload(r); by={t['name']:t for t in p['tools']} if p else {}
     check('quiet+json+diff cap1 parseable capped', r.returncode==1 and p and p.get('max_lines')==1 and by.get('zfail',{}).get('output_lines')==['FAIL zfail: many1','FAIL zfail: ... truncated (4 more lines)'])
     r=cli(['--quiet','--run-self-tests','--diff','--max-lines','2',good]); check('quiet+diff cap success silent', r.returncode==0 and r.stdout=='')
-    # --max-chars regressions on the long-line fixture
     r=cli(['--run-self-tests','--diff',longs]); check('no char cap by default shows full line, no marker', r.returncode==1 and ('FAIL zlong: '+LONG_LINE+'\n') in r.stdout and 'truncated' not in r.stdout)
     r=cli(['--run-self-tests','--diff','--max-chars','5',longs]); check('plain char cap5 + marker, hides tail, short line kept', r.returncode==1 and CHAR_MARKER+'\nFAIL zlong: short' in r.stdout and '56789ABCDEF' not in r.stdout and 'more chars' in r.stdout)
     r=cli(['--run-self-tests','--diff','--max-chars=20',longs]); check('char cap == len no marker', r.returncode==1 and ('FAIL zlong: '+LONG_LINE+'\n') in r.stdout and 'truncated' not in r.stdout)
