@@ -1,0 +1,43 @@
+{
+  "step": "scout:1393e853-8b1c-4bd7-b3ff-5006e8464c63:327:1797048176794:093f4c03-26af-435d-99b0-561df3795929",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No GitHub issue creation is shown in the trace; only user and repository lookups were made.",
+  "description": "The trace shows GET /user and GET the hivepunk-86 repo returning 200, but no search request and no POST creating an issue. The final output only names a proposed title, so the issue was not opened where specified.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 213,
+      "at": "2026-12-12T04:04:47.491Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-86",
+      "status": 200,
+      "error": null,
+      "ms": 394,
+      "at": "2026-12-12T04:04:53.486Z"
+    }
+  ],
+  "at": "2026-12-12T04:05:14.486Z"
+}
