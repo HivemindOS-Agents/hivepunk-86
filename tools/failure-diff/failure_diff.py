@@ -17,8 +17,10 @@ child-output portion of each failing-output line, per line;
 when a line's content exceeds N, '... truncated (K more chars)'
 is appended to that line (K omitted chars; marker sits beyond
 the N content chars, like the --max-lines marker). Applied
-before --max-lines, so both caps compose. Invalid or
-non-positive N is a bad argument.
+before --max-lines, so both caps compose. The cap also
+applies to synthesized missing/timeout lines (e.g.
+'missing self_test.py', 'timeout') when they have no output.
+Invalid or non-positive N is a bad argument.
 --quiet: silent on exit 0; on failure plain mode shows only
 failing lines when --diff (else normal lines), --json still
 emits parseable JSON. Exit 0 ok/vacuous scan, 1 run failure
@@ -63,6 +65,11 @@ def _cap_content(content, max_chars):
         return content[:max_chars]+'... truncated (%d more char%s)'%(extra,'' if extra==1 else 's')
     return content
 
+def _fail_line(name, content, max_chars):
+    # Per-line --max-chars cap applies to real and synthesized
+    # (missing/timeout) content alike, with its marker.
+    return 'FAIL %s: %s'%(name,_cap_content(content,max_chars))
+
 def failing_lines(result, max_lines=None, max_chars=None):
     if max_lines is not None:
         if isinstance(max_lines,bool) or not isinstance(max_lines,int) or max_lines<=0:
@@ -73,11 +80,11 @@ def failing_lines(result, max_lines=None, max_chars=None):
     lines=[]
     if result.get('status')=='pass': return lines
     for src in (result.get('stdout') or '', result.get('stderr') or ''):
-        for ln in src.splitlines(): lines.append('FAIL %s: %s'%(result['name'],_cap_content(ln,max_chars)))
+        for ln in src.splitlines(): lines.append(_fail_line(result['name'],ln,max_chars))
     if result.get('status')=='missing' and not lines:
-        lines.append('FAIL %s: %s'%(result['name'],_cap_content('missing self_test.py',max_chars)))
+        lines.append(_fail_line(result['name'],'missing self_test.py',max_chars))
     if result.get('status')=='timeout' and not lines:
-        lines.append('FAIL %s: %s'%(result['name'],_cap_content('timeout',max_chars)))
+        lines.append(_fail_line(result['name'],'timeout',max_chars))
     if max_lines is not None and len(lines)>max_lines:
         extra=len(lines)-max_lines
         lines=lines[:max_lines]+['FAIL %s: ... truncated (%d more line%s)'%(result['name'],extra,'' if extra==1 else 's')]
