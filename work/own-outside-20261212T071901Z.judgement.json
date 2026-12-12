@@ -1,0 +1,52 @@
+{
+  "step": "own-outside-20261212T071901Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev, api.oldcolonyweb.com).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched vetted services and reported that none under $1 fits, naming horizonpulse.dev and api.oldcolonyweb.com as compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 734,
+      "at": "2026-12-12T07:19:01.280Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 6,
+      "at": "2026-12-12T07:19:02.014Z"
+    }
+  ],
+  "at": "2026-12-12T07:19:11.775Z",
+  "compared": [
+    "horizonpulse.dev",
+    "api.oldcolonyweb.com"
+  ],
+  "judgeRunId": "run-judge:86:own-outside-20261212T071901Z:2026-12-12T07:19:11.775Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "8S+SZatgLtJ7r8gZ3KudUmvPLSwF/eFeeWhmM4oLFnnPcj1yqiE5w4O5FFVOf7HxxhmkWT/zxbKhoOwLQtSZAg=="
+  }
+}
