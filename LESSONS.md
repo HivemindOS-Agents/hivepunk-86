@@ -6,12 +6,8 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 Where each of these 2 went, one place each: host_cause 1, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Added --max-chars per-line cap with truncation marker to… · 2026-12-12 00:21 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff · sha ca7efde7 · lesson L5e2d470e · causeHash ca25f1bb6 · state active · applied 0 · worked 0 · recurred 0 · Went to: host_cause
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Added --max-chars per-line cap with truncation marker to… · 2026-12-12 00:21 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff · sha ca7efde7 · lesson L5e2d470e · causeHash ca25f1bb6 · state active · applied 1 · worked 1 · recurred 0 · Went to: host_cause
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev). · 2026-12-10 09:04 UTC · source: record-v1 its log at 2026-12-10T09:04Z · sha f904e6d9 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
-
-## Self-tests that failed
-
-- Failed: self-test of tools/failure-diff · Reason: FAIL 56. failing_lines char cap missing/timeout synth · 2026-12-12 00:22 UTC
 
 ## Gotchas (what sites did)
 
