@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T06:03:43.062Z",
+  "at": "2026-12-12T09:35:07.592Z",
   "tools": [
     {
       "tool": "failure-diff",
@@ -30,7 +30,7 @@
     {
       "tool": "selftest-output",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-output",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "space-id-normalize",
