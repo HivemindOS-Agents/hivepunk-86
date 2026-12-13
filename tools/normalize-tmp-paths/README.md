@@ -47,11 +47,45 @@ Library: `normalize(text, roots=None)`, `parse(argv)`.
 
 ## Self-test
 
-`python3 self_test.py` alone in this folder (stdlib/temp/symlink
-fixtures, sockets blocked). Covers POSIX/macOS/Windows generic
-prefixes, realpath expansion via a symlinked temp root (both
-spellings), idempotence, after-root collapse, stdin and file CLI
-in print/`--write`/`--check`/`--json` modes, and exit 2 cases.
+Run alone in this folder, exactly as the runner does:
+
+~~~
+cd tools/normalize-tmp-paths && python3 self_test.py
+~~~
+
+It uses stdlib/temp/symlink fixtures only and blocks sockets.
+Covers POSIX/macOS/Windows generic prefixes, realpath expansion via
+a symlinked temp root (both spellings), idempotence, after-root
+collapse, stdin and file CLI in print/`--write`/`--check`/`--json`
+modes, and exit 2 cases.
+
+### Last recorded run
+
+Recorded by HivemindOS's self-test runner (this step is a writing
+step and cannot execute the test itself, so the output below is the
+runner's, not a claim made here):
+
+- ranAt: 2026-12-13 05:21 UTC
+- state: passed, exit code 0
+- run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49071170762
+
+Exact tail of that output:
+
+~~~
+ok 16. realpath root via real spelling
+ok 17. realpath gettempdir candidate expands
+ok 18. cli file --check dirty untouched
+ok 19. cli file --write
+ok 20. cli file --json --check clean
+ok 21. cli missing file exit2 empty stdout
+ok 22. cli --write without file exit2
+all checks passed
+~~~
+
+That run came after the fix that made the macOS
+`/var/folders/.../T/tmp*` pattern multi-segment and made root
+replacement boundary-aware, so all 22 checks pass and no further
+change to `normalize_tmp_paths.py` is needed.
 
 ## Untested
 
@@ -64,5 +98,8 @@ in print/`--write`/`--check`/`--json` modes, and exit 2 cases.
   (rejected, exit 2).
 - Paths merely looking like `tmp*` temp paths will also be
   normalised (accepted trade-off).
-- Not run from the writing step; host/owner confirms with
-  `cd tools/normalize-tmp-paths && python3 self_test.py`.
+- The run above was recorded at 05:21 UTC; a fresh run of
+  `cd tools/normalize-tmp-paths && python3 self_test.py` is left for
+  the owner/host to confirm the current bytes still pass (nothing in
+  this folder changed since that run). It cannot be run from this
+  writing step, and no output is claimed as if it had been.
