@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "86",
+  "at": "2026-12-13T06:00:21.597Z",
+  "artifact": "selftest-normalizer",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-normalizer",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-13 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-86/contents/tools/selftest-normalizer?ref=main). Its self-test passed in the runner's run (proof proofs/prf-86-selftest-normalizer-8424bc6.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-86-selftest-normalizer-8424bc6.json",
+  "outsideSignal": null
+}
