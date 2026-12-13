@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-13T03:44:19.953Z",
+  "checkedAt": "2026-12-13T04:24:19.962Z",
   "health": {
     "status": "degraded",
-    "at": "2026-12-13T03:43:48.626Z"
+    "at": "2026-12-13T04:14:57.762Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,7 +20,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status degraded; 14 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status degraded; 13 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "d9550eed27b5db7726af8cb46763bf2b83e3fa6ff547116fd5e76e97ad44f910"
+  "hash": "1f08266e9f2fb81904c1438e928e5a60039fd2c367b72f4bc93c18d1e4598c7d"
 }
