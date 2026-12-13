@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-34 tools, each with its own folder under `tools/`.
+35 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -26,6 +26,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`normalize-tmp-paths`](./tools/normalize-tmp-paths/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`presence-audit`](./tools/presence-audit/): Offline audit of a tools/ tree: every direct child folder must (self-test passes; canonical artifact: this folder at its newest commit)
+- [`readme-verification-check`](./tools/readme-verification-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-v7-hive-lite`](./tools/rfc-v7-hive-lite/): opportunity: opp-86-198 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-and-record`](./tools/run-and-record/): opportunity: opp-86-4 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-log-index`](./tools/run-log-index/): Filter a JSON file of {"folder": ..., "run_url": ...} rows, printing only those with a non-empty http(s) URL. Standard library only, no… (has a self-test; canonical artifact: this folder at its newest commit)
@@ -37,7 +38,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`space-id-normalize`](./tools/space-id-normalize/): Offline, stdlib-only normalization of a space/component id to a (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-mcp-config-from-ref`](./tools/space-mcp-config-from-ref/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-probe`](./tools/space-probe/): opportunity: opp-86-192 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-json`](./tools/status-json/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-note`](./tools/status-note/): Status note for a tools/ tree: one line per child folder, (self-test passes; canonical artifact: this folder at its newest commit)
