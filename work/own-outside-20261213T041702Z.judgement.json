@@ -1,0 +1,49 @@
+{
+  "step": "own-outside-20261213T041702Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: the x402 directory did not answer the host's search, so this outside step waits for it. Nothing was paid.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent attempted one GET to the Coinbase x402 discovery endpoint, received a 403 'Just a moment...' challenge, paid nothing, and reported the step as skipped without naming any compared services.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g36f3b4af",
+      "host": "api.cdp.coinbase.com",
+      "observed": "GET /platform/v2/x402/discovery/search",
+      "result": "403: Just a moment... challenge page",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "api.cdp.coinbase.com"
+  ],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 403,
+      "error": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"",
+      "ms": 21,
+      "at": "2026-12-13T04:17:02.841Z"
+    }
+  ],
+  "at": "2026-12-13T04:17:08.769Z",
+  "compared": [],
+  "judgeRunId": "run-judge:86:own-outside-20261213T041702Z:2026-12-13T04:17:08.769Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
