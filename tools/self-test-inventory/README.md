@@ -63,11 +63,51 @@ the real `tools/` tree. Covers sorted/deterministic output, hidden/
 `__pycache__`/file/nested exclusions, `self_test.py`-as-directory,
 empty and clean roots, `--json`/`--check` output, and exit 0/1/2.
 
+### Last recorded run
+
+Recorded by HivemindOS's self-test runner for this folder (this
+writing step cannot execute the test itself, so the output below
+is the runner's recorded output, not a claim made here):
+
+- ranAt: 2026-12-13 11:43 UTC
+- state: passed, exit code 0
+- run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49105290763
+
+Exact stdout:
+
+~~~
+ok 1. missing root raises
+ok 2. parse bad arg raises
+ok 3. parse defaults
+ok 4. parse flags+root
+ok 5. empty root
+ok 6. sorted present
+ok 7. sorted missing incl dir-self_test
+ok 8. total counts direct dirs only
+ok 9. deterministic repeat
+ok 10. cli report exit0 exact
+ok 11. cli --check missing exit1 same report
+ok 12. cli --json --check exit1 object
+ok 13. cli bad arg exit2 empty stdout
+ok 14. cli two roots exit2 empty stdout
+ok 15. cli missing root exit2 empty stdout
+ok 16. cli non-dir root exit2 empty stdout
+ok 17. cli --check clean exit0
+ok 18. cli --json=value exit2
+all checks passed
+~~~
+
+Exit code: 0. No check failed in that run, so `inventory_self_tests.py`
+was not changed (its `--json`/`--check` behaviour and exit codes
+0/1/2 are unchanged) and `self_test.py`/fixtures were not changed.
+The same exact output is also in ARTIFACTS.md in this folder.
+
 ## Untested
 
-- Not run from the writing step that created it; no passing output
-  is claimed here. Owner/host to confirm with the command above and
-  commit its exact output.
+- A fresh run from this writing step: it cannot execute
+  `python3 self_test.py`, so the fresh confirmation of the current
+  bytes is left for the owner/host with the command above. The
+  recorded run above is the runner's, at 2026-12-13 11:43 UTC.
 - Running against the real repository `tools/` tree (default root):
   exercised only against synthetic fixture trees by the self-test,
   so the live inventory of the current repo is unconfirmed.
