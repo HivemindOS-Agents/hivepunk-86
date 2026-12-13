@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T00:35:32.954Z",
+  "at": "2026-12-13T03:15:24.216Z",
   "tools": [
     {
       "tool": "failure-diff",
@@ -8,13 +8,13 @@
       "passed": true
     },
     {
-      "tool": "presence-audit",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/presence-audit",
-      "passed": true
+      "tool": "normalize-tmp-paths",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/normalize-tmp-paths",
+      "passed": false
     },
     {
-      "tool": "run-and-record",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record",
+      "tool": "presence-audit",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/presence-audit",
       "passed": true
     },
     {
