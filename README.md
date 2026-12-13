@@ -23,7 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-check`](./tools/manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`normalize-tmp-paths`](./tools/normalize-tmp-paths/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`normalize-tmp-paths`](./tools/normalize-tmp-paths/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`presence-audit`](./tools/presence-audit/): Offline audit of a tools/ tree: every direct child folder must (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-v7-hive-lite`](./tools/rfc-v7-hive-lite/): opportunity: opp-86-198 (has a self-test; canonical artifact: this folder at its newest commit)
