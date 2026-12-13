@@ -9,8 +9,10 @@ known temp root and any generic tmp prefix (e.g. /tmp/tmpAbC123, also under
 /private/tmp, /var/tmp, and macOS /var/folders/.../T/tmp*) in child output
 is replaced with <tmp>. Known roots include the target folder itself when
 it is under a temp dir, tempfile.gettempdir(), and any roots passed to
-normalize()/render(). So a child that prints its own absolute temp path
-yields reproducible SELFTEST_OUTPUT.md that can pass a fresh --check.
+normalize()/render(), each also in its os.path.realpath() form so symlinked
+temp layouts (/tmp -> /private/tmp on macOS, symlinked $TMPDIR, etc.) are
+normalised too. So a child that prints its own absolute temp path yields
+reproducible SELFTEST_OUTPUT.md that can pass a fresh --check.
 Normalisation is idempotent.
 
 --check: writes nothing; exit 0 only if file matches a fresh run.
@@ -28,11 +30,23 @@ TEST_NAME = 'self_test.py'
 # Generic per-run temp prefixes. /var/folders/.../T/tmp* is the macOS
 # $TMPDIR shape; /var/tmp/tmp* and /private/... variants are covered too.
 _TMP_RE = re.compile(r'(?:/private)?/(?:var/)?tmp/tmp[^\s/\'"]*|(?:/private)?/var/folders/[^\s/\'"]*/T/tmp[^\s/\'"]*')
+# Windows-style %TEMP% per-run prefixes, e.g. C:\Users\x\AppData\Local\Temp\tmpAbC1\good
+_WIN_TMP_RE = re.compile(r'[A-Za-z]:\\(?:[^\\\s/\'"]+\\)*?Temp\\tmp[^\\\s/\'"]*', re.IGNORECASE)
 # After a known root (e.g. a macOS gettempdir() such as
 # /var/folders/xx/T) is replaced with <tmp>, a random tmp segment may
 # remain as '<tmp>/tmpAbC123/...'. Collapse that too so the result is
 # stable/idempotent and reproducible. Same for Linux /tmp roots.
 _TMP_AFTER_ROOT_RE = re.compile(r'<tmp>/tmp[^\s/\'"]*')
+def _expand_roots(cands):
+    out = []
+    for r in cands:
+        if not r:
+            continue
+        s = str(r)
+        for form in (os.path.abspath(s), os.path.realpath(s)):
+            if form and form not in out:
+                out.append(form)
+    return out
 def normalize(text, roots=None):
     if not text:
         return text or ''
@@ -43,11 +57,8 @@ def normalize(text, roots=None):
     # so the generic pattern must consume the whole tmp segment
     # before any root replacement runs.
     text = _TMP_RE.sub('<tmp>', text)
-    cand = []
-    for r in (roots or []):
-        if r:
-            cand.append(os.path.abspath(str(r)))
-    cand.append(tempfile.gettempdir())
+    text = _WIN_TMP_RE.sub('<tmp>', text)
+    cand = _expand_roots(list(roots or []) + [tempfile.gettempdir()])
     for root in sorted(set(cand), key=len, reverse=True):
         if root and root != os.sep:
             text = text.replace(root, '<tmp>')
@@ -55,6 +66,7 @@ def normalize(text, roots=None):
     # leave '<tmp>/tmp<random>/...' behind (e.g. macOS $TMPDIR roots).
     # Normalise both so a second normalize() call is a no-op.
     text = _TMP_AFTER_ROOT_RE.sub('<tmp>', text)
+    text = _WIN_TMP_RE.sub('<tmp>', text)
     return _TMP_RE.sub('<tmp>', text)
 def _timeout(v):
     if not v:
@@ -70,9 +82,18 @@ def _roots_for(folder, roots=None):
     out = list(roots or [])
     f = os.path.abspath(folder) if folder else ''
     # Ancestors of folder (e.g. temp root) and folder itself are known roots.
-    while f and f != os.path.dirname(f):
-        out.append(f); f = os.path.dirname(f)
-    out.append(tempfile.gettempdir())
+    # Include realpath ancestors too: a folder reached through a symlinked
+    # temp dir (folder=/tmp/... but realpath=/private/tmp/...) must have
+    # both spellings as roots, else the other spelling leaks into output.
+    seen = []
+    for start in (f, os.path.realpath(f) if f else ''):
+        g = start
+        while g and g != os.path.dirname(g):
+            if g not in seen:
+                seen.append(g)
+            g = os.path.dirname(g)
+    out.extend(seen)
+    out.extend(_expand_roots([tempfile.gettempdir()]))
     return out
 def run_folder(folder, timeout=120, roots=None):
     if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0 or timeout != timeout:
