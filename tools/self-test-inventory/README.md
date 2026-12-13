@@ -2,58 +2,77 @@
 
 opportunity: none
 
-Offline, stdlib-only inventory of tool folders: for each direct
-child folder of a root directory, whether it has a self-test
-and a README. No network; stdin is never read.
+Inventory the direct `tools/*/` folders and report, deterministically
+(sorted by name), which ones lack a `self_test.py`, so gaps in
+self-test coverage are visible at a glance. Built as its own tool;
+no other tool folder was touched (`tools/hf-space-mcp-config/` in
+particular was not touched).
+
+## What it does
+
+- Only direct subdirectories of TOOLS_DIR are inventoried; hidden
+  folders (leading `.`) and `__pycache__` are skipped, files and
+  nested folders are ignored.
+- A folder counts as present iff `<folder>/self_test.py` is a regular
+  file (a directory with that name counts as missing).
+- Output is sorted by folder name regardless of creation/filesystem
+  order, so repeated runs on the same tree are byte-identical.
 
 ## Use
 
 ~~~
-python3 self_test_inventory.py [--root PATH]
+python3 inventory_self_tests.py [--check] [--json] [TOOLS_DIR]
+python3 inventory_self_tests.py --json --check ../
 ~~~
 
-Default `--root` is the parent tools directory of this tool's
-folder (the directory containing `self-test-inventory/`).
-`--root=PATH` is also accepted. For each direct child folder,
-sorted by name (plain string sort), one entry is reported:
+- TOOLS_DIR defaults to the parent of this file's folder, i.e.
+  `tools/` when this tool lives at `tools/self-test-inventory/`.
+- Default output:
 
 ~~~
-{"name": "alpha", "has_self_test": true, "self_test_bytes": 2, "has_readme": true}
+total: 3
+present: alpha
+missing: mid, zeta
 ~~~
 
-- `has_self_test`: `self_test.py` exists in the folder.
-- `self_test_bytes`: size of `self_test.py`, or `0` if absent.
-- `has_readme`: `README.md` exists in the folder.
+- `--json`: one line `{present,missing,total,root}` (keys sorted).
+- `--check`: report only, but exit 1 when any folder is missing a
+  self-test. Without `--check` a missing self-test is reported with
+  exit 0.
+- Library: `inventory(tools_dir)`, `parse(argv)`.
 
-Top-level files and nested folders are ignored; only direct
-child folders appear. Output is one sorted-JSON list
-(`json.dumps(..., sort_keys=True)`) on stdout. Exit `0` on
-success, including an empty root (`[]`). Exit `2` on a
-missing or non-directory root or on bad arguments, with a
-message on stderr and nothing on stdout.
+## Exit codes
 
-## Test
+- 0: ok (and, under `--check`, no folder lacks `self_test.py`)
+- 1: `--check` given and at least one folder lacks `self_test.py`
+- 2: bad arguments, or TOOLS_DIR missing/not a directory
+  (empty stdout, error on stderr)
 
-Run alone in this folder:
+## Self-test
+
+Verify, exactly as the runner does:
 
 ~~~
-python3 self_test.py
+cd tools/self-test-inventory && python3 self_test.py
 ~~~
 
-Folder-local, sockets blocked, temp files only. Builds a
-fixture tree (folders with/without `self_test.py` and
-`README.md`, an empty folder, a stray top-level file, a
-nested folder) and asserts the exact sorted inventory via
-library and CLI, plus empty-root, missing-root, file-as-root,
-bad-argument, and stdin-ignored behaviour.
+Stdlib only, sockets blocked, no network. Fixtures are synthetic
+`tools/` trees built in a temporary directory by the test itself, so
+the test passes with only this folder present and never depends on
+the real `tools/` tree. Covers sorted/deterministic output, hidden/
+`__pycache__`/file/nested exclusions, `self_test.py`-as-directory,
+empty and clean roots, `--json`/`--check` output, and exit 0/1/2.
 
 ## Untested
 
-- Beyond the temp fixtures: symlinked or hidden folders,
-  unreadable folders/files, and very large trees were not tested.
-- Only `self_test.py` / `README.md` (exact names, case-sensitive)
-  are counted; `self_test.mjs`/`self_test.sh` tools are reported
-  as having no self-test.
-- The default root was checked to equal the tool folder's
-  parent; a full inventory of a real tools directory was not
-  asserted.
+- Not run from the writing step that created it; no passing output
+  is claimed here. Owner/host to confirm with the command above and
+  commit its exact output.
+- Running against the real repository `tools/` tree (default root):
+  exercised only against synthetic fixture trees by the self-test,
+  so the live inventory of the current repo is unconfirmed.
+- Symlinked tool folders (followed via `is_dir(follow_symlinks=True)`
+  but not fixture-tested), unreadable directories (skipped during
+  scan), and case-insensitive filesystems where `SELF_TEST.PY`
+  spelling may differ.
+- Non-UTF-8 or unusual folder names beyond normal string sorting.
