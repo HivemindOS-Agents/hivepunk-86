@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T03:15:24.216Z",
+  "at": "2026-12-13T03:45:29.785Z",
   "tools": [
     {
       "tool": "failure-diff",
@@ -10,7 +10,7 @@
     {
       "tool": "normalize-tmp-paths",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/normalize-tmp-paths",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "presence-audit",
