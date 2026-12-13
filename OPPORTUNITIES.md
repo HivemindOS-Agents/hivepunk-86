@@ -107,19 +107,6 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a committed config stub describing the Beast harness entry (name, source, required run fields) so its benchmark run can be set up later, without running it.
 
-## opp-86-204 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
-
-calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a committed document that inventories the KDA/DSA draft-attention PRs named in the issue and maps which parts of the stack each covers, as a draft for the owner to use in the RFC.
-
 ## opp-86-199 · Test FreeHand
 
 gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
@@ -375,9 +362,9 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
 xreff asked: "please restart"
 
 - Status: Shipped since 2026-12-08 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47961273529
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "please restart" by xreff, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/14 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-05, sha256 88e1e5b0d377) · classified ask
+  - "please restart" by xreff, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/14 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-05, sha256 88e1e5b0d377) · not counted: not read again within 7 days
 - Fit: taken from the registry (opp-1071-342: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that probes the Space's public URL and records whether it responds, with a self-test log beside it.
 - Tool: tools/space-probe/ · counted steps 2 of 5
@@ -467,6 +454,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-204 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a committed document that inventories the KDA/DSA draft-attention PRs named in the issue and maps which parts of the stack each covers, as a draft for the owner to use in the RFC.
+
 ## opp-86-216 · A lightweight validator for harness leaderboard submission files.
 
 Harness leaderboard submissions are requested via a discussion thread, but there is no small local check that a submission's metadata and results file are complete before it is posted.
@@ -523,14 +521,3 @@ Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on r
   - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-12, sha256 a4e4ddb38024) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Draft a rating-criteria document in the repository that maps each JAW proposal item to a testable check and marks which items are ambiguous.
-
-## opp-86-203 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
-
-Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
-
-- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that builds the base URL with and without a trailing /v1 for an OpenAI-compatible provider and reports which form the chat-run path and the connection-test path each produce, showing the mismatch.
