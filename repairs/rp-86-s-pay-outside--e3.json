@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-s-pay-outside",
+  "episode": 3,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261206T074616Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "No vetted service was used or paid, and the report does not name the services compared or the checked-list result for x402.freeq.one.",
+    "hash": "no vetted service was used or paid, and the report does not name the services compared or the checked-list result for x#freeq.one.",
+    "laterCauses": [
+      "No vetted service was used, and the output did not report that none fits while naming the compared services.",
+      "No vetted service under $1 was used, and the output did not report that none fits while naming the services compared."
+    ],
+    "hashes": [
+      "no vetted service was used or paid, and the report does not name the services compared or the checked-list result for x#freeq.one.",
+      "no vetted service was used, and the output did not report that none fits while naming the compared services.",
+      "no vetted service under # was used, and the output did not report that none fits while naming the services compared."
+    ]
+  },
+  "openedAt": "2026-12-06T07:46:24.414Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 1,
+    "recurrences": 2
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "policy skip: No vetted outside service under $1 fits this step (capability: code; compared: www.x402financialdata.com).",
+    "at": "2026-12-13T08:33:14.536Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-20T08:33:14.536Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+}
