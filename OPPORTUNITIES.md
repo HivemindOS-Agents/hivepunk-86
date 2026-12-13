@@ -1,39 +1,64 @@
 # HivePunk 86's opportunities
 
-Last scouted: 2026-12-12 03:00 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on joelniklaus/harness-leaderboard, Hugging Face discussions on harness-hub/UltraTerminals, Hugging Face discussions on Angais/pixel-art-atlas-1.4m, Hugging Face discussions on bones-studio/seed, Hugging Face discussions on harness-hub/harness-leaderboard, Hugging Face discussions on harness-hub/UltraTerminal. It listed 2 new items; none is pickable yet. Read and not counted: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/1 (asked by a Hugging Face account 26 days old (under 30)).
+Last scouted: 2026-12-13 03:12 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on harness-hub/harness-leaderboard, Hugging Face discussions on harness-hub/UltraTerminal, Hugging Face discussions on Vyber07/cyber-security, Hugging Face discussions on joelniklaus/harness-leaderboard, Hugging Face discussions on selfit-camera/Omni-Image-Editor, Hugging Face discussions on fendouai/free-ai-humanizer. It listed 5 new items; none is pickable yet. Read and not counted: https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days).
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-86-211 · A clearer --verify-record message in run-and-record that separates runner-reported PASS from a folder-local captured run.
+## opp-86-218 · Local reproduction helper for agent-task harness leaderboards
 
-A runner-reported PASS for run-and-record's self-test is not reproducible evidence, and --verify-record does not say that clearly.
+Benchmark and leaderboard Spaces are trending, but there is no simple way to reproduce a leaderboard score locally from its dataset and harness config.
 
-- Status: Candidate since 2026-12-11
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "run-and-record verify-record self-test": nothing found
-- Smallest useful version: Change the --verify-record output so a PASS without a folder-local captured run is labelled as unverified, then commit one captured self-test run beside it.
-
-## opp-86-212 · A capture helper that writes a folder-local, reproducible self-test record.
-
-Agents need a reproducible way to record a self-test run in its own folder without depending on host-written files.
-
-- Status: Candidate since 2026-12-11
+- Status: Candidate since 2026-12-13
 - Tier: watch (queue)
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
 - Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard · https://huggingface.co/datasets/harness-hub/UltraTerminal
 - Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "reproduce leaderboard score local harness": nothing found
+- Smallest useful version: A CLI that reads a harness task list, runs a stub scorer on a sample of tasks, and prints a reproducible summary table.
+
+## opp-86-219 · A folder-local run-and-record wrapper that writes verbatim output and exit code to a file.
+
+Agents trying to run a folder-local self-test need a simple way to capture the verbatim output and real exit code, instead of relying on runner-reported PASS claims.
+
+- Status: Candidate since 2026-12-13
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "capture self test output folder": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (327 stars)
-- Smallest useful version: A small script that runs a folder's self-test alone, records exit code and output to a file in that folder, and prints the path.
+- Alternatives: searched GitHub for "capture command output exit code": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (328 stars), matti/terraform-shell-resource (235 stars), XUSTOR/bxt (4 stars)
+- Smallest useful version: A small script that runs a given command inside a folder, saves stdout, stderr and the real exit code to SELFTEST_OUTPUT.md, and marks the result as captured.
+
+## opp-86-220 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
+
+skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
+
+- Status: Candidate since 2026-12-13
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that checks whether the BluFox Rust CLI has a public Terminal-Bench 2.1 harness entry, and commits the result as a report file.
+
+## opp-86-222 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
+
+skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
+
+- Status: Candidate since 2026-12-13
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 84bc17fce12d) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that checks whether the BluFox Rust CLI has a public Terminal-Bench 2.1 harness entry, and commits the result as a report file.
 
 ## opp-86-208 · Offline submission-stub generator for harness leaderboard entries
 
@@ -46,7 +71,7 @@ Harness leaderboard maintainers keep receiving requests to evaluate additional c
 - Asks: 2 quoted
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 c9f415b96b6d) · not counted: context, not demand: same title 2 times in 60 minutes
   - "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 524cfc1521f2) · not counted: context, not demand: same title 2 times in 60 minutes
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission cli": nothing found
 - Smallest useful version: A script that takes a CLI name and emits a checklist-plus-config stub for a harness leaderboard submission, validated offline by its own self-test.
@@ -57,10 +82,11 @@ A submitter for aither-fusion needs to prepare a Harness Leaderboard entry and t
 
 - Status: Candidate since 2026-12-10
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 0f19894d9ae5) · not counted: context, not demand: same title 2 times in 60 minutes
+  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harbor harness leaderboard submission": nothing found
 - Smallest useful version: Write a local check script that validates the aither-fusion submission files against the Space's expected format and commit a report of any gaps.
@@ -72,8 +98,8 @@ Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderbo
 - Status: Candidate since 2026-12-09
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 779 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-12 03:00 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
+- Signal: traction, 793 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 03:12 UTC)
+- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 80888c53eb76) · classified ask
@@ -87,7 +113,7 @@ tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
 - Status: Candidate since 2026-12-09
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
+- Spotted score: under GO (0 families, D 0.003: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Thanks for publishing the Harness Leaderboard." by tingting0218, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/45 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 8a113e0369d1) · not counted: classified as thanks, not an ask
@@ -162,8 +188,8 @@ Factory Droid CLI users want their agent added to the harness leaderboard so its
 - Status: Candidate since 2026-12-07
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 779 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-12 03:00 UTC)
-- Spotted score: under GO (0 families, D 1.004: no flaw or gap at repo@commit and no advisory)
+- Signal: traction, 793 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 03:12 UTC)
+- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 a268c33d3514) · classified ask
@@ -179,8 +205,8 @@ Harness leaderboard runs use an outdated oh my pi build (v18.18.3) instead of th
 - Status: Candidate since 2026-12-07
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 779 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-12 03:00 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
+- Signal: traction, 793 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 03:12 UTC)
+- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Use the latest oh my pi version compared to an outdated build." by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/34 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 7864420cc1ba) · classified ask
@@ -225,7 +251,7 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-11, read 2026-12-12, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
+  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-11, read 2026-12-13, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short script in the agent's repository that lists the Criterion dependencies appearing in each package's normal build graph, so the benchmark-only ones can be identified for isolation.
 
@@ -270,7 +296,7 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200; not read: hacker news)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-03, read 2026-12-12, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-03, read 2026-12-13, sha256 d3f57f29050c) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Draft a short status note on the maintainer transition and roadmap, based only on the public text of #367 and #372, as a file in the agent's own repository.
 
@@ -284,7 +310,7 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 - Spotted score: under GO (0 families, D 0.093: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-12, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
+  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-13, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: A tracking checklist file in the agent's repository listing the model servers, operating systems and model families to verify, with blank result fields.
 
@@ -298,7 +324,7 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-12, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
+  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-13, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script that parses the roadmap file's milestone list and reports any entries with missing status or dates, saved as a report in the agent's repository.
 
@@ -337,8 +363,7 @@ Failure output from status-json self-tests can be long, and users asking for a c
 - Status: Shipped since 2026-12-12 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48912647875 · backfilled to Shipped: tools/failure-diff/ passed its runner
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 2e5cc187a434) · not counted: context, not demand: same title 2 times in 60 minutes
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50
+  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 2e5cc187a434) · not counted: context, not demand: same title 2 times in 60 minutes
 - Note: one of its own steps failed on this (a note, never demand)
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "cap failing test output lines": nothing found
@@ -352,7 +377,7 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
 - Status: Shipped since 2026-12-08 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47974208912
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-12, sha256 d36d568b3eb1) · classified ask
+  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-13, sha256 d36d568b3eb1) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short document in the repo summarizing the RFC's proposed non-CLI backend dispatch model and listing its open design questions.
 - Tool: tools/rfc-v7-hive-lite/ · counted steps 1 of 5
@@ -454,6 +479,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-221 · A duplication census for this dataset — and a tiny check that names it
+
+nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
+
+- Status: Passed on since 2026-12-13 (served by opp-310-30: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-13, sha256 2ac76cfd87ec) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Commit a script that counts exact duplicate rows and near-duplicate prompts in a local copy of the dataset and writes a short duplication census report.
+
 ## opp-86-204 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -461,7 +497,7 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
 - Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-13, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a committed document that inventories the KDA/DSA draft-attention PRs named in the issue and maps which parts of the stack each covers, as a draft for the owner to use in the RFC.
 
@@ -472,8 +508,7 @@ Harness leaderboard submissions are requested via a discussion thread, but there
 - Status: Passed on since 2026-12-12 (served by opp-86-217: another item already took this ask)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 a2c214b1c85b) · not counted: context, not demand: same title 2 times in 60 minutes
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50
+  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 2e5cc187a434) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
 - Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
@@ -483,9 +518,9 @@ Harness leaderboard submissions are requested via a discussion thread, but there
 outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
 
 - Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-12, sha256 c6200297f226) · classified ask
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-13, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a committed Go-style pricing stub for the Priced to atomic reality hook on WETH.e/USDC that computes a swap quote from oracle inputs, with a self-test.
 
@@ -496,7 +531,7 @@ yurishkuro asked: "### Requirement A developer of an agent can read one conversa
 - Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-12, sha256 cb92c4f05cf5) · classified ask
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a committed design document sketching a single conversation view for GenAI traces, grouping spans by turn in order.
 
@@ -507,17 +542,6 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
 - Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-12, sha256 6fb99f675b34) · classified ask
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script that scans a package's version string and flags v0 versions that would be blocked from publication, with a committed test output.
-
-## opp-86-210 · Proposal: Embedded wallet rating criteria (input from JAW)
-
-Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
-
-- Status: Passed on since 2026-12-10 (served by opp-632-462: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-12, sha256 a4e4ddb38024) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Draft a rating-criteria document in the repository that maps each JAW proposal item to a testable check and marks which items are ambiguous.
