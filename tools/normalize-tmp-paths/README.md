@@ -11,16 +11,17 @@ extension lives in its own folder and that folder was not touched.
 
 `normalize(text, roots=None)`:
 
-1. Consumes generic per-run prefixes first — `/tmp/tmp*`,
-   `/private/tmp/tmp*`, `/var/tmp/tmp*`, macOS
-   `/var/folders/.../T/tmp*`, and Windows-style `...\\Temp\\tmp*`
-   (also bare `Temp\\tmp*`) — before any root replacement can leave
-   a random `tmp<random>` segment behind.
-2. Replaces every root candidate (explicit `roots` plus
+1. Replaces every root candidate (explicit `roots` plus
    `tempfile.gettempdir()`) in both its `os.path.abspath()` and
-   `os.path.realpath()` forms, so symlinked temp layouts (e.g.
-   `/tmp` -> `/private/tmp`, a symlinked `$TMPDIR`) normalise
-   whichever spelling appears in the text.
+   `os.path.realpath()` forms, at path boundaries only, so
+   symlinked temp layouts (e.g. `/tmp` -> `/private/tmp`, a
+   symlinked `$TMPDIR`) normalise whichever spelling appears,
+   without corrupting `<tmp>/tmp<random>` or `/private/tmp/...`.
+2. Consumes generic per-run prefixes — `/tmp/tmp*`,
+   `/private/tmp/tmp*`, `/var/tmp/tmp*`, macOS
+   `/var/folders/.../T/tmp*` (any number of segments between
+   `folders/` and `/T/`), and Windows-style `...\\Temp\\tmp*`
+   (also bare `Temp\\tmp*`).
 3. Collapses a leftover `<tmp>/tmp<random>/...` segment and
    re-applies the generic patterns. Idempotent.
 
