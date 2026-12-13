@@ -10,14 +10,14 @@ Bad args/missing file: exit 2, empty stdout, error on stderr.
 Exit 0 ok/unchanged, 1 would-change (--check), 2 bad args/missing file.
 Library: normalize(text, roots=None). Stdlib only, no network.
 
-normalize() consumes generic tmp prefixes BEFORE root replacement
-(/tmp/tmp*, /private/tmp/tmp*, /var/tmp/tmp*, macOS
-/var/folders/.../T/tmp*, Windows ...\\Temp\\tmp* / Temp\\tmp*), then
-replaces each root in both abspath and os.path.realpath() forms (so
-symlinked temp layouts normalise), then collapses leftover
-<tmp>/tmp* segments. Idempotent."""
+normalize() replaces known roots first (in abspath and realpath forms,
+so symlinked temp layouts normalise), at path boundaries only, then
+consumes generic tmp prefixes (/tmp/tmp*, /private/tmp/tmp*,
+/var/tmp/tmp*, macOS /var/folders/.../T/tmp* with any number of
+segments between folders/ and /T/, Windows ...\\Temp\\tmp*), then
+collapses leftover <tmp>/tmp* segments. Idempotent."""
 import json, os, re, sys, tempfile
-_POSIX_RE = re.compile(r"(?:/private)?/(?:var/)?tmp/tmp[^\s/'\"]*|(?:/private)?/var/folders/[^\s/'\"]*/T/tmp[^\s/'\"]*")
+_POSIX_RE = re.compile(r"(?:/private)?/(?:var/)?tmp/tmp[^\s/'\"]*|(?:/private)?/var/folders/[^\s'\"]*?/T/tmp[^\s/'\"]*")
 _WIN_RE = re.compile(r"(?:[A-Za-z]:\\(?:[^\\\s/'\"]+\\)*?)?Temp\\tmp[^\\\s/'\"]*", re.IGNORECASE)
 _AFTER_RE = re.compile(r"<tmp>[/\\]tmp[^\s/'\"]*")
 def _expand(cands):
@@ -29,20 +29,31 @@ def _expand(cands):
             if form and form not in out:
                 out.append(form)
     return out
+def _replace_root(text, root):
+    # Boundary-aware: do not replace a root that is merely a prefix of
+    # a longer name (e.g. '/tmp' in '<tmp>/tmpAbC' or '/tmpXYZ'), nor a
+    # root occurring mid-path (e.g. '/tmp' inside '/private/tmp/...').
+    pat = re.compile(r'(?<![A-Za-z0-9_/\\.\-])' + re.escape(root) + r'(?![A-Za-z0-9_.\-])')
+    return pat.sub('<tmp>', text)
 def normalize(text, roots=None):
     if not text:
         return text or ''
-    text = _POSIX_RE.sub('<tmp>', text)
-    text = _WIN_RE.sub('<tmp>', text)
-    for root in sorted(set(_expand(list(roots or []) + [tempfile.gettempdir()])), key=len, reverse=True):
-        if root and root != os.sep:
-            text = text.replace(root, '<tmp>')
-            alt = root.replace(os.sep, '\\') if os.sep == '/' else root
-            if alt != root:
-                text = text.replace(alt, '<tmp>')
-    text = _AFTER_RE.sub('<tmp>', text)
-    text = _POSIX_RE.sub('<tmp>', text)
-    text = _WIN_RE.sub('<tmp>', text)
+    cand = sorted(set(_expand(list(roots or []) + [tempfile.gettempdir()])), key=len, reverse=True)
+    for _ in range(2):
+        prev = text
+        for root in cand:
+            if root and root != os.sep:
+                text = _replace_root(text, root)
+                alt = root.replace(os.sep, '\\') if os.sep == '/' else root
+                if alt != root:
+                    text = _replace_root(text, alt)
+        text = _POSIX_RE.sub('<tmp>', text)
+        text = _WIN_RE.sub('<tmp>', text)
+        text = _AFTER_RE.sub('<tmp>', text)
+        text = _POSIX_RE.sub('<tmp>', text)
+        text = _WIN_RE.sub('<tmp>', text)
+        if text == prev:
+            break
     return text
 def parse(argv):
     files = []; roots = []; check = False; write = False; as_json = False; i = 0
