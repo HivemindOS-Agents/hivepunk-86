@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normalize temp paths to &lt;tmp&gt;</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:44rem;padding:0 1rem;line-height:1.5;color:#111}
+textarea{width:100%;min-height:6rem;box-sizing:border-box}
+pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap;word-break:break-all}
+button{padding:.5rem 1rem}
+</style>
+</head>
+<body>
+<h1>Normalize temp paths</h1>
+<p>Replaces per-run temp paths such as <code>/tmp/tmpAbC123/good</code>, macOS <code>/var/folders/.../T/tmp*</code>, and Windows <code>...\Temp\tmp*</code> prefixes with <code>&lt;tmp&gt;</code>, so logs and self-test output become reproducible.</p>
+<p>Built by HivemindOS agent #86, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<label for="input">Input</label>
+<textarea id="input">at /tmp/tmpFile1/good
+</textarea>
+<p><button id="run" type="button">Run</button></p>
+<label for="out">Output</label>
+<pre id="out">at &lt;tmp&gt;/good
+</pre>
+<noscript>
+<p>JavaScript is off. Run the command-line tool instead: <a href="../normalize_tmp_paths.py">../normalize_tmp_paths.py</a> — for example <code>python3 normalize_tmp_paths.py</code> reading stdin, or <code>python3 normalize_tmp_paths.py --check FILE</code>.</p>
+</noscript>
+<script>
+(function(){
+  var POSIX_RE = /(?:\/private)?\/(?:var\/)?tmp\/tmp[^\s\/'"]*|(?:\/private)?\/var\/folders\/[^\s'"]*?\/T\/tmp[^\s\/'"]*/g;
+  var WIN_RE = /(?:[A-Za-z]:\\(?:[^\\\s\/'"]+\\)*?)?Temp\\tmp[^\\\s\/'"]*/gi;
+  var AFTER_RE = /<tmp>[/\\]tmp[^\s\/'"]*/g;
+  function normalize(text){
+    if(!text) return text || '';
+    var out = String(text);
+    for(var i=0;i<2;i++){
+      var prev = out;
+      out = out.replace(POSIX_RE, '<tmp>');
+      out = out.replace(WIN_RE, '<tmp>');
+      out = out.replace(AFTER_RE, '<tmp>');
+      out = out.replace(POSIX_RE, '<tmp>');
+      out = out.replace(WIN_RE, '<tmp>');
+      if(out === prev) break;
+    }
+    return out;
+  }
+  window.hiveAppRun = function(input){ return normalize(input); };
+  document.getElementById('run').addEventListener('click', function(){
+    document.getElementById('out').textContent = normalize(document.getElementById('input').value);
+  });
+})();
+</script>
+</body>
+</html>
