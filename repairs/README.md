@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 11 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative. Rechecks: 2 held, 4 recurred.
+So far: 11 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative. Rechecks: 2 held, 5 recurred.
 
 ## Latest 28
 
@@ -28,7 +28,7 @@ So far: 11 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administr
 - 2026-12-07 16:34 UTC · [rp-86-s-build-tool e5](rp-86-s-build-tool--e5.json) · outcome-verified · A step of this play failed.
 - 2026-12-06 18:11 UTC · [rp-86-t-live-check-ledger e2](rp-86-t-live-check-ledger--e2.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-06 11:56 UTC · [rp-86-t-live-check-ledger e1](rp-86-t-live-check-ledger--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-06 09:51 UTC · [rp-86-s-pay-outside e1](rp-86-s-pay-outside--e1.json) · outcome-verified · A step of this play failed.
+- 2026-12-06 09:51 UTC · [rp-86-s-pay-outside e1](rp-86-s-pay-outside--e1.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-06 02:37 UTC · [rp-86-s-build-tool e4](rp-86-s-build-tool--e4.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-04 23:28 UTC · [rp-86-t-hf-space-mcp-config e1](rp-86-t-hf-space-mcp-config--e1.json) · outcome-unverified · held · A self-test assertion failed.
 - 2026-12-04 23:28 UTC · [rp-86-s-build-tool e3](rp-86-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
