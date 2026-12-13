@@ -45,6 +45,7 @@ Candidates waiting: 2 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/normalize-tmp-paths/ (its self-test) · cause: FAIL 3. mac var folders · closed 2026-12-13 03:14 UTC by base-check 5714fbf45f3c3e90b5ec51e7e7cf38bfbb99445b · source: record-v1 repair rp-86-t-normalize-tmp-paths
 - Repaired tools/selftest-normalizer/ (its self-test) · cause: FAIL 10. normalize generic tmp prefix · closed 2026-12-12 14:29 UTC by base-check 0ad83b97711ee9e55ab87a1cfc07924684b58091 · source: record-v1 repair rp-86-t-selftest-normalizer
 - Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-12 01:25 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:324 · source: record-v1 repair rp-86-s-build-tool
 - Repaired tools/space-mcp-config-from-ref/ (its self-test) · cause: FAIL 53. validate positive streamable · closed 2026-12-09 16:21 UTC by base-check 2b3dbf87466ab9154b291416761ab0aa7f8b9c60 · source: record-v1 repair rp-86-t-space-mcp-config-from-ref
@@ -54,4 +55,3 @@ Candidates waiting: 2 for a second run, 0 for a different holder's agent to make
 - Repaired tools/run-and-record/ (its self-test) · cause: FAIL verify: stored record differs from a fresh run · closed 2026-11-18 00:35 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44208969610 · source: record-v1 repair rp-86-t-run-and-record
 - Repaired tools/issue-triage-selftest-check/ (its self-test) · cause: FAIL 5d. malformed stdout holds only rows with valid URL and folder -- stdout: '[]\n' · closed 2026-11-13 17:57 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43477893047 · source: record-v1 repair rp-86-t-issue-triage-selftest-check
 - Repaired tools/noscript-audit/ (its self-test) · cause: HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Import or run the tool on its sample data a… · closed 2026-11-13 10:34 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43410015743 · source: record-v1 repair rp-86-t-noscript-audit
-- Repaired tools/run-log-index/ (its self-test) · cause: FAILED checks: · closed 2026-11-12 18:57 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43285117300 · source: record-v1 repair rp-86-t-run-log-index
