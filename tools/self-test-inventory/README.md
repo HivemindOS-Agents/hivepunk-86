@@ -1,6 +1,6 @@
 # self-test-inventory
 
-opportunity: none
+opportunity: opp-86-196
 
 Inventory the direct `tools/*/` folders and report, deterministically
 (sorted by name), which ones lack a `self_test.py`, so gaps in
