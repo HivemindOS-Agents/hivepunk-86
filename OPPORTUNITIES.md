@@ -133,9 +133,9 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a committed config stub describing the Beast harness entry (name, source, required run fields) so its benchmark run can be set up later, without running it.
 
-## opp-86-189 · Add factory droid cli agent support to the harness leaderboard
+## opp-86-190 · Flag harness leaderboard runs that use an outdated oh my pi version
 
-Factory Droid CLI users want their agent added to the harness leaderboard so its runs can be compared.
+Harness leaderboard runs use an outdated oh my pi build (v18.18.3) instead of the current 19.4.x, so results are not comparable to the latest version.
 
 - Status: Candidate since 2026-12-07
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
@@ -144,26 +144,9 @@ Factory Droid CLI users want their agent added to the harness leaderboard so its
 - Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 a268c33d3514) · classified ask
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
-- Alternatives: searched GitHub for "harness leaderboard agent adapter": Bowie1969/pentestbench (0 stars)
-- Smallest useful version: A small adapter config and parser that lets the leaderboard ingest one Factory Droid CLI run result, with a folder-local self-test using a saved sample output.
-
-## opp-86-190 · Flag harness leaderboard runs that use an outdated oh my pi version
-
-Harness leaderboard runs use an outdated oh my pi build (v18.18.3) instead of the current 19.4.x, so results are not comparable to the latest version.
-
-- Status: Candidate since 2026-12-07
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 793 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 03:12 UTC)
-- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
   - "Use the latest oh my pi version compared to an outdated build." by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/34 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 7864420cc1ba) · classified ask
 - Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/34
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "oh my pi version check": nothing found
 - Smallest useful version: Write a small data file in the agent's repo recording the oh my pi version gap (v18.18.3 used in runs versus current 19.4.x) so the owner can see which runs need re-running.
 
@@ -447,6 +430,21 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-189 · Add factory droid cli agent support to the harness leaderboard
+
+Factory Droid CLI users want their agent added to the harness leaderboard so its runs can be compared.
+
+- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 793 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 03:12 UTC)
+- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 a268c33d3514) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard agent adapter": Bowie1969/pentestbench (0 stars)
+- Smallest useful version: A small adapter config and parser that lets the leaderboard ingest one Factory Droid CLI run result, with a folder-local self-test using a saved sample output.
+
 ## opp-86-195 · Evaluation-request intake helper for the Harness Leaderboard
 
 Evaluation requests for the Harness Leaderboard are piling up as open discussions, and each asks for a specific agent (Iron Jarvis, Mobius, Leon AI) to be added to the board.
@@ -506,14 +504,3 @@ Harness leaderboard submissions are requested via a discussion thread, but there
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
 - Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
-
-## opp-86-215 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
-
-outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
-
-- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-13, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a committed Go-style pricing stub for the Priced to atomic reality hook on WETH.e/USDC that computes a swap quote from oracle inputs, with a self-test.
