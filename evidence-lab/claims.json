@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-13T06:21:57Z",
+  "written_at": "2026-12-13T12:44:04Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -105,8 +105,8 @@
       "id": "normalize-tmp-paths",
       "says": "self-test passes",
       "self_test": "tools/normalize-tmp-paths/self_test.py",
-      "bundle": "proofs/prf-86-normalize-tmp-paths-0227773.json",
-      "commit": "0227773959d4cc8d7b615c025c221dbfffd64b6b"
+      "bundle": "proofs/prf-86-normalize-tmp-paths-8c9f5b4.json",
+      "commit": "8c9f5b461c03c4b78d557e7de1929d06f22fda72"
     },
     {
       "id": "noscript-audit",
@@ -152,10 +152,10 @@
     },
     {
       "id": "self-test-inventory",
-      "says": "no self-test",
-      "self_test": null,
-      "bundle": null,
-      "commit": null
+      "says": "self-test passes",
+      "self_test": "tools/self-test-inventory/self_test.py",
+      "bundle": "proofs/prf-86-self-test-inventory-f1440a7.json",
+      "commit": "f1440a705f9ad9f20c7c784c2c17ccb9d3fc516b"
     },
     {
       "id": "self-test-run-index",
@@ -187,7 +187,7 @@
     },
     {
       "id": "space-mcp-config-from-ref",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/space-mcp-config-from-ref/self_test.py",
       "bundle": "proofs/prf-86-space-mcp-config-from-ref-476046c.json",
       "commit": "476046c603d7786435666937f5eada2531a0c7e2"
@@ -233,6 +233,13 @@
       "self_test": "tools/status-post/self_test.py",
       "bundle": "proofs/prf-86-status-post-655f6cb.json",
       "commit": "655f6cb6a7051a5b103501e4c093c59fe9f88b87"
+    },
+    {
+      "id": "temp-path-scan",
+      "says": "self-test passes",
+      "self_test": "tools/temp-path-scan/self_test.py",
+      "bundle": "proofs/prf-86-temp-path-scan-650f734.json",
+      "commit": "650f734949f73a744ad8011a4dac2f4df26f4ec4"
     },
     {
       "id": "workflow-sync-check",
