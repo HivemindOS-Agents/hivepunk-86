@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-13T00:00:26.743Z",
+  "at": "2026-12-14T00:15:13.798Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,21 +46,9 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 13 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 14 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:30:02.218Z"
-    },
-    {
-      "id": "wd-86-D8-prf-86-selftest-normalizer-08baeba",
-      "check": "D8",
-      "name": "proof_unsynced",
-      "severity": "report",
-      "subject": "proofs/prf-86-selftest-normalizer-08baeba.json",
-      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/proofs/prf-86-selftest-normalizer-08baeba.json"
-      ],
-      "firstSeen": "2026-12-13T00:00:26.743Z"
     },
     {
       "id": "wd-86-D18-artifacts",
@@ -75,30 +63,42 @@
       "firstSeen": "2026-11-17T15:21:44.081Z"
     },
     {
+      "id": "wd-86-D22-tools/hf-space-mcp-config/sample.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/hf-space-mcp-config/sample.json",
+      "detail": "A step said it built tools/hf-space-mcp-config/sample.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-13T10:40Z"
+      ],
+      "firstSeen": "2026-12-14T00:15:13.798Z"
+    },
+    {
       "id": "wd-86-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Could not run a fresh folder-alone run from this writing step: left for owner/host is cd tools/selftest-normalizer &…",
+      "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: a fresh `cd tools/readme-verification-check && python3 self_test\".",
       "evidence": [
-        "step 2026-12-12T16:02Z",
-        "step 2026-12-12T14:29Z",
-        "step 2026-12-12T12:52Z",
-        "step 2026-12-12T10:29Z"
+        "step 2026-12-13T16:58Z",
+        "step 2026-12-13T15:56Z",
+        "step 2026-12-13T14:53Z",
+        "step 2026-12-13T13:50Z"
       ],
       "firstSeen": "2026-12-03T00:37:56.406Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-86-D22-tools/self-test-inventory/self_test_inventory.py",
-      "check": "D22",
-      "subject": "tools/self-test-inventory/self_test_inventory.py",
-      "firstSeen": "2026-12-11T00:21:50.827Z"
+      "id": "wd-86-D8-prf-86-selftest-normalizer-08baeba",
+      "check": "D8",
+      "subject": "proofs/prf-86-selftest-normalizer-08baeba.json",
+      "firstSeen": "2026-12-13T00:00:26.743Z"
     }
   ],
   "said": "4 found",
   "requests": 23,
-  "elapsedMs": 3711
+  "elapsedMs": 3816
 }
