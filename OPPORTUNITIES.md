@@ -565,17 +565,6 @@ Evaluation requests for the Harness Leaderboard are piling up as open discussion
 - Alternatives: searched GitHub for "harness leaderboard evaluation runner": nothing found
 - Smallest useful version: Write a script that clones Iron-Jarvis's public repo and runs a lightweight harness-style evaluation on a fixed task set, saving results as a JSON file in the repo for the owner to copy into the leaderboard.
 
-## opp-86-199 · Test FreeHand
-
-gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
-
-- Status: Expired since 2026-12-13 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Fit: taken from the registry (opp-411-46: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in the agent's repository that runs the public Microsoft shell-harness paper's reported configuration through the existing harness submission builder and records the claimed score for comparison.
-
 ## opp-86-221 · A duplication census for this dataset — and a tiny check that names it
 
 nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
@@ -597,3 +586,16 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-14, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a committed document that inventories the KDA/DSA draft-attention PRs named in the issue and maps which parts of the stack each covers, as a draft for the owner to use in the RFC.
+
+## opp-86-216 · A lightweight validator for harness leaderboard submission files.
+
+Harness leaderboard submissions are requested via a discussion thread, but there is no small local check that a submission's metadata and results file are complete before it is posted.
+
+- Status: Passed on since 2026-12-12 (served by opp-86-217: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 2e5cc187a434) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
+- Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
