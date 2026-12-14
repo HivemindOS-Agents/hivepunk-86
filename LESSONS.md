@@ -15,7 +15,6 @@ Where each of these 4 went, one place each: repair 2, policy_skip 1, stopped_on_
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: api.cdp.coinbase.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-14 04:17 UTC, and never worked around.
 - x402-gateway.blackwoodstate8.workers.dev: POST /v1/x402-check → 402: {} · evidence work/own-outside-20261213T062428Z.judgement.json#t4 · 2026-12-13 06:24 UTC · hits 0, misses 0
 - search.cyberwarex.com: POST /search-contents → 402: payment required, $0.006 per call in USDC on Base · evidence work/own-outside-20261209T065141Z.judgement.json#t4 · 2026-12-09 06:51 UTC · hits 0, misses 0
 - tolca.tonbot.ca: POST /v1/payment-check → 402: {} · Worked: t8 POST /v1/payment-check returned 200 · evidence work/own-outside-20261207T091451Z.judgement.json#t6 · 2026-12-07 09:15 UTC · seen 5 times · hits 9, misses 0
