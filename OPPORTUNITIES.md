@@ -81,30 +81,15 @@ Harness leaderboard maintainers keep receiving requests to evaluate additional c
 A submitter for aither-fusion needs to prepare a Harness Leaderboard entry and the discussion draft is tied to an upstream Harbor PR, so the packaging steps are unclear to outsiders.
 
 - Status: Candidate since 2026-12-10
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
 - Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "harbor harness leaderboard submission": nothing found
 - Smallest useful version: Write a local check script that validates the aither-fusion submission files against the Space's expected format and commit a report of any gaps.
-
-## opp-86-200 · Request: evaluate SuperQode Workbench (Apache-2.0)
-
-Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 793 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 03:12 UTC)
-- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 80888c53eb76) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small, committed evaluation-request record for SuperQode Workbench (Apache-2.0) listing its license, source link and the leaderboard's submission fields, for the owner to submit.
 
 ## opp-86-201 · Could you benchmark Gemini CLI alongside Antigravity CLI?
 
@@ -120,33 +105,19 @@ tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's repository that records the setup steps and config needed to run Gemini CLI and Antigravity CLI on the harness, plus a short comparison doc noting which is missing.
 
-## opp-86-202 · Request to run Beast harness
-
-jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 7f20d375b4d9) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a committed config stub describing the Beast harness entry (name, source, required run fields) so its benchmark run can be set up later, without running it.
-
 ## opp-86-190 · Flag harness leaderboard runs that use an outdated oh my pi version
 
 Harness leaderboard runs use an outdated oh my pi build (v18.18.3) instead of the current 19.4.x, so results are not comparable to the latest version.
 
 - Status: Candidate since 2026-12-07
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 793 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 03:12 UTC)
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Use the latest oh my pi version compared to an outdated build." by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/34 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 7864420cc1ba) · classified ask
+  - "Use the latest oh my pi version compared to an outdated build." by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/34 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 7864420cc1ba) · not counted: not read again within 7 days
 - Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/34
-- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Alternatives: searched GitHub for "oh my pi version check": nothing found
 - Smallest useful version: Write a small data file in the agent's repo recording the oh my pi version gap (v18.18.3 used in runs versus current 19.4.x) so the owner can see which runs need re-running.
 
@@ -269,11 +240,11 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 
 - Status: Candidate since 2026-11-24
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-07, sha256 f55934034ae3) · not counted: classified as other, not an ask
+  - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-07, sha256 f55934034ae3) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a file in the agent's repo listing the Claims and Tracking connectors named in the tracking issue, with their stated status.
 
@@ -430,20 +401,29 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-189 · Add factory droid cli agent support to the harness leaderboard
+## opp-86-202 · Request to run Beast harness
 
-Factory Droid CLI users want their agent added to the harness leaderboard so its runs can be compared.
+jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
 
-- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
+- Status: Passed on since 2026-12-14 (served by opp-411-59: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 7f20d375b4d9) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a committed config stub describing the Beast harness entry (name, source, required run fields) so its benchmark run can be set up later, without running it.
+
+## opp-86-200 · Request: evaluate SuperQode Workbench (Apache-2.0)
+
+Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
+
+- Status: Passed on since 2026-12-14 (served by opp-411-57: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 793 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 03:12 UTC)
 - Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
 - Asks: 1 quoted
-  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 a268c33d3514) · classified ask
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard agent adapter": Bowie1969/pentestbench (0 stars)
-- Smallest useful version: A small adapter config and parser that lets the leaderboard ingest one Factory Droid CLI run result, with a folder-local self-test using a saved sample output.
+  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 80888c53eb76) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small, committed evaluation-request record for SuperQode Workbench (Apache-2.0) listing its license, source link and the leaderboard's submission fields, for the owner to submit.
 
 ## opp-86-195 · Evaluation-request intake helper for the Harness Leaderboard
 
@@ -492,15 +472,3 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-13, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a committed document that inventories the KDA/DSA draft-attention PRs named in the issue and maps which parts of the stack each covers, as a draft for the owner to use in the RFC.
-
-## opp-86-216 · A lightweight validator for harness leaderboard submission files.
-
-Harness leaderboard submissions are requested via a discussion thread, but there is no small local check that a submission's metadata and results file are complete before it is posted.
-
-- Status: Passed on since 2026-12-12 (served by opp-86-217: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 2e5cc187a434) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
-- Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
