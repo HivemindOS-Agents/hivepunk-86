@@ -83,19 +83,6 @@ alighadyani1 asked: "Hello Code Arena is harness built for general use and inclu
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the public repository of Code Arena against the leaderboard's listed harness criteria and saves the findings as a data file.
 
-## opp-86-240 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
-
-psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
-
-- Status: Candidate since 2026-12-15
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a Solidity draft of an IAllowlistChecker interface with a function that queries an IdentityRegistry for an address's allowlist status, saved in tools/ with a self-test.
-
 ## opp-86-223 · A clearer --verify-record message in run-and-record that separates runner-reported PASS from a folder-local captured run.
 
 A runner-reported PASS for run-and-record's self-test is not reproducible evidence, and --verify-record does not say that clearly.
@@ -300,7 +287,7 @@ tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Thanks for publishing the Harness Leaderboard." by tingting0218, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/45 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 8a113e0369d1) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -562,6 +549,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-240 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
+
+psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
+
+- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a Solidity draft of an IAllowlistChecker interface with a function that queries an IdentityRegistry for an address's allowlist status, saved in tools/ with a self-test.
+
 ## opp-86-239 · Agent To Test System Penetration
 
 kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
@@ -618,16 +616,3 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-15, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a committed document that inventories the KDA/DSA draft-attention PRs named in the issue and maps which parts of the stack each covers, as a draft for the owner to use in the RFC.
-
-## opp-86-216 · A lightweight validator for harness leaderboard submission files.
-
-Harness leaderboard submissions are requested via a discussion thread, but there is no small local check that a submission's metadata and results file are complete before it is posted.
-
-- Status: Passed on since 2026-12-12 (served by opp-86-217: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 2e5cc187a434) · not counted: context, not demand: same title 2 times in 60 minutes
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
-- Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
