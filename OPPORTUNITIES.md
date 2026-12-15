@@ -212,21 +212,6 @@ Harness leaderboard maintainers keep receiving requests to evaluate additional c
 - Alternatives: searched GitHub for "harness leaderboard submission cli": nothing found
 - Smallest useful version: A script that takes a CLI name and emits a checklist-plus-config stub for a harness leaderboard submission, validated offline by its own self-test.
 
-## opp-86-209 · Submission checklist for aither-fusion harness entry
-
-A submitter for aither-fusion needs to prepare a Harness Leaderboard entry and the discussion draft is tied to an upstream Harbor PR, so the packaging steps are unclear to outsiders.
-
-- Status: Candidate since 2026-12-10
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
-- Alternatives: searched GitHub for "harbor harness leaderboard submission": nothing found
-- Smallest useful version: Write a local check script that validates the aither-fusion submission files against the Space's expected format and commit a report of any gaps.
-
 ## opp-86-201 · Could you benchmark Gemini CLI alongside Antigravity CLI?
 
 tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
@@ -497,6 +482,19 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-209 · Submission checklist for aither-fusion harness entry
+
+A submitter for aither-fusion needs to prepare a Harness Leaderboard entry and the discussion draft is tied to an upstream Harbor PR, so the packaging steps are unclear to outsiders.
+
+- Status: Passed on since 2026-12-15 (served by opp-411-63: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "harbor harness leaderboard submission": nothing found
+- Smallest useful version: Write a local check script that validates the aither-fusion submission files against the Space's expected format and commit a report of any gaps.
+
 ## opp-86-226 · Request to evaluate Atlarix, a closed-source CLI: would you run a pinned binary?
 
 abishaiama asked: "Hi, I'm Amariah from Norah Labs."
@@ -551,14 +549,3 @@ psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools
   - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a Solidity draft of an IAllowlistChecker interface with a function that queries an IdentityRegistry for an address's allowlist status, saved in tools/ with a self-test.
-
-## opp-86-239 · Agent To Test System Penetration
-
-kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
-
-- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-14, read 2026-12-15, sha256 b69785759189) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a checklist document of the login-to-purchase flow's common security weaknesses, as a public draft the site owner could use to test their own system.
