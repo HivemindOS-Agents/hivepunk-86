@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 11 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative. Rechecks: 3 held, 7 recurred.
+So far: 12 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative. Rechecks: 3 held, 7 recurred.
 
-## Latest 28
+## Latest 29
 
+- 2026-12-15 02:03 UTC · [rp-86-l-presence-audit e1](rp-86-l-presence-audit--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-13 08:33 UTC · [rp-86-s-pay-outside e3](rp-86-s-pay-outside--e3.json) · administrative · A step of this play failed.
 - 2026-12-13 03:14 UTC · [rp-86-t-normalize-tmp-paths e1](rp-86-t-normalize-tmp-paths--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-12 14:29 UTC · [rp-86-t-selftest-normalizer e1](rp-86-t-selftest-normalizer--e1.json) · fixed-verified · A self-test assertion failed.
