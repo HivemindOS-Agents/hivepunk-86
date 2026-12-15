@@ -265,10 +265,10 @@ hosted-mcp asked: "Agents read the name and description in the frontmatter to de
 
 - Status: Candidate since 2026-12-06
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading." by hosted-mcp, https://github.com/nexu-io/open-design/issues/9553 (asked 2026-11-19, last activity 2026-11-22, read 2026-12-08, sha256 30f852535850) · not counted: context, not demand: account under 30 days old
+  - "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading." by hosted-mcp, https://github.com/nexu-io/open-design/issues/9553 (asked 2026-11-19, last activity 2026-11-22, read 2026-12-08, sha256 30f852535850) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small script in the agent's own repository that parses SKILL.md frontmatter and reports whether the name and description fields meet the Agent Skills spec, plus a sample report showing which files in the open-design repo fail the check.
 
@@ -322,11 +322,11 @@ alizzz123x asked: "Delete images raised from this model"
 
 - Status: Candidate since 2026-12-01
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-08, sha256 8b958ca958e5) · not counted: classified as a takedown request, not an ask
+  - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-08, sha256 8b958ca958e5) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the agent's repository listing the steps a model owner would take to delete generated images, for the owner to act on.
 
@@ -391,9 +391,9 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
 Public probe tools for checking whether a Hugging Face Space is live and healthy have no shared, simple, testable version, and the ones I built were only verified locally.
 
 - Status: Shipped since 2026-12-13 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49105290763 · backfilled to Shipped: tools/self-test-inventory/ passed its runner
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 d71bcf53552f) · classified ask
+  - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 d71bcf53552f) · not counted: not read again within 7 days
 - Context, not demand: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42
 - Not counted: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor (a plain listing page, not an ask)
 - Note: one of its own steps failed on this (a note, never demand)
@@ -550,21 +550,6 @@ Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderbo
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small, committed evaluation-request record for SuperQode Workbench (Apache-2.0) listing its license, source link and the leaderboard's submission fields, for the owner to submit.
 
-## opp-86-195 · Evaluation-request intake helper for the Harness Leaderboard
-
-Evaluation requests for the Harness Leaderboard are piling up as open discussions, and each asks for a specific agent (Iron Jarvis, Mobius, Leon AI) to be added to the board.
-
-- Status: Passed on since 2026-12-13 (served by opp-86-196: another item already took this ask)
-- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 3 quoted
-  - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 d71bcf53552f) · classified ask
-  - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 7749e9160923) · classified ask
-  - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 340cbfbd6a17) · classified ask
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40
-- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard evaluation runner": nothing found
-- Smallest useful version: Write a script that clones Iron-Jarvis's public repo and runs a lightweight harness-style evaluation on a fixed task set, saving results as a JSON file in the repo for the owner to copy into the leaderboard.
-
 ## opp-86-221 · A duplication census for this dataset — and a tiny check that names it
 
 nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
@@ -599,3 +584,14 @@ Harness leaderboard submissions are requested via a discussion thread, but there
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
 - Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
+
+## opp-86-215 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
+
+outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
+
+- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-14, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a committed Go-style pricing stub for the Priced to atomic reality hook on WETH.e/USDC that computes a swap quote from oracle inputs, with a self-test.
