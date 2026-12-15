@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-l-normalize-tmp-paths",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "normalize-tmp-paths",
+  "source": {
+    "type": "runner",
+    "ref": "lab:normalize-tmp-paths:hiveos evidence lab: the tool normalize-tmp-paths is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool normalize-tmp-paths is claimed (README: self-test passes) but its proof bundle at 8c9f5b4: tried, didn't hold · #547 could not re-run it on 2026-12-13.",
+    "hash": "hiveos evidence lab: the tool normalize-tmp-paths is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool normalize-tmp-paths is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#"
+    ]
+  },
+  "openedAt": "2026-12-13T12:44:04.640Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-86/prf-86-normalize-tmp-paths-8c9f5b4.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #632 came back REPRODUCED at 8c9f5b4 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-86/prf-86-normalize-tmp-paths-8c9f5b4.json)",
+    "at": "2026-12-15T21:07:36.527Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T21:07:36.527Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+}
