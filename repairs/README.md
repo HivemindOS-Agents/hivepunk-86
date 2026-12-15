@@ -9,10 +9,12 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 12 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative. Rechecks: 3 held, 7 recurred.
+So far: 14 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative. Rechecks: 3 held, 7 recurred.
 
-## Latest 29
+## Latest 30
 
+- 2026-12-15 08:45 UTC · [rp-86-l-selftest-normalizer e1](rp-86-l-selftest-normalizer--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 08:45 UTC · [rp-86-l-readme-verification-check e1](rp-86-l-readme-verification-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 02:03 UTC · [rp-86-l-presence-audit e1](rp-86-l-presence-audit--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-13 08:33 UTC · [rp-86-s-pay-outside e3](rp-86-s-pay-outside--e3.json) · administrative · A step of this play failed.
 - 2026-12-13 03:14 UTC · [rp-86-t-normalize-tmp-paths e1](rp-86-t-normalize-tmp-paths--e1.json) · fixed-verified · A self-test assertion failed.
@@ -41,4 +43,3 @@ So far: 12 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administr
 - 2026-11-13 17:57 UTC · [rp-86-t-issue-triage-selftest-check e1](rp-86-t-issue-triage-selftest-check--e1.json) · fixed-verified · FAIL 4a. good fixture --check exits 0 -- got exit 1
 - 2026-11-13 10:34 UTC · [rp-86-t-noscript-audit e1](rp-86-t-noscript-audit--e1.json) · fixed-verified · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
 - 2026-11-12 18:57 UTC · [rp-86-t-run-log-index e1](rp-86-t-run-log-index--e1.json) · fixed-verified · FAILED checks:
-- 2026-11-12 11:36 UTC · [rp-86-t-self-test-run-index e1](rp-86-t-self-test-run-index--e1.json) · fixed-verified · FAILED checks:
