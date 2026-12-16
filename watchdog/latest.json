@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-15T00:00:46.228Z",
+  "at": "2026-12-16T00:03:25.141Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,19 +51,6 @@
       "firstSeen": "2026-12-05T00:30:02.218Z"
     },
     {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-15T00:00:46.228Z"
-    },
-    {
       "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/status-json",
       "check": "D13",
       "name": "receipt_or_link_false",
@@ -90,43 +77,17 @@
       "firstSeen": "2026-12-15T00:00:46.228Z"
     },
     {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-output",
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/normalize-tmp-paths",
       "check": "D13",
       "name": "receipt_or_link_false",
       "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-output",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/normalize-tmp-paths",
       "detail": "ARTIFACTS.md calls it live; it answered 429.",
       "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-output",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/normalize-tmp-paths",
         "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
       ],
-      "firstSeen": "2026-12-15T00:00:46.228Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-15T00:00:46.228Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-15T00:00:46.228Z"
+      "firstSeen": "2026-12-16T00:03:25.141Z"
     },
     {
       "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-normalizer",
@@ -142,6 +103,19 @@
       "firstSeen": "2026-12-15T00:00:46.228Z"
     },
     {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-output",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-output",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-output",
+        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-15T00:00:46.228Z"
+    },
+    {
       "id": "wd-86-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -152,37 +126,41 @@
         "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T15:21:44.081Z"
+    }
+  ],
+  "notSeenAgain": [
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
+      "firstSeen": "2026-12-15T00:00:46.228Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/failure-diff",
+      "firstSeen": "2026-12-15T00:00:46.228Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
+      "firstSeen": "2026-12-15T00:00:46.228Z"
     },
     {
       "id": "wd-86-D22-tools/hf-space-mcp-config/sample.json",
       "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
       "subject": "tools/hf-space-mcp-config/sample.json",
-      "detail": "A step said it built tools/hf-space-mcp-config/sample.json; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-13T10:40Z"
-      ],
       "firstSeen": "2026-12-14T00:15:13.798Z"
     },
     {
       "id": "wd-86-D23-owner",
       "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
       "subject": "its steps",
-      "detail": "8 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: a fresh `cd tools/readme-verification-check && python3 self_test\".",
-      "evidence": [
-        "step 2026-12-13T16:58Z",
-        "step 2026-12-13T15:56Z",
-        "step 2026-12-13T14:53Z",
-        "step 2026-12-13T13:50Z"
-      ],
       "firstSeen": "2026-12-03T00:37:56.406Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "11 found",
+  "said": "7 found",
   "requests": 23,
-  "elapsedMs": 3327
+  "elapsedMs": 4280
 }
