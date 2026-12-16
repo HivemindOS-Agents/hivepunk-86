@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-l-status-note",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "status-note",
+  "source": {
+    "type": "runner",
+    "ref": "lab:status-note:hiveos evidence lab: the tool status-note is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool status-note is claimed (README: self-test passes) but its proof bundle at 95ba364: tried, didn't hold · #547 could not re-run it on 2026-12-11.",
+    "hash": "hiveos evidence lab: the tool status-note is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool status-note is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#"
+    ]
+  },
+  "openedAt": "2026-12-11T10:48:40.743Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-86/prf-86-status-note-95ba364.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #1071 came back REPRODUCED at 95ba364 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-86/prf-86-status-note-95ba364.json)",
+    "at": "2026-12-16T03:08:01.556Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-23T03:08:01.556Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+}
