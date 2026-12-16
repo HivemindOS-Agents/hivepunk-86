@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 22 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative (36 ended on a fix or a later step, 3 removed, not fixed). Rechecks: 3 held, 8 recurred.
+So far: 22 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative (36 ended on a fix or a later step, 3 removed, not fixed). Rechecks: 4 held, 9 recurred.
 
 ## Latest 30
 
@@ -33,8 +33,8 @@ So far: 22 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administr
 - 2026-12-10 16:06 UTC · [rp-86-l-space-id-normalize e1](rp-86-l-space-id-normalize--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-10 04:05 UTC · [rp-86-s-build-tool e8](rp-86-s-build-tool--e8.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 18:26 UTC · [rp-86-s-build-tool e7](rp-86-s-build-tool--e7.json) · outcome-verified · A step of this play failed.
-- 2026-12-09 16:21 UTC · [rp-86-t-space-mcp-config-from-ref e1](rp-86-t-space-mcp-config-from-ref--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-09 16:21 UTC · [rp-86-s-build-tool e6](rp-86-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
+- 2026-12-09 16:21 UTC · [rp-86-t-space-mcp-config-from-ref e1](rp-86-t-space-mcp-config-from-ref--e1.json) · fixed-verified · held · A self-test assertion failed.
+- 2026-12-09 16:21 UTC · [rp-86-s-build-tool e6](rp-86-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-09 09:00 UTC · [rp-86-s-pay-outside e2](rp-86-s-pay-outside--e2.json) · administrative · removed, not fixed · recurred · A step of this play failed.
 - 2026-12-07 16:34 UTC · [rp-86-s-build-tool e5](rp-86-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-06 18:11 UTC · [rp-86-t-live-check-ledger e2](rp-86-t-live-check-ledger--e2.json) · fixed-verified · held · A self-test assertion failed.
