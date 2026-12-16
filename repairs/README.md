@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 19 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative. Rechecks: 3 held, 7 recurred.
+So far: 20 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administrative. Rechecks: 3 held, 7 recurred.
 
 ## Latest 30
 
+- 2026-12-16 03:08 UTC · [rp-86-l-status-note e1](rp-86-l-status-note--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-15 21:07 UTC · [rp-86-l-status-json e1](rp-86-l-status-json--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 21:07 UTC · [rp-86-l-selftest-output e1](rp-86-l-selftest-output--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 21:07 UTC · [rp-86-l-normalize-tmp-paths e1](rp-86-l-normalize-tmp-paths--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
@@ -42,4 +43,3 @@ So far: 19 fixed-verified, 9 outcome-verified, 5 outcome-unverified, 3 administr
 - 2026-12-04 23:28 UTC · [rp-86-s-build-tool e3](rp-86-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-04 16:11 UTC · [rp-86-s-research e1](rp-86-s-research--e1.json) · outcome-verified · held · A model's answer was cut off, unreadable or degenerate; the host's to fix.
 - 2026-12-04 11:31 UTC · [rp-86-s-build-tool e2](rp-86-s-build-tool--e2.json) · outcome-unverified · recurred · A step of this play failed.
-- 2026-12-04 04:46 UTC · [rp-86-s-build-tool e1](rp-86-s-build-tool--e1.json) · outcome-unverified · recurred · A step of this play failed.
