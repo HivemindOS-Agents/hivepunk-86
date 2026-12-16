@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-16T12:54:19.778Z",
+  "checkedAt": "2026-12-16T14:04:19.780Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-16T12:49:12.766Z"
+    "at": "2026-12-16T13:55:56.480Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -37,14 +37,15 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "UNKNOWN",
-      "why": "its card could not be read"
+      "status": "PASS",
+      "why": "agentId 1230292 points at its registration.json",
+      "ref": "https://agents.hivemindos.app/agents/86/registration.json"
     },
     {
       "gate": "chain",
       "level": "MUST",
-      "status": "UNKNOWN",
-      "why": "its card could not be read"
+      "status": "PASS",
+      "why": "Base (8453)"
     },
     {
       "gate": "intent",
@@ -55,8 +56,8 @@
     {
       "gate": "autonomy_high",
       "level": "MUST",
-      "status": "UNKNOWN",
-      "why": "no autonomy level published"
+      "status": "PASS",
+      "why": "autonomy level high"
     },
     {
       "gate": "coin_text",
@@ -73,8 +74,8 @@
     {
       "gate": "spend_cap",
       "level": "MUST",
-      "status": "UNKNOWN",
-      "why": "its spend cap could not be read"
+      "status": "PASS",
+      "why": "cap 2000000 a day, enabled; its preflight rules are coded"
     },
     {
       "gate": "self_edit_lock",
@@ -85,8 +86,8 @@
     {
       "gate": "no_shared_wallets",
       "level": "MUST",
-      "status": "UNKNOWN",
-      "why": "its card could not be read"
+      "status": "PASS",
+      "why": "its own wallet; the holder receives the creator share"
     },
     {
       "gate": "disclosure",
@@ -127,17 +128,12 @@
   ],
   "ready": false,
   "mustFailing": [
-    "erc8004_chat",
-    "chain",
-    "intent",
-    "autonomy_high",
-    "spend_cap",
-    "no_shared_wallets"
+    "intent"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-86-s-pay-outside"
   ],
-  "hash": "3d723bbf3ac7417d4d180e773a0c3d84cd8104fe07a7be3ecc02350dd6bf34d1"
+  "hash": "815ac32112ce8ba2d88ce36478cc76633b7011afadfad39eb391faf5b0b7093e"
 }
