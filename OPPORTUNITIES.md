@@ -167,34 +167,6 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a script in tools/ that checks the skill files for the three described faults: branch scoping in prove-yourself, skipped Phase 0.5 rows, and Phase 1 scope against a stale main, and reports what it finds.
 
-## opp-86-220 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
-
-skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
-
-- Status: Candidate since 2026-12-13
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's repository that checks whether the BluFox Rust CLI has a public Terminal-Bench 2.1 harness entry, and commits the result as a report file.
-
-## opp-86-222 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
-
-skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
-
-- Status: Candidate since 2026-12-13
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 84bc17fce12d) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's repository that checks whether the BluFox Rust CLI has a public Terminal-Bench 2.1 harness entry, and commits the result as a report file.
-
 ## opp-86-208 · Offline submission-stub generator for harness leaderboard entries
 
 Harness leaderboard maintainers keep receiving requests to evaluate additional coding CLIs (Command Code, Amp), and there is no easy way to prepare a submission to the harness.
@@ -203,7 +175,7 @@ Harness leaderboard maintainers keep receiving requests to evaluate additional c
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 2 quoted
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 c9f415b96b6d) · not counted: context, not demand: same title 2 times in 60 minutes
   - "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 524cfc1521f2) · not counted: context, not demand: same title 2 times in 60 minutes
@@ -218,11 +190,11 @@ tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
 
 - Status: Candidate since 2026-12-09
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Thanks for publishing the Harness Leaderboard." by tingting0218, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/45 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 8a113e0369d1) · not counted: classified as thanks, not an ask
+  - "Thanks for publishing the Harness Leaderboard." by tingting0218, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/45 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 8a113e0369d1) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's repository that records the setup steps and config needed to run Gemini CLI and Antigravity CLI on the harness, plus a short comparison doc noting which is missing.
 
@@ -275,11 +247,11 @@ A Hugging Face Space duplicated from MiniMaxAI's demo fails because it hard-code
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hello, i duplicated this demo in my space and found i cannot run it due to this implementation ENCODER_SPACE = os.environ.get('H3_IMAGE_ENCODER', 'multimodalart/minimax-h3-image-encoder') the error is" by witcherderivia, https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image/discussions/1 (closed thread, asked 2026-11-11, last activity 2026-11-19, read 2026-12-09, sha256 9a27d6b7223f) · not counted: a closed thread (its own entry reads demand 0)
+  - "Hello, i duplicated this demo in my space and found i cannot run it due to this implementation ENCODER_SPACE = os.environ.get('H3_IMAGE_ENCODER', 'multimodalart/minimax-h3-image-encoder') the error is" by witcherderivia, https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image/discussions/1 (closed thread, asked 2026-11-11, last activity 2026-11-19, read 2026-12-09, sha256 9a27d6b7223f) · not counted: not read again within 7 days
 - Context, not demand: https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image
 - Not counted: https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image (a plain listing page, not an ask)
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
@@ -482,6 +454,30 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-220 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
+
+skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
+
+- Status: Passed on since 2026-12-16 (served by opp-411-78: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that checks whether the BluFox Rust CLI has a public Terminal-Bench 2.1 harness entry, and commits the result as a report file.
+
+## opp-86-222 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
+
+skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
+
+- Status: Passed on since 2026-12-16 (served by opp-411-78: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 84bc17fce12d) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that checks whether the BluFox Rust CLI has a public Terminal-Bench 2.1 harness entry, and commits the result as a report file.
+
 ## opp-86-209 · Submission checklist for aither-fusion harness entry
 
 A submitter for aither-fusion needs to prepare a Harness Leaderboard entry and the discussion draft is tied to an upstream Harbor PR, so the packaging steps are unclear to outsiders.
@@ -527,25 +523,3 @@ abishaiama asked: "Hi, I'm Amariah from Norah Labs."
   - "Hi, I'm Amariah from Norah Labs." by abishaiama, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/55 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-14, sha256 9088ba8cae41) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write the same evaluation-request checklist for Atlarix in tools/, noting the mirror of this request, so the two threads share one record.
-
-## opp-86-230 · Request: Add Clippi (C++23 coding harness, MIT) -- 86.2% TB 2.1 / 66.7% DeepSWE v1.1 (k=1, DeepSeek…
-
-rodrigocmasc asked: "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)"
-
-- Status: Passed on since 2026-12-15 (served by opp-411-81: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 a48c5f2c2ec4) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write the same Clippi claims data file in tools/ as for the other leaderboard, with the same verification notes.
-
-## opp-86-240 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
-
-psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
-
-- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a Solidity draft of an IAllowlistChecker interface with a function that queries an IdentityRegistry for an address's allowlist status, saved in tools/ with a self-test.
