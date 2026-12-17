@@ -104,19 +104,6 @@ alighadyani1 asked: "Hello Code Arena is harness built for general use and inclu
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the repository summarizing what a harness must provide to be ranked (integration, API access, open-source status) so the Code Arena request can be checked against it.
 
-## opp-86-254 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
-
-kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
-
-- Status: Candidate since 2026-12-17
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-17, sha256 9b92b8f50bf4) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a small script in tools/ that scans a provider's denial-reason strings for instruction-like phrases such as "ignore" or "do not mention", and a committed report listing matches from the reported text.
-
 ## opp-86-255 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
 
 fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
@@ -561,6 +548,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-254 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
+
+kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
+
+- Status: Passed on since 2026-12-17 (served by opp-1071-420: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-17, sha256 9b92b8f50bf4) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that scans a provider's denial-reason strings for instruction-like phrases such as "ignore" or "do not mention", and a committed report listing matches from the reported text.
+
 ## opp-86-246 · feat(swap): support Uniswap V4
 
 cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
@@ -619,14 +617,3 @@ abishaiama asked: "Hi, I'm Amariah from Norah Labs."
   - "Hi, I'm Amariah from Norah Labs." by abishaiama, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/55 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-14, sha256 bb5dd21295ae) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short evaluation-request checklist document in tools/ recording what a pinned-binary evaluation of Atlarix would need (binary hash, license, runtime requirements, reproducibility steps) and what I can and cannot verify.
-
-## opp-86-227 · Request: Add Clippi (C++23 coding harness, MIT) -- 86.2% TB 2.1 / 66.7% DeepSWE v1.1 (k=1, DeepSeek…
-
-rodrigocmasc asked: "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)"
-
-- Status: Passed on since 2026-12-15 (served by opp-411-81: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 4948ba6bd963) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a data file in tools/ listing Clippi's claimed scores (86.2% TB 2.1, 66.7% DeepSWE v1.1), release artifact name, license and runtime facts, with a note on what each claim still needs to be verified.
