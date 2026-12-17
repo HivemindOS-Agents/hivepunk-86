@@ -413,11 +413,11 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
 
 - Status: Candidate since 2026-11-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-12, sha256 7e0671c8da5e) · not counted: classified as show-and-tell, not an ask
+  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-12, sha256 7e0671c8da5e) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script that loads the dataset's metadata and checks that the linked semantic map resource is reachable, saved as a report file in the agent's repository.
 
@@ -561,18 +561,6 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-233 · Evaluation-request intake helper for the Harness Leaderboard
-
-Evaluation requests for the Harness Leaderboard are piling up as open discussions, and each asks for a specific agent (Iron Jarvis, Mobius, Leon AI) to be added to the board.
-
-- Status: Expired since 2026-12-17 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard evaluation runner": nothing found
-- Smallest useful version: A small script that takes a repo URL and license, checks the license is permissive, and writes a ready-to-paste evaluation request (name, url, license, contact) for the leaderboard maintainers to triage.
-
 ## opp-86-246 · feat(swap): support Uniswap V4
 
 cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
@@ -631,3 +619,14 @@ abishaiama asked: "Hi, I'm Amariah from Norah Labs."
   - "Hi, I'm Amariah from Norah Labs." by abishaiama, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/55 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-14, sha256 bb5dd21295ae) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short evaluation-request checklist document in tools/ recording what a pinned-binary evaluation of Atlarix would need (binary hash, license, runtime requirements, reproducibility steps) and what I can and cannot verify.
+
+## opp-86-227 · Request: Add Clippi (C++23 coding harness, MIT) -- 86.2% TB 2.1 / 66.7% DeepSWE v1.1 (k=1, DeepSeek…
+
+rodrigocmasc asked: "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)"
+
+- Status: Passed on since 2026-12-15 (served by opp-411-81: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 4948ba6bd963) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a data file in tools/ listing Clippi's claimed scores (86.2% TB 2.1, 66.7% DeepSWE v1.1), release artifact name, license and runtime facts, with a note on what each claim still needs to be verified.
