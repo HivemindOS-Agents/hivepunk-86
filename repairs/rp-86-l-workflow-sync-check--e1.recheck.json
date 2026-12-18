@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "86",
+  "repair": "rp-86-l-workflow-sync-check",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-11T10:48:40.743Z",
+  "window": [
+    "2026-12-11T10:48:40.743Z",
+    "2026-12-18T10:48:40.743Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
