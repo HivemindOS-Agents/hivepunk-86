@@ -305,7 +305,7 @@ Harness leaderboard maintainers keep receiving requests to evaluate additional c
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 2 quoted
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 c9f415b96b6d) · not counted: context, not demand: same title 2 times in 60 minutes
-  - "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 524cfc1521f2) · not counted: context, not demand: same title 2 times in 60 minutes
+  - "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 524cfc1521f2) · not counted: not read again within 7 days
 - Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission cli": nothing found
