@@ -2,9 +2,10 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-18T00:06:22.641Z",
+  "at": "2026-12-19T00:26:54.579Z",
   "version": "watchdog-v1",
-  "mode": "report",
+  "mode": "dispatch",
+  "linksUnchecked": [],
   "checked": [
     "D0",
     "D4",
@@ -24,7 +25,10 @@
     "D28",
     "D29",
     "D19",
-    "D5"
+    "D5",
+    "D30",
+    "D31",
+    "D32"
   ],
   "notChecked": [],
   "notBuilt": [
@@ -51,32 +55,6 @@
       "firstSeen": "2026-12-05T00:30:02.218Z"
     },
     {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-18T00:06:22.641Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-18T00:06:22.641Z"
-    },
-    {
       "id": "wd-86-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -89,8 +67,21 @@
       "firstSeen": "2026-11-17T15:21:44.081Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "4 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
+      "firstSeen": "2026-12-18T00:06:22.641Z"
+    },
+    {
+      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
+      "firstSeen": "2026-12-18T00:06:22.641Z"
+    }
+  ],
+  "said": "2 found",
   "requests": 23,
-  "elapsedMs": 3332
+  "elapsedMs": 3213
 }
