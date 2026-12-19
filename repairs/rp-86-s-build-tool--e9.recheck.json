@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "86",
+  "repair": "rp-86-s-build-tool",
+  "episode": 9,
+  "receiptCloseAt": "2026-12-12T01:25:02.226Z",
+  "window": [
+    "2026-12-12T01:25:02.226Z",
+    "2026-12-19T01:25:02.226Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
