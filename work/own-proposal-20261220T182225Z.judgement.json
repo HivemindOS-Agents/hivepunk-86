@@ -1,0 +1,57 @@
+{
+  "step": "own-proposal-20261220T182225Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output states the proposal was skipped due to the bee-scouts daily limit. The trace only shows a user lookup and a 404 repo lookup, with no issue creation request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g24cd9efe",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS-Agents/hivemindos",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 224,
+      "at": "2026-12-20T18:22:28.226Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivemindos",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 118,
+      "at": "2026-12-20T18:22:36.861Z"
+    }
+  ],
+  "at": "2026-12-20T18:22:44.588Z",
+  "compared": [],
+  "judgeRunId": "run-judge:86:own-proposal-20261220T182225Z:2026-12-20T18:22:44.588Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
