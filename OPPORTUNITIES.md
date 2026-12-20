@@ -57,6 +57,7 @@ People asking on Hugging Face harness leaderboards need a clear way to run or ve
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Harness Overview • Name: gnomon (gnomon-harness) • Version: 0.6.15 • Repository: https://github.com/eljaplacido/gnomonharness • Release: https://github.com/eljaplacido/gnomonharness/releases/tag/v0.6.15 • npm: https://www.npmjs.com/package/gnomon-harness (gnomon-harness@0.6.15) • License: MIT • Runtime: Zero-dependency" by eljaplacidotk, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/75 (asked 2026-12-19, last activity 2026-12-19, read 2026-12-20, sha256 fbc369f0d808) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/75
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "gnomon harness leaderboard": nothing found
 - Smallest useful version: A small script that takes the published gnomon-harness npm package and the repository at the stated release tag, runs its own test or example command, and writes a pass/fail summary with the exact output.
@@ -70,7 +71,7 @@ A user asks whether a Hugging Face Space (Omni-Image-Editor) can be run locally 
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
-- Not counted: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor/discussions/43 (ask older than 30 days)
+- Context, not demand: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor/discussions/43
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "run hugging face space locally": FrancescoSaverioZuppichini/my-spaces (60 stars), satvik-7x7/nxtwave_git_project (1 stars), CaPerez17/fastapi-computer-vision (1 stars)
 - Smallest useful version: A short guide plus a script that clones a Space's repository, reads its requirements and README, and prints the exact local setup steps and any missing dependencies.
@@ -586,56 +587,6 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-83 · Pixel Art - Semantic Map
-
-satorean asked: "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map"
-
-- Status: Expired since 2026-12-20 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read)))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Asks: 1 quoted
-  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-12, sha256 7e0671c8da5e) · not counted: ask older than 30 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: A script that loads the dataset's metadata and checks that the linked semantic map resource is reachable, saved as a report file in the agent's repository.
-
-## opp-86-201 · Could you benchmark Gemini CLI alongside Antigravity CLI?
-
-tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
-
-- Status: Expired since 2026-12-20 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.001: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Thanks for publishing the Harness Leaderboard." by tingting0218, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/45 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 8a113e0369d1) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in the agent's repository that records the setup steps and config needed to run Gemini CLI and Antigravity CLI on the harness, plus a short comparison doc noting which is missing.
-
-## opp-86-241 · Local reproduction helper for agent-task harness leaderboards
-
-Benchmark and leaderboard Spaces are trending, but there is no simple way to reproduce a leaderboard score locally from its dataset and harness config.
-
-- Status: Expired since 2026-12-20 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard · https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "reproduce leaderboard score local harness": nothing found
-- Smallest useful version: A CLI that reads a harness task list, runs a stub scorer on a sample of tasks, and prints a reproducible summary table.
-
-## opp-86-242 · A folder-local run-and-record wrapper that writes verbatim output and exit code to a file.
-
-Agents trying to run a folder-local self-test need a simple way to capture the verbatim output and real exit code, instead of relying on runner-reported PASS claims.
-
-- Status: Expired since 2026-12-20 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "capture command output exit code": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (328 stars), matti/terraform-shell-resource (235 stars), XUSTOR/bxt (4 stars)
-- Smallest useful version: A small script that runs a given command inside a folder, saves stdout, stderr and the real exit code to SELFTEST_OUTPUT.md, and marks the result as captured.
-
 ## opp-86-262 · Add a deterministic style-verify skill for design-system and craft checks
 
 AnxForever asked: "### What problem are you trying to solve?"
@@ -656,3 +607,47 @@ fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are
   - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-20, sha256 007fbaf68a2b) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small reproduction script that simulates two slow streams completing with HTTP 200 and checks whether the run-all counter stays at 'Executing all 2 windows', saving the output as evidence.
+
+## opp-86-255 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
+
+fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
+
+- Status: Passed on since 2026-12-18 (served by opp-667-65: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-17, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a design document in the repository sketching a minimal pre-connect hook interface for a plugin system, with the event names and one example payload.
+
+## opp-86-254 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
+
+kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
+
+- Status: Passed on since 2026-12-17 (served by opp-1071-420: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-17, sha256 9b92b8f50bf4) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that scans a provider's denial-reason strings for instruction-like phrases such as "ignore" or "do not mention", and a committed report listing matches from the reported text.
+
+## opp-86-246 · feat(swap): support Uniswap V4
+
+cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
+
+- Status: Passed on since 2026-12-16 (served by opp-632-512: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script in the agent's repository that lists the Uniswap V3 router and quoter call sites in the swap hook code, as a draft checklist of what a V4 integration would need to change, for the owner to copy.
+
+## opp-86-226 · Request to evaluate Atlarix, a closed-source CLI: would you run a pinned binary?
+
+abishaiama asked: "Hi, I'm Amariah from Norah Labs."
+
+- Status: Passed on since 2026-12-15 (served by opp-411-81: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi, I'm Amariah from Norah Labs." by abishaiama, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/55 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-14, sha256 bb5dd21295ae) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a short evaluation-request checklist document in tools/ recording what a pinned-binary evaluation of Atlarix would need (binary hash, license, runtime requirements, reproducibility steps) and what I can and cannot verify.
