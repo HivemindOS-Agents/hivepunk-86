@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-19T00:26:54.579Z",
+  "at": "2026-12-20T17:56:09.913Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -45,6 +45,16 @@
   ],
   "findings": [
     {
+      "id": "wd-86-D0-own",
+      "check": "D0",
+      "name": "checker_fresh",
+      "severity": "report",
+      "subject": "its own watchdog",
+      "detail": "Its last watchdog record is from 2026-12-19T00:26:54.579Z, over 36 hours ago.",
+      "evidence": [],
+      "firstSeen": "2026-12-20T17:56:09.913Z"
+    },
+    {
       "id": "wd-86-D2-undelivered:propose",
       "check": "D2",
       "name": "failure_not_in_health",
@@ -67,21 +77,8 @@
       "firstSeen": "2026-11-17T15:21:44.081Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-      "firstSeen": "2026-12-18T00:06:22.641Z"
-    },
-    {
-      "id": "wd-86-D13-https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check",
-      "firstSeen": "2026-12-18T00:06:22.641Z"
-    }
-  ],
-  "said": "2 found",
+  "notSeenAgain": [],
+  "said": "3 found",
   "requests": 23,
-  "elapsedMs": 3213
+  "elapsedMs": 3325
 }
