@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "86",
+  "repair": "rp-86-t-selftest-output",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-12T10:29:32.000Z",
+  "window": [
+    "2026-12-12T10:29:32.000Z",
+    "2026-12-19T10:29:32.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
