@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261220T184928Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "No GitHub issue was created. The output reports the proposal was skipped because bee-scouts already had three new issues today, and the trace shows only user and repo lookups.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 201,
+      "at": "2026-12-20T18:49:30.957Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/Terfyn/terfyn",
+      "status": 200,
+      "error": null,
+      "ms": 329,
+      "at": "2026-12-20T18:49:37.527Z"
+    }
+  ],
+  "at": "2026-12-20T18:49:42.121Z",
+  "compared": [],
+  "judgeRunId": "run-judge:86:own-proposal-20261220T184928Z:2026-12-20T18:49:42.121Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
