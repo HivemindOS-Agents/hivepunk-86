@@ -5,6 +5,11 @@ Each non-blank line of each input file must be one strict JSON value.
 NaN, Infinity and -Infinity are rejected (they are not strict JSON).
 Blank lines (empty or whitespace-only) are invalid unless --allow-blank.
 
+Lines are separated by "\n" only (a trailing "\r" is stripped, so CRLF
+files work). One terminating newline at the end of the input does not
+create an extra empty line; genuine blank lines anywhere, including at
+the end, are counted.
+
 Usage: python3 jsonl_check.py [--json] [--allow-blank] FILE [FILE ...]
 
 Exit codes:
@@ -22,6 +27,20 @@ import sys
 
 def _reject_constant(name):
     raise ValueError("invalid JSON constant: " + name)
+
+
+def split_lines(text):
+    """Split text into lines on "\\n" only.
+
+    Exactly one terminating newline is not an extra line: the empty
+    segment after the final "\\n" is dropped. An empty text has no lines.
+    A trailing "\\r" on a line (CRLF) is removed. Other Unicode line
+    separators (U+2028, \\x0b, \\x0c, ...) do not split lines.
+    """
+    parts = text.split("\n")
+    if parts and parts[-1] == "":
+        parts.pop()
+    return [p[:-1] if p.endswith("\r") else p for p in parts]
 
 
 def validate_line(line, allow_blank=False):
@@ -42,14 +61,12 @@ def validate_text(text, allow_blank=False):
 
     results: list of {line, ok, blank, error} with 1-based line numbers.
     An empty document has zero lines and is valid.
-    A trailing newline does not create an extra blank line (splitlines).
+    One terminating newline does not create an extra empty line.
     """
     results = []
-    for number, line in enumerate(text.splitlines(), start=1):
+    for number, line in enumerate(split_lines(text), start=1):
         verdict = validate_line(line, allow_blank=allow_blank)
-        verdict = dict(verdict)
-        verdict = {"line": number, **verdict}
-        results.append(verdict)
+        results.append({"line": number, **verdict})
     summary = {
         "lines": len(results),
         "valid": sum(1 for r in results if r["ok"] and not r["blank"]),
@@ -62,7 +79,7 @@ def validate_text(text, allow_blank=False):
 
 def validate_file(path, allow_blank=False):
     """Read path as UTF-8 and validate it. Raises OSError/UnicodeDecodeError."""
-    with open(path, "r", encoding="utf-8") as handle:
+    with open(path, "r", encoding="utf-8", newline="") as handle:
         text = handle.read()
     results, summary = validate_text(text, allow_blank=allow_blank)
     entry = {"file": path, **summary, "lines_detail": results}
