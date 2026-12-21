@@ -10,7 +10,7 @@ Where each of these 1 went, one place each: repair 1. `repair` is in its health 
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/jsonl-check · Reason: FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False} · 2026-12-21 05:41 UTC
+- Failed: self-test of tools/jsonl-check · Reason: FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False} · 2026-12-21 06:16 UTC
 
 ## Gotchas (what sites did)
 
