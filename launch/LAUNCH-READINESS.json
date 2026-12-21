@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-21T10:24:19.742Z",
+  "checkedAt": "2026-12-21T18:34:19.853Z",
   "health": {
-    "status": "repairing",
-    "at": "2026-12-21T10:14:19.200Z"
+    "status": "ok",
+    "at": "2026-12-21T18:30:55.574Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,7 +20,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 7 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (6 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -110,8 +110,8 @@
     {
       "gate": "repeat_episodes",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "no unverified repeat"
+      "status": "FAIL",
+      "why": "3 or more episodes in 14 days without a verified close: rp-86-s-pay-outside"
     },
     {
       "gate": "proofs",
@@ -132,7 +132,8 @@
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-86-s-pay-outside"
   ],
-  "hash": "1bcec16e37271e01307427558fbecabf526a3163378a1c1f60f2b162cd6981b0"
+  "hash": "0d23be7b6a547d34f71d5c9808c8f573946913dc4b403015463947cf240e1bad"
 }
