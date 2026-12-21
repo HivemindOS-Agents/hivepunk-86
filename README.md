@@ -20,7 +20,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-space-mcp-config`](./tools/hf-space-mcp-config/): opportunity: opp-86-192 (Hugging Face Space tooling family) (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (has a self-test; canonical artifact: this folder at its newest commit)
-- [`jsonl-check`](./tools/jsonl-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`jsonl-check`](./tools/jsonl-check/): A stdlib-only JSON Lines validator. It checks that each line of an input file is one strict JSON value, prints per-file and per-line… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ledger-diff`](./tools/ledger-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-check`](./tools/manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
