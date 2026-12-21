@@ -37,16 +37,22 @@ results, summary = jsonl_check.validate_text('{"a": 1}\n', allow_blank=False)
 entry = jsonl_check.validate_file("data.jsonl")
 ~~~
 
-## Trailing-newline fix and an open conflict in self_test.py
+## Re-trace: `lib trailing newline no extra line` vs `cli blank exit1 default`
 
-This step changed `jsonl_check.py` only. Line splitting now goes through `split_lines()`: split on `\n`, drop exactly one empty segment after a final newline, strip one trailing `\r`. For the input `'{"a": 1}\nnot json\n'` the intended result is lines=2, valid=1, blank=0, invalid=1, ok=False (by reading the code; not run).
+Exact trace against the current `split_lines` in `jsonl_check.py` (by reading the code; not run in this step):
 
-The check that failed on the runner, `lib trailing newline no extra line`, feeds `'{"a": 1}\n\n'` (a valid line plus a genuine blank line) and expects lines=1, ok=True. That conflicts with:
+1. The failing check feeds `validate_text('{"a": 1}\n\n')` and expects `lines==1 and ok is True`.
+2. `split_lines` does `text.split("\n")` -> `["{"a": 1}", "", ""]`, then pops exactly one final empty segment -> `["{"a": 1}", ""]`. One trailing `\r` strip does nothing here.
+3. So there are 2 lines: line 1 valid JSON, line 2 genuinely blank. `validate_line("")` returns blank/invalid by default, giving `lines=2, valid=1, blank=1, invalid=1, ok=False`. This matches the runner output exactly: `{'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False}`.
+4. The input is therefore not "one valid line plus a terminating newline"; it is one valid line, one genuine blank line, plus a terminating newline. There is no phantom line in the current implementation.
+5. The intended input described earlier, `'{"a": 1}\nnot json\n'`, traces to `["{"a": 1}", "not json"]` -> `lines=2, valid=1, blank=0, invalid=1, ok=False`, as intended. The old `splitlines()` also gave that, so no bug there either.
 
-- this step's rule that genuine blank lines stay counted, and
-- the check `cli blank exit1 default`, which runs the CLI on a file with the same bytes and requires exit 1.
+Contradiction with the neighbouring check:
 
-Both cannot hold with consistent library and CLI behaviour, and self_test.py was not to be edited. So that check is expected to keep failing as written. Suggested owner fix: change that check's input to `'{"a": 1}\nnot json\n'` expecting lines=2, valid=1, blank=0, invalid=1, ok=False, or drop the CLI blank requirement.
+- `cli blank exit1 default` writes a file with the identical bytes `'{"a": 1}\n\n'` and requires CLI exit 1.
+- If trailing blank lines were ignored to make the library check pass (lines=1, ok=True), the same bytes via `validate_file` would be valid and the CLI would return 0, breaking that check.
+- Passing both would require `validate_text` and `validate_file`/CLI to disagree on identical bytes, which would be gaming the test rather than fixing a bug.
+- Conclusion: no genuine implementation bug was found; no implementation change was made in this step, and self_test.py/fixtures were not touched. Suggested owner fix: change the library check input to `'{"a": 1}\nnot json\n'` expecting lines=2, valid=1, blank=0, invalid=1, ok=False, or drop the CLI blank requirement.
 
 ## Untested areas
 
@@ -55,7 +61,7 @@ Both cannot hold with consistent library and CLI behaviour, and self_test.py was
 - Duplicate keys inside a JSON object (accepted, last value wins, as in stdlib `json`).
 - Very deeply nested JSON hitting Python recursion limits.
 - Extremely large integers/floats beyond stdlib `json` defaults.
-- The `split_lines()` change itself: not run in this step.
+- The re-trace above: by reading code only, not run in this step.
 
 ## Verification
 
@@ -67,4 +73,4 @@ cd tools/jsonl-check && python3 self_test.py
 
 ## Recorded run
 
-No run has been recorded for these exact bytes; this writing step could not execute the self-test, so no stdout, exit code or pass is claimed. The previous runner result (older bytes, 2026-12-21 05:41 UTC) ended with `32/33 checks passed` and one line starting `FAIL lib trailing newline no extra line`. The owner still needs to run the verification command above and record its exact stdout and exit code.
+No run has been recorded for these exact bytes in this step; this writing step could not execute the self-test, so no stdout, exit code or pass is claimed. The last runner result supplied for these bytes (2026-12-21 06:16 UTC) ended with `32/33 checks passed` and one line starting `FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False}`. The owner still needs to run the verification command above and record its exact stdout and exit code.
