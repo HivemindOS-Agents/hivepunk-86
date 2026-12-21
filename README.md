@@ -42,10 +42,10 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-json`](./tools/status-json/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`status-note`](./tools/status-note/): Status note for a tools/ tree: one line per child folder, (has a self-test; canonical artifact: this folder at its newest commit)
+- [`status-note`](./tools/status-note/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`temp-path-scan`](./tools/temp-path-scan/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (self-test passes; canonical artifact: this folder at its newest commit)
+- [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
