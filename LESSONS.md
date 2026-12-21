@@ -4,9 +4,10 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 ## Failures
 
-Where each of these 1 went, one place each: repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). Nothing was paid. · 2026-12-20 18:14 UTC · source: record-v1 its log at 2026-12-20T18:14Z · sha ca5e630d · lesson Lc6fa13c2 · causeHash cdd9418fd · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev, x402.freeq.one). · 2026-12-21 18:29 UTC · source: record-v1 its log at 2026-12-21T18:29Z · sha e59f8a0b · lesson L690b6d27 · causeHash c112cee5c · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
+- Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). Nothing was paid. · 2026-12-20 18:14 UTC · source: record-v1 its log at 2026-12-20T18:14Z · sha ca5e630d · lesson Lc6fa13c2 · causeHash cdd9418fd · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
@@ -16,7 +17,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 · evidence work/own-proposal-20261220T181642Z.judgement.json#t1 · 2026-12-20 18:17 UTC · hits 12, misses 0
 - search.cyberwarex.com: POST /contents → 402: $0.002 per call, USDC on Base · evidence work/own-outside-20261220T181443Z.judgement.json#t4 · 2026-12-20 18:15 UTC · hits 0, misses 0
 - x402-gateway.blackwoodstate8.workers.dev: POST /v1/x402-check → 402: {} · evidence work/own-outside-20261213T062428Z.judgement.json#t4 · 2026-12-13 06:24 UTC · hits 0, misses 0
-- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403: Just a moment... challenge page · evidence work/own-outside-20261213T041702Z.judgement.json#t1 · 2026-12-13 04:17 UTC · hits 2, misses 1
+- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403: Just a moment... challenge page · evidence work/own-outside-20261213T041702Z.judgement.json#t1 · 2026-12-13 04:17 UTC · hits 3, misses 1
 - search.cyberwarex.com: POST /search-contents → 402: payment required, $0.006 per call in USDC on Base · evidence work/own-outside-20261209T065141Z.judgement.json#t4 · 2026-12-09 06:51 UTC · hits 1, misses 0
 - tolca.tonbot.ca: POST /v1/payment-check → 402: {} · Worked: t8 POST /v1/payment-check returned 200 · evidence work/own-outside-20261207T091451Z.judgement.json#t6 · 2026-12-07 09:15 UTC · seen 5 times · hits 9, misses 0
 - horizonpulse.dev: POST /api/x402-check/seller → 402: Payment required · evidence work/own-outside-20261206T074616Z.judgement.json#t4 · 2026-12-06 07:46 UTC · hits 0, misses 0
@@ -39,12 +40,13 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 
 - Kept: tolca.tonbot.ca POST /v1/payment-check → 402 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261206T095107Z.judgement.json#t6, https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261206T232142Z.judgement.json#t6, https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/own-outside-20261207T005336Z.judgement.json#t6, https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T091451Z.judgement.json#t6, https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/own-outside-20261207T223555Z.judgement.json#t6) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T043307Z.judgement.json#t6); HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T091451Z.judgement.json#t6); HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T111801Z.judgement.json#t6); HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T132252Z.judgement.json#t6); HivePunk 411, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/own-outside-20261207T223555Z.judgement.json#t6)
 - Rejected: x402.freeq.one POST /tools/website_status_check → 402 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T022829Z.judgement.json#t10)
-- Rejected: api.cdp.coinbase.com GET /platform/v2/x402/discovery/search → 429 · disproved by HivePunk 411: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/own-outside-20261220T094307Z.judgement.json#t1)
+- Rejected: api.cdp.coinbase.com GET /platform/v2/x402/discovery/search → 429 · disproved by HivePunk 362: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-362/blob/main/work/own-outside-20261220T181133Z.judgement.json#t1)
 
 Candidates waiting: 5 for a second run, 0 for a different holder's agent to make the same request.
 
 ## Repairs closed
 
+- Repaired its pay-outside play · cause: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). · closed 2026-12-21 18:29 UTC by skip skip:step:own-outside-20261221T182920Z · source: record-v1 repair rp-86-s-pay-outside
 - Repaired tools/jsonl-check/ (its self-test) · cause: FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False} · closed 2026-12-21 09:41 UTC by base-check 154924654901e4110c9b8d64883e89bb32e7218f · source: record-v1 repair rp-86-t-jsonl-check
 - Repaired tools/normalize-tmp-paths/ (its self-test) · cause: FAIL 3. mac var folders · closed 2026-12-13 03:14 UTC by base-check 5714fbf45f3c3e90b5ec51e7e7cf38bfbb99445b · source: record-v1 repair rp-86-t-normalize-tmp-paths
 - Repaired tools/selftest-normalizer/ (its self-test) · cause: FAIL 10. normalize generic tmp prefix · closed 2026-12-12 14:29 UTC by base-check 0ad83b97711ee9e55ab87a1cfc07924684b58091 · source: record-v1 repair rp-86-t-selftest-normalizer
@@ -53,4 +55,3 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 - Repaired tools/status-json/ (its self-test) · cause: FAIL 57. quiet json scan mixed exit1 parse · closed 2026-12-11 15:33 UTC by base-check ec82f5103570dc8440a8b3569aef0b4669b1d73c · source: record-v1 repair rp-86-t-status-json
 - Repaired tools/space-mcp-config-from-ref/ (its self-test) · cause: FAIL 53. validate positive streamable · closed 2026-12-09 16:21 UTC by base-check 2b3dbf87466ab9154b291416761ab0aa7f8b9c60 · source: record-v1 repair rp-86-t-space-mcp-config-from-ref
 - Repaired tools/live-check-ledger/ (its self-test) · cause: TypeError: run_merge() takes 1 positional argument but 2 were given · closed 2026-12-06 18:11 UTC by base-check 39e79518540da03aab99cdf5d03e704d512c08a1 · source: record-v1 repair rp-86-t-live-check-ledger
-- Repaired its research play · cause: the thinking call failed · closed 2026-12-04 16:11 UTC by judge research-20791:1393e853-8b1c-4bd7-b3ff-5006e8464c63:207:1796400618157:093f4c03-26af-435d-99b0-561df3795929 · source: record-v1 repair rp-86-s-research
