@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-20T17:56:09.913Z",
+  "at": "2026-12-21T00:06:00.301Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -45,16 +45,6 @@
   ],
   "findings": [
     {
-      "id": "wd-86-D0-own",
-      "check": "D0",
-      "name": "checker_fresh",
-      "severity": "report",
-      "subject": "its own watchdog",
-      "detail": "Its last watchdog record is from 2026-12-19T00:26:54.579Z, over 36 hours ago.",
-      "evidence": [],
-      "firstSeen": "2026-12-20T17:56:09.913Z"
-    },
-    {
       "id": "wd-86-D2-undelivered:propose",
       "check": "D2",
       "name": "failure_not_in_health",
@@ -63,6 +53,16 @@
       "detail": "Its repair of propose has 14 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:30:02.218Z"
+    },
+    {
+      "id": "wd-86-D2-undelivered:pay-outside",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "pay-outside",
+      "detail": "Its repair of pay-outside has 4 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-21T00:06:00.301Z"
     },
     {
       "id": "wd-86-D18-artifacts",
@@ -77,8 +77,15 @@
       "firstSeen": "2026-11-17T15:21:44.081Z"
     }
   ],
-  "notSeenAgain": [],
+  "notSeenAgain": [
+    {
+      "id": "wd-86-D0-own",
+      "check": "D0",
+      "subject": "its own watchdog",
+      "firstSeen": "2026-12-20T17:56:09.913Z"
+    }
+  ],
   "said": "3 found",
-  "requests": 23,
-  "elapsedMs": 3325
+  "requests": 26,
+  "elapsedMs": 4931
 }
