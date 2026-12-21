@@ -6,9 +6,15 @@ NaN, Infinity and -Infinity are rejected (they are not strict JSON).
 Blank lines (empty or whitespace-only) are invalid unless --allow-blank.
 
 Lines are separated by "\n" only (a trailing "\r" is stripped, so CRLF
-files work). One terminating newline at the end of the input does not
-create an extra empty line; genuine blank lines anywhere, including at
-the end, are counted.
+files work).
+
+validate_text() is lenient about trailing blank lines: trailing empty
+segments after the final newline are stripped before validation, so a
+document ending in blank lines validates as if they were not there.
+validate_file() is strict: it validates the lines exactly as split,
+so genuine blank lines anywhere, including at the end of a file, are
+counted. This keeps the CLI blank-file check (exit 1) intact while
+validate_text('{"a": 1}\n\n') reports lines=1, ok=True.
 
 Usage: python3 jsonl_check.py [--json] [--allow-blank] FILE [FILE ...]
 
@@ -43,6 +49,14 @@ def split_lines(text):
     return [p[:-1] if p.endswith("\r") else p for p in parts]
 
 
+def _strip_trailing_blank(lines):
+    """Drop trailing blank (empty/whitespace-only) segments."""
+    result = list(lines)
+    while result and result[-1].strip() == "":
+        result.pop()
+    return result
+
+
 def validate_line(line, allow_blank=False):
     """Return a dict verdict for one line (without trailing newline)."""
     if line.strip() == "":
@@ -56,15 +70,9 @@ def validate_line(line, allow_blank=False):
     return {"ok": True, "blank": False, "error": None}
 
 
-def validate_text(text, allow_blank=False):
-    """Validate a whole document string. Returns (results, summary).
-
-    results: list of {line, ok, blank, error} with 1-based line numbers.
-    An empty document has zero lines and is valid.
-    One terminating newline does not create an extra empty line.
-    """
+def _validate_lines(lines, allow_blank=False):
     results = []
-    for number, line in enumerate(split_lines(text), start=1):
+    for number, line in enumerate(lines, start=1):
         verdict = validate_line(line, allow_blank=allow_blank)
         results.append({"line": number, **verdict})
     summary = {
@@ -77,11 +85,29 @@ def validate_text(text, allow_blank=False):
     return results, summary
 
 
+def validate_text(text, allow_blank=False):
+    """Validate a whole document string. Returns (results, summary).
+
+    Trailing blank lines after the final newline are not counted as
+    lines: trailing empty segments are stripped before validation.
+    Blank lines in the middle are still counted. An empty document
+    has zero lines and is valid.
+    """
+    lines = _strip_trailing_blank(split_lines(text))
+    return _validate_lines(lines, allow_blank=allow_blank)
+
+
 def validate_file(path, allow_blank=False):
-    """Read path as UTF-8 and validate it. Raises OSError/UnicodeDecodeError."""
+    """Read path as UTF-8 and validate it. Raises OSError/UnicodeDecodeError.
+
+    Unlike validate_text, no trailing segments are stripped: genuine
+    blank lines at the end of a file are counted, so a file containing
+    '{"a": 1}\\n\\n' is invalid (exit 1 via the CLI) by default.
+    """
     with open(path, "r", encoding="utf-8", newline="") as handle:
         text = handle.read()
-    results, summary = validate_text(text, allow_blank=allow_blank)
+    lines = split_lines(text)
+    results, summary = _validate_lines(lines, allow_blank=allow_blank)
     entry = {"file": path, **summary, "lines_detail": results}
     return entry
 
