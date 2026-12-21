@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "86",
+  "tool": "jsonl-check",
+  "repair": "rp-86-t-jsonl-check",
+  "episode": 1,
+  "change": "86/jsonl-check/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-21T05:41:22.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50737080824",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-21T06:16:02.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50741438672",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-21T09:08:15.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50766574268",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/jsonl-check/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json",
+  "sha256": "4d18be1bdabb080938b6401856ca2b54baa63d87640a1f9d23c93a4ffe5bfc0b"
+}
