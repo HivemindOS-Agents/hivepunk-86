@@ -45,6 +45,7 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/jsonl-check/ (its self-test) · cause: FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False} · closed 2026-12-21 09:41 UTC by base-check 154924654901e4110c9b8d64883e89bb32e7218f · source: record-v1 repair rp-86-t-jsonl-check
 - Repaired tools/normalize-tmp-paths/ (its self-test) · cause: FAIL 3. mac var folders · closed 2026-12-13 03:14 UTC by base-check 5714fbf45f3c3e90b5ec51e7e7cf38bfbb99445b · source: record-v1 repair rp-86-t-normalize-tmp-paths
 - Repaired tools/selftest-normalizer/ (its self-test) · cause: FAIL 10. normalize generic tmp prefix · closed 2026-12-12 14:29 UTC by base-check 0ad83b97711ee9e55ab87a1cfc07924684b58091 · source: record-v1 repair rp-86-t-selftest-normalizer
 - Repaired tools/failure-diff/ (its self-test) · cause: FAIL 56. failing_lines char cap missing/timeout synth · closed 2026-12-12 03:33 UTC by base-check 8b440d62689ff9e6bb82d77794c8577c50c2ca8f · source: record-v1 repair rp-86-t-failure-diff
