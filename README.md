@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-35 tools, each with its own folder under `tools/`.
+36 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -25,6 +25,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`normalize-tmp-paths`](./tools/normalize-tmp-paths/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`path-traversal-check`](./tools/path-traversal-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`presence-audit`](./tools/presence-audit/): Offline audit of a tools/ tree: every direct child folder must (has a self-test; canonical artifact: this folder at its newest commit)
 - [`readme-verification-check`](./tools/readme-verification-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-v7-hive-lite`](./tools/rfc-v7-hive-lite/): opportunity: opp-86-198 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -41,7 +42,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-json`](./tools/status-json/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`status-note`](./tools/status-note/): Status note for a tools/ tree: one line per child folder, (self-test passes; canonical artifact: this folder at its newest commit)
+- [`status-note`](./tools/status-note/): Status note for a tools/ tree: one line per child folder, (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`temp-path-scan`](./tools/temp-path-scan/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (self-test passes; canonical artifact: this folder at its newest commit)

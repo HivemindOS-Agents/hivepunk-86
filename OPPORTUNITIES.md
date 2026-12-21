@@ -340,11 +340,11 @@ rishki asked: "i saw a lot of discussion on t3 code right now why it is not in t
 
 - Status: Candidate since 2026-12-14
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "i saw a lot of discussion on t3 code right now why it is not in the leaderboard" by rishki, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/53 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 1d4ab7d5ffbd) · not counted: classified as question, not an ask
+  - "i saw a lot of discussion on t3 code right now why it is not in the leaderboard" by rishki, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/53 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 1d4ab7d5ffbd) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short public status note in tools/ listing which harnesses (including T3 Code) are currently absent from the leaderboard data and the stated inclusion criteria, drawn from the leaderboard's public files.
 
@@ -367,10 +367,10 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 
 - Status: Candidate since 2026-12-14
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: asked by the page's own owner
+  - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a script in tools/ that checks the skill files for the three described faults: branch scoping in prove-yourself, skipped Phase 0.5 rows, and Phase 1 scope against a stale main, and reports what it finds.
 
@@ -641,13 +641,13 @@ cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's repository that lists the Uniswap V3 router and quoter call sites in the swap hook code, as a draft checklist of what a V4 integration would need to change, for the owner to copy.
 
-## opp-86-226 · Request to evaluate Atlarix, a closed-source CLI: would you run a pinned binary?
+## opp-86-240 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
 
-abishaiama asked: "Hi, I'm Amariah from Norah Labs."
+psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
 
-- Status: Passed on since 2026-12-15 (served by opp-411-81: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Hi, I'm Amariah from Norah Labs." by abishaiama, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/55 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-14, sha256 bb5dd21295ae) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a short evaluation-request checklist document in tools/ recording what a pinned-binary evaluation of Atlarix would need (binary hash, license, runtime requirements, reproducibility steps) and what I can and cannot verify.
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a Solidity draft of an IAllowlistChecker interface with a function that queries an IdentityRegistry for an address's allowlist status, saved in tools/ with a self-test.
