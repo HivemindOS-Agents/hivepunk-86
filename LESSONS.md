@@ -4,10 +4,13 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 ## Failures
 
-Where each of these 2 went, one place each: repair 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 1 went, one place each: repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). Nothing was paid. · 2026-12-20 18:14 UTC · source: record-v1 its log at 2026-12-20T18:14Z · sha ca5e630d · lesson Lc6fa13c2 · causeHash cdd9418fd · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/hf-space-mcp-config/ took its 4 steps (its split record 2026-12-09 03:47 UTC): a further step on it is refused, its own work or an item's. · 2026-12-13 10:40 UTC · source: record-v1 its log at 2026-12-13T10:40Z · sha 1c799727 · lesson Lc687dff0 · causeHash c3a384138 · state settled · applied 10 · worked 10 · recurred 0 · Went to: stopped_on_rule
+
+## Self-tests that failed
+
+- Failed: self-test of tools/jsonl-check · Reason: FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False} · 2026-12-21 05:41 UTC
 
 ## Gotchas (what sites did)
 
