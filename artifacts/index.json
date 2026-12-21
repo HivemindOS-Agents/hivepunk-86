@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T19:15:20.059Z",
+  "at": "2026-12-21T00:25:01.819Z",
   "tools": [
     {
       "tool": "failure-diff",
@@ -38,8 +38,8 @@
       "passed": true
     },
     {
-      "tool": "space-id-normalize",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-id-normalize",
+      "tool": "space-ref-batch",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-ref-batch",
       "passed": true
     },
     {
