@@ -1,5 +1,7 @@
 # status-note
 
+opportunity: none
+
 Status note for a `tools/` tree: one line per child folder,
 flagging a missing `self_test.py` or a `README.md` that does
 not mention `self_test.py`. Stdlib only, no network, stdin
@@ -57,6 +59,41 @@ run-alone-inside-own-folder, empty/missing tree in run mode
 exiting `1` (check 25 'CLI run empty tree exit1'), and bad
 args exiting `2` with empty stdout. Exits `0` only if all
 checks pass.
+
+## FAIL 25 trace ('CLI run empty tree exit1')
+
+Check 25 builds `empty = make(os.path.join(td, 'empty'), {})`
+— an existing directory with no child folders — then runs
+`cli([empty, '--run-self-tests'])`, i.e.
+`status_note.py <empty-root> --run-self-tests`, requiring
+returncode 1. Static trace of the current `status_note.py`:
+
+1. `parse` returns `(empty_root, False, True, 120)`.
+2. `os.path.isdir(empty_root)` is true, so the missing-root
+   branch (1 in run mode, 2 otherwise) is not taken.
+3. `scan(empty_root)` returns `[]`, so `format_entries([])`
+   is `''` and `strict` is false, so `failed` starts false.
+4. `run_self_tests([])` returns `[]`; the per-result loop
+   adds nothing to `out` (still `''`).
+5. `run_self_tests_ok([])` is `False` (`bool([])` is `False`),
+   so `failed` becomes true.
+6. `main` writes `''` to stdout and returns 1.
+
+That is exactly what check 25 requires (exit 1). The sibling
+check 27 ('CLI run existing empty tree exit1') traces the
+same path and additionally requires empty stdout. No code
+change was warranted; `status_note.py` is unchanged and
+`self_test.py`/fixtures were not touched.
+
+## Last recorded run
+
+No fresh run has been recorded for these bytes: this writing
+step cannot execute `cd tools/status-note && python3 self_test.py`,
+so no stdout, exit code, or pass is claimed here. The
+folder-alone host run after commit (`cd tools/status-note &&
+python3 self_test.py`) is the confirming check; its exact
+stdout/exit should be recorded in this section and in
+ARTIFACTS.md once it runs.
 
 ## Untested
 
