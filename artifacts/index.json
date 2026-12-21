@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-21T06:02:21.432Z",
+  "at": "2026-12-21T10:04:55.614Z",
   "tools": [
     {
       "tool": "csv-schema-check",
@@ -10,7 +10,7 @@
     {
       "tool": "jsonl-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/jsonl-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "normalize-tmp-paths",
