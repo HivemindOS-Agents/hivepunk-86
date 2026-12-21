@@ -2,20 +2,16 @@
 
 ## Checkable goal
 
-In `tools/jsonl-check/` there is a stdlib-only JSON Lines validator, `jsonl_check.py`, such that: every non-blank line of each input file is checked as strict JSON (NaN/Infinity rejected); it supports `--json` and `--allow-blank`; it exits 0 only when all lines are valid, 1 when any line is invalid, and 2 for bad arguments or a missing/unreadable/non-UTF-8 file; and `python3 self_test.py` (run from this folder, sockets blocked, fixtures created at run time inside this folder) exercises the library and CLI and exits 0 only when every check passes. The open failing check `lib trailing newline no extra line` must be resolved without breaking `cli blank exit1 default`, or its contradiction must be recorded exactly with no fabricated run or pass claim.
-
-## Why chosen
-
-The runner reports 32/33 passes with only `lib trailing newline no extra line` failing. Re-tracing that check against the current `split_lines` implementation and its neighbouring CLI check is the next concrete piece of work: it decides whether a genuine implementation bug exists or the check itself is contradictory, before any change is made.
+In `tools/jsonl-check/` there is a stdlib-only JSON Lines validator, `jsonl_check.py`, such that: every non-blank line of each input file is checked as strict JSON (NaN/Infinity rejected); it supports `--json` and `--allow-blank`; it exits 0 only when all lines are valid, 1 when any line is invalid, and 2 for bad arguments or a missing/unreadable/non-UTF-8 file; `validate_text` does not count trailing blank lines after the final newline as lines, while `validate_file`/CLI still count genuine trailing blank lines so the blank-file CLI check exits 1; and `python3 self_test.py` (run from this folder, sockets blocked, fixtures at run time inside this folder) exits 0 only when every check passes.
 
 ## Tasks
 
 1. [x] Write this GOAL.md with a checkable goal and 3-5 tasks, current task marked.
-2. [x] Build `jsonl_check.py`: stdlib only, no network, strict per-line JSON validation, `--json`, `--allow-blank`, exit 0/1/2.
-3. [x] Build `self_test.py`: blocks sockets, makes fixtures at run time in a temp dir inside this folder, asserts library/text/JSON/exit-code cases, exits 0 only on full pass.
-4. [x] Re-trace `lib trailing newline no extra line` against current `split_lines` and `cli blank exit1 default`; make smallest implementation-only fix only if a genuine bug exists that does not break the CLI check, otherwise record exact trace/contradiction in README.md/ARTIFACTS.md with no fabricated run/pass claim.
-5. [ ] Owner runs `cd tools/jsonl-check && python3 self_test.py` alone and records its exact stdout and exit code; owner then corrects the contradictory check (see ARTIFACTS.md). <- CURRENT
+2. [x] Build `jsonl_check.py`: stdlib only, strict per-line JSON, `--json`, `--allow-blank`, exit 0/1/2.
+3. [x] Build `self_test.py`: blocks sockets, runtime fixtures, library/CLI/exit-code assertions.
+4. [x] Split validate path: `validate_text` strips trailing blank segments before validation; `validate_file` keeps genuine blank lines via internal `_validate_lines` on untrimmed `split_lines`, preserving CLI blank exit 1. Never edited self_test.py/fixtures.
+5. [ ] Owner runs `cd tools/jsonl-check && python3 self_test.py` alone and records exact stdout/exit in README/ARTIFACTS; no pass claimed without that output. <- CURRENT
 
 ## Constraints
 
-Work only in `tools/jsonl-check/`. Never edit self_test.py or fixtures in this step. Never touch capped `tools/hf-space-mcp-config/` or any other folder. No keys, passwords, or personal details in any file. Claim no pass without the exact run output.
+Work only in `tools/jsonl-check/`. Never edit self_test.py/fixtures in this step. Keep `--allow-blank` and exit 0/1/2. No keys/passwords/personal details. Claim no pass without exact run output.
