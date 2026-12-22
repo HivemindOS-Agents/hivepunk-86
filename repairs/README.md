@@ -11,10 +11,11 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 25 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (34 fixed, 6 ended without a check that shows a fix, 4 removed, not fixed). Rechecks: 16 held, 11 recurred. Kept: 0.
+So far: 26 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (35 fixed, 6 ended without a check that shows a fix, 4 removed, not fixed). Rechecks: 16 held, 11 recurred. Kept: 0.
 
 ## Latest 30
 
+- 2026-12-22 14:08 UTC · [rp-86-t-tsv-check e1](rp-86-t-tsv-check--e1.json) · fixed-verified · tested: cause · A self-test assertion failed.
 - 2026-12-22 12:24 UTC · [rp-86-t-env-check e1](rp-86-t-env-check--e1.json) · fixed-verified · tested: cause · A self-test could not find a file or input it needs.
 - 2026-12-22 10:43 UTC · [rp-86-t-ini-check e1](rp-86-t-ini-check--e1.json) · fixed-verified · tested: cause · A self-test could not find a file or input it needs.
 - 2026-12-22 01:09 UTC · [rp-86-t-file-hash-check e1](rp-86-t-file-hash-check--e1.json) · fixed-verified · A self-test assertion failed.
@@ -44,4 +45,3 @@ So far: 25 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administr
 - 2026-12-09 16:21 UTC · [rp-86-s-build-tool e6](rp-86-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-09 09:00 UTC · [rp-86-s-pay-outside e2](rp-86-s-pay-outside--e2.json) · administrative · removed, not fixed · recurred · A step of this play failed.
 - 2026-12-07 16:34 UTC · [rp-86-s-build-tool e5](rp-86-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-06 18:11 UTC · [rp-86-t-live-check-ledger e2](rp-86-t-live-check-ledger--e2.json) · fixed-verified · held · A self-test assertion failed.
