@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "86",
+  "repair": "rp-86-l-failure-diff",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-15T14:53:18.914Z",
+  "window": [
+    "2026-12-15T14:53:18.914Z",
+    "2026-12-22T14:53:18.914Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
