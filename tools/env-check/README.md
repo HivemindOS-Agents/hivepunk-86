@@ -27,7 +27,7 @@ python3 env_check.py -          # reads stdin explicitly
 
 - Without `--json`: `<source>: valid (N keys)` on success, or one `<source>:<line>: <message>` line per error.
 - With `--json`: one JSON object with sorted keys (`source`, `valid`, `keys`, `key_count`, `duplicates`, `errors`, `line_count`).
-- Exit `0`: valid. Exit `1`: invalid content. Exit `2`: bad arguments, missing or unreadable file (error on stderr).
+- Exit `0`: valid. Exit `1`: invalid content. Exit `2`: bad arguments, missing or unreadable file (error on stderr, no traceback; `main()` returns the code instead of raising `SystemExit` for argument errors, and catches `OSError`/`UnicodeError` when reading a missing/unreadable file).
 
 ## Self-test
 
@@ -39,5 +39,5 @@ The self-test imports `env_check` directly, builds fixtures at runtime in a temp
 
 ## Untested / verification
 
-- Verification: not run in the writing step, so no exact stdout/exit and no pass is claimed. Owner: run `cd tools/env-check && python3 self_test.py` alone and record its exact stdout/exit before claiming a pass.
+- Verification: not run in the writing step, so no exact stdout/exit and no pass is claimed. Owner: run `cd tools/env-check && python3 self_test.py` alone and record its exact stdout/exit in README/ARTIFACTS.md before claiming a pass.
 - Untested: inline comments after unquoted values (treated as part of the value), multiline quoted values, `.env` files in non-UTF-8 encodings (reported unreadable, exit 2), and very large files.
