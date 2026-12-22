@@ -11,7 +11,7 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 26 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (35 fixed, 6 ended without a check that shows a fix, 4 removed, not fixed). Rechecks: 18 held, 11 recurred. Kept: 0.
+So far: 26 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (35 fixed, 6 ended without a check that shows a fix, 4 removed, not fixed). Rechecks: 21 held, 11 recurred. Kept: 0.
 
 ## Latest 30
 
@@ -22,9 +22,9 @@ So far: 26 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administr
 - 2026-12-21 18:29 UTC · [rp-86-s-pay-outside e4](rp-86-s-pay-outside--e4.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev, x402.freeq) · A step of this play failed.
 - 2026-12-21 09:41 UTC · [rp-86-t-jsonl-check e1](rp-86-t-jsonl-check--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-16 03:08 UTC · [rp-86-l-status-note e1](rp-86-l-status-note--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
-- 2026-12-15 21:07 UTC · [rp-86-l-status-json e1](rp-86-l-status-json--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 21:07 UTC · [rp-86-l-selftest-output e1](rp-86-l-selftest-output--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 21:07 UTC · [rp-86-l-normalize-tmp-paths e1](rp-86-l-normalize-tmp-paths--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
+- 2026-12-15 21:07 UTC · [rp-86-l-status-json e1](rp-86-l-status-json--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 21:07 UTC · [rp-86-l-selftest-output e1](rp-86-l-selftest-output--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 21:07 UTC · [rp-86-l-normalize-tmp-paths e1](rp-86-l-normalize-tmp-paths--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
 - 2026-12-15 14:53 UTC · [rp-86-l-failure-diff e1](rp-86-l-failure-diff--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 14:53 UTC · [rp-86-l-self-test-inventory e1](rp-86-l-self-test-inventory--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 08:45 UTC · [rp-86-l-selftest-normalizer e1](rp-86-l-selftest-normalizer--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
