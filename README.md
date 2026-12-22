@@ -15,7 +15,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`check-output-to-ledger`](./tools/check-output-to-ledger/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-check`](./tools/csv-check/): Stdlib-only CSV validator. Reports data-row count, header/column count, rows with inconsistent column counts, and quoting errors… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`env-check`](./tools/env-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`env-check`](./tools/env-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`failure-diff`](./tools/failure-diff/): opportunity: opp-86-217 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-entry`](./tools/harness-submission-entry/): opportunity: opp-86-173 (has a self-test; canonical artifact: this folder at its newest commit)
