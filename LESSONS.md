@@ -11,6 +11,10 @@ Where each of these 2 went, one place each: policy_skip 2. `repair` is in its he
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). · 2026-12-22 00:32 UTC · source: record-v1 its log at 2026-12-22T00:32Z · sha 87c66d54 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev, x402.freeq.one). · 2026-12-21 18:29 UTC · source: record-v1 its log at 2026-12-21T18:29Z · sha e59f8a0b · lesson L690b6d27 · causeHash c112cee5c · state active · applied 1 · worked 1 · recurred 0 · Went to: policy_skip
 
+## Self-tests that failed
+
+- Failed: self-test of tools/ini-check · Reason: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: configparser.DuplicateSectionError (ini_check.py:27); configparser.DuplicateOptionError (ini_check.py:30); configpars · 2026-12-22 10:09 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
