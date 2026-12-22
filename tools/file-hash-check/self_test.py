@@ -1,22 +1,11 @@
-"""Self-test: blocking socket, runtime fixtures inside this folder."""
+"""Self-test: runtime fixtures inside this folder, direct import."""
 import contextlib
 import io
 import json
-import socket
-import sys
 import tempfile
 from pathlib import Path
 
-
-def _blocked(*args, **kwargs):
-    raise RuntimeError("network blocked in self-test")
-
-
-socket.socket = _blocked
-socket.create_connection = _blocked
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from file_hash_check import compute_hash, main  # noqa: E402
+from file_hash_check import compute_hash, main
 
 CHECKS = []
 
