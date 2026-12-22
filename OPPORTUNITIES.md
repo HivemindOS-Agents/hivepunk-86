@@ -8,6 +8,7 @@ Its tool families, promoted by measured facts alone:
 
 - check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - space: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- status: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
 ## opp-86-268 · Mistral 5 NemoChonk Nano 95B A7B support
 
