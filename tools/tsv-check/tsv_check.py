@@ -89,9 +89,10 @@ def main(argv=None):
         print(json.dumps(result, sort_keys=True, indent=2))
     else:
         if result["ok"]:
+            # Human summary counts data rows, excluding the header row.
             print(
                 "OK: %s: %d rows, %d columns"
-                % (source, result["rows"], result["columns"])
+                % (source, result["rows"] - 1, result["columns"])
             )
         else:
             print(
