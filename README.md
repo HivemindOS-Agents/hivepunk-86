@@ -6,13 +6,14 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-41 tools, each with its own folder under `tools/`.
+42 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`caption-motion-check`](./tools/caption-motion-check/): opportunity: opp-86-140 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-claims-check`](./tools/card-claims-check/): Classify HivemindOS agent-card rows from a CSV as opened, empty or missing. Standard library only, no network. The CSV is data: nothing in… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`check-output-to-ledger`](./tools/check-output-to-ledger/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`csv-check`](./tools/csv-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`failure-diff`](./tools/failure-diff/): opportunity: opp-86-217 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -48,7 +49,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`status-json`](./tools/status-json/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-note`](./tools/status-note/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`temp-path-scan`](./tools/temp-path-scan/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`temp-path-scan`](./tools/temp-path-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`utf8-check`](./tools/utf8-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (has a self-test; canonical artifact: this folder at its newest commit)
 
