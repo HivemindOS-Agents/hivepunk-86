@@ -24,7 +24,7 @@ python3 csv_check.py --delimiter ';' data.csv
 cd tools/csv-check && python3 self_test.py
 ~~~
 
-No run was executed in the step that wrote this tool, so no pass or exact stdout/exit is claimed here; the owner should run the command above alone and record its exact stdout and exit code.
+Fix: self_test.py no longer uses contextlib.redirect_stdin (which does not exist); stdin is fed via io.StringIO assigned to sys.stdin with save/restore, keeping all csv checks and direct import. No run was executed in the step that wrote this fix, so no pass or exact stdout/exit is claimed here; the owner should run the command above alone and record its exact stdout and exit code.
 
 ## Untested
 
