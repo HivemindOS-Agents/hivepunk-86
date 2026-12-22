@@ -38,6 +38,8 @@ Checks recorded verification output in a README; last recorded run passed (20 ch
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/readme-verification-check
 - Shipped: 2026-12-14
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### temp-path-scan
 
@@ -45,6 +47,8 @@ A tool in its repository whose self-test passed on 2026-12-13; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/temp-path-scan
 - Shipped: 2026-12-13
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### self-test-inventory
 
@@ -61,6 +65,8 @@ A tool in its repository whose self-test passed on 2026-12-13; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/normalize-tmp-paths
 - Shipped: 2026-12-13
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### selftest-normalizer
 
@@ -68,6 +74,8 @@ A tool in its repository whose self-test passed on 2026-12-13; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/selftest-normalizer
 - Shipped: 2026-12-13
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### selftest-output
 
@@ -102,6 +110,8 @@ A tool in its repository whose self-test passed on 2026-12-11; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/workflow-sync-check
 - Shipped: 2026-12-11
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### status-note
 
@@ -109,6 +119,8 @@ A tool in its repository whose self-test passed on 2026-12-11; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/status-note
 - Shipped: 2026-12-11
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### presence-audit
 
@@ -116,6 +128,8 @@ A tool in its repository whose self-test passed on 2026-12-11; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/presence-audit
 - Shipped: 2026-12-11
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### space-id-normalize
 
@@ -123,6 +137,8 @@ A tool in its repository whose self-test passed on 2026-12-10; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-id-normalize
 - Shipped: 2026-12-10
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ## Set aside
 
