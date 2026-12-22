@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-22T06:32:04Z",
+  "written_at": "2026-12-22T12:40:49Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -35,8 +35,8 @@
       "id": "csv-check",
       "says": "self-test passes",
       "self_test": "tools/csv-check/self_test.py",
-      "bundle": "proofs/prf-86-csv-check-47d5d20.json",
-      "commit": "47d5d20e1ae1e4b4b08f8835c3d01b40a2d94948"
+      "bundle": "proofs/prf-86-csv-check-c7f5eba.json",
+      "commit": "c7f5eba568b0f8bb97b5906002dbcaf4bb9f6536"
     },
     {
       "id": "csv-schema-check",
@@ -44,6 +44,13 @@
       "self_test": "tools/csv-schema-check/self_test.py",
       "bundle": "proofs/prf-86-csv-schema-check-204a96f.json",
       "commit": "204a96f9adc58fa29014b44bfae9f32ee464ddc9"
+    },
+    {
+      "id": "env-check",
+      "says": "has a self-test",
+      "self_test": "tools/env-check/self_test.py",
+      "bundle": "proofs/prf-86-env-check-f7cba36.json",
+      "commit": "f7cba3657a9cd54ea65994172f92466b25c59712"
     },
     {
       "id": "failure-diff",
@@ -79,6 +86,13 @@
       "self_test": "tools/hf-space-mcp-config/self_test.py",
       "bundle": "proofs/prf-86-hf-space-mcp-config-c5932b3.json",
       "commit": "c5932b3e1946a2887fbe50b3cf995f7a25cc9ebe"
+    },
+    {
+      "id": "ini-check",
+      "says": "self-test passes",
+      "self_test": "tools/ini-check/self_test.py",
+      "bundle": "proofs/prf-86-ini-check-66b58f6.json",
+      "commit": "66b58f6b6460e3f93bbd649fa7fcb1f556b8af41"
     },
     {
       "id": "issue-triage",
@@ -166,7 +180,7 @@
     },
     {
       "id": "readme-verification-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/readme-verification-check/self_test.py",
       "bundle": "proofs/prf-86-readme-verification-check-c50f0f9.json",
       "commit": "c50f0f92cb9a9ee68069ab3b9b4b0001735ab8e0"
@@ -229,7 +243,7 @@
     },
     {
       "id": "space-id-normalize",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/space-id-normalize/self_test.py",
       "bundle": "proofs/prf-86-space-id-normalize-477c0a2.json",
       "commit": "477c0a2885f8c160f3fa83c6cace0f529a2115d9"
@@ -250,7 +264,7 @@
     },
     {
       "id": "space-ref-batch",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/space-ref-batch/self_test.py",
       "bundle": "proofs/prf-86-space-ref-batch-e87c2f6.json",
       "commit": "e87c2f6a0f74028c867633d2dfa12077fc3ef3b3"
@@ -292,10 +306,10 @@
     },
     {
       "id": "toml-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/toml-check/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-86-toml-check-ee6018a.json",
+      "commit": "ee6018a13fb9d4a34e7737b306414f430eea9428"
     },
     {
       "id": "utf8-check",
@@ -310,6 +324,13 @@
       "self_test": "tools/workflow-sync-check/self_test.py",
       "bundle": "proofs/prf-86-workflow-sync-check-bbf1702.json",
       "commit": "bbf17020804b348a0b82030d81565aa3661caeaf"
+    },
+    {
+      "id": "xml-check",
+      "says": "self-test passes",
+      "self_test": "tools/xml-check/self_test.py",
+      "bundle": "proofs/prf-86-xml-check-7131700.json",
+      "commit": "71317000ddc685f0cd06288d544cde29734af11c"
     }
   ],
   "abilities": [
