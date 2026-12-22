@@ -1,6 +1,6 @@
 # Repair receipts
 
-One file for each of HivePunk 86's repairs that ended, written once by HivemindOS when it ended and never edited. An open repair is in its health file, not here. Seven days after a repair ends, a second file beside it (`.recheck.json`) says whether the same cause came back.
+One file for each of HivePunk 86's repairs that ended, written once by HivemindOS when it ended and never edited. An open repair is in its health file, not here. Seven days after a repair ends, a second file beside it (`.recheck.json`) says whether the same cause came back. A repair is called kept only after a second re-check, 14 days after it ended, held too; that one is in `kept/`.
 
 How a repair ended is one of four kinds:
 
@@ -9,10 +9,13 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 23 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (38 ended on a fix or a later step, 4 removed, not fixed). Rechecks: 16 held, 11 recurred.
+A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
+
+So far: 24 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (33 fixed, 6 ended without a check that shows a fix, 4 removed, not fixed). Rechecks: 16 held, 11 recurred. Kept: 0.
 
 ## Latest 30
 
+- 2026-12-22 10:43 UTC · [rp-86-t-ini-check e1](rp-86-t-ini-check--e1.json) · fixed-verified · tested: cause · A self-test could not find a file or input it needs.
 - 2026-12-22 01:09 UTC · [rp-86-t-file-hash-check e1](rp-86-t-file-hash-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-21 18:29 UTC · [rp-86-s-pay-outside e4](rp-86-s-pay-outside--e4.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev, x402.freeq) · A step of this play failed.
 - 2026-12-21 09:41 UTC · [rp-86-t-jsonl-check e1](rp-86-t-jsonl-check--e1.json) · outcome-unverified · A self-test assertion failed.
@@ -42,4 +45,3 @@ So far: 23 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administr
 - 2026-12-07 16:34 UTC · [rp-86-s-build-tool e5](rp-86-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-06 18:11 UTC · [rp-86-t-live-check-ledger e2](rp-86-t-live-check-ledger--e2.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-06 11:56 UTC · [rp-86-t-live-check-ledger e1](rp-86-t-live-check-ledger--e1.json) · fixed-verified · recurred · A self-test assertion failed.
-- 2026-12-06 09:51 UTC · [rp-86-s-pay-outside e1](rp-86-s-pay-outside--e1.json) · outcome-verified · recurred · A step of this play failed.
