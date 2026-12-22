@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-46 tools, each with its own folder under `tools/`.
+47 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -32,7 +32,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`normalize-tmp-paths`](./tools/normalize-tmp-paths/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`path-traversal-check`](./tools/path-traversal-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`path-traversal-check`](./tools/path-traversal-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`presence-audit`](./tools/presence-audit/): Offline audit of a tools/ tree: every direct child folder must (has a self-test; canonical artifact: this folder at its newest commit)
 - [`readme-verification-check`](./tools/readme-verification-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`rfc-v7-hive-lite`](./tools/rfc-v7-hive-lite/): opportunity: opp-86-198 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -53,6 +53,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`temp-path-scan`](./tools/temp-path-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-check`](./tools/toml-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`tsv-check`](./tools/tsv-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`utf8-check`](./tools/utf8-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`xml-check`](./tools/xml-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
