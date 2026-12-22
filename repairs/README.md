@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 23 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (38 ended on a fix or a later step, 4 removed, not fixed). Rechecks: 13 held, 11 recurred.
+So far: 23 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (38 ended on a fix or a later step, 4 removed, not fixed). Rechecks: 14 held, 11 recurred.
 
 ## Latest 30
 
@@ -24,7 +24,7 @@ So far: 23 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administr
 - 2026-12-15 14:53 UTC · [rp-86-l-self-test-inventory e1](rp-86-l-self-test-inventory--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 08:45 UTC · [rp-86-l-selftest-normalizer e1](rp-86-l-selftest-normalizer--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 08:45 UTC · [rp-86-l-readme-verification-check e1](rp-86-l-readme-verification-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 02:03 UTC · [rp-86-l-presence-audit e1](rp-86-l-presence-audit--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 02:03 UTC · [rp-86-l-presence-audit e1](rp-86-l-presence-audit--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-13 08:33 UTC · [rp-86-s-pay-outside e3](rp-86-s-pay-outside--e3.json) · administrative · removed, not fixed · held · A step of this play failed.
 - 2026-12-13 03:14 UTC · [rp-86-t-normalize-tmp-paths e1](rp-86-t-normalize-tmp-paths--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-12 14:29 UTC · [rp-86-t-selftest-normalizer e1](rp-86-t-selftest-normalizer--e1.json) · fixed-verified · held · A self-test assertion failed.
