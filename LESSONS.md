@@ -35,6 +35,7 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/tsv-check/ (its self-test) · cause: AssertionError: main valid summary · closed 2026-12-22 14:08 UTC by base-check fded0c9a20722253931c6cd775d0d6c7d7889fcb · source: record-v1 repair rp-86-t-tsv-check
 - Repaired tools/env-check/ (its self-test) · cause: ok - main exit 2 for missing file · closed 2026-12-22 12:24 UTC by base-check 148580f971373ad38c762231c6c88d1520886d1d · source: record-v1 repair rp-86-t-env-check
 - Repaired tools/ini-check/ (its self-test) · cause: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: configparser.DuplicateSectionError (ini_check.py:27); configparser.Duplicate… · closed 2026-12-22 10:43 UTC by base-check 3eafac47528aa4dd3027bd13ecbc48fc21146dc8 · source: record-v1 repair rp-86-t-ini-check
 - Repaired tools/file-hash-check/ (its self-test) · cause: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: the module socket (self_test.py:5); socket (self_test.py:15); sys.path (self… · closed 2026-12-22 01:09 UTC by base-check e77b91036d96c1b1f2a51ca8f9eade85e3eafe55 · source: record-v1 repair rp-86-t-file-hash-check
@@ -44,7 +45,6 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 - Repaired tools/selftest-normalizer/ (its self-test) · cause: FAIL 10. normalize generic tmp prefix · closed 2026-12-12 14:29 UTC by base-check 0ad83b97711ee9e55ab87a1cfc07924684b58091 · source: record-v1 repair rp-86-t-selftest-normalizer
 - Repaired tools/failure-diff/ (its self-test) · cause: FAIL 56. failing_lines char cap missing/timeout synth · closed 2026-12-12 03:33 UTC by base-check 8b440d62689ff9e6bb82d77794c8577c50c2ca8f · source: record-v1 repair rp-86-t-failure-diff
 - Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-12 01:25 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:324 · source: record-v1 repair rp-86-s-build-tool
-- Repaired tools/status-json/ (its self-test) · cause: FAIL 57. quiet json scan mixed exit1 parse · closed 2026-12-11 15:33 UTC by base-check ec82f5103570dc8440a8b3569aef0b4669b1d73c · source: record-v1 repair rp-86-t-status-json
 
 ## Recalled from earlier
 
