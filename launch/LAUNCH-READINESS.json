@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-22T21:14:19.745Z",
+  "checkedAt": "2026-12-22T22:34:20.168Z",
   "health": {
     "status": "degraded",
-    "at": "2026-12-22T21:09:46.332Z"
+    "at": "2026-12-22T22:31:52.271Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -37,9 +37,8 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "PASS",
-      "why": "agentId 1230292 points at its registration.json",
-      "ref": "https://agents.hivemindos.app/agents/86/registration.json"
+      "status": "FAIL",
+      "why": "its card shows no ERC-8004 agentId"
     },
     {
       "gate": "chain",
@@ -128,6 +127,7 @@
   ],
   "ready": false,
   "mustFailing": [
+    "erc8004_chat",
     "intent"
   ],
   "receiptWarnings": [
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-86-s-pay-outside"
   ],
-  "hash": "3003770be1cd8bf7acfc063399ba3d1b4df836b45ac8bd39011a29123b6459c0"
+  "hash": "67bfb3831b9ec75711f3afc763d09ff0130df7b0d0a8b7c1df22563ca9c37cb1"
 }
