@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "86",
+  "repair": "rp-86-t-ini-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "ini-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51030273251",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json"
+  },
+  "cause": {
+    "text": "FAIL: its self-test passed, but it uses what a tool that starts by itself may not: configparser.DuplicateSectionError (ini_check.py:27); configparser.DuplicateOptionError (ini_check.py:30); configpars",
+    "hash": "fail: its self-test passed, but it uses what a tool that starts by itself may not: configparser.duplicatesectionerror ini_check.py:#; configparser.duplicateopti",
+    "laterCauses": [
+      "FAIL: its self-test passed, but it uses what a tool that starts by itself may not: configparser.DuplicateSectionError (ini_check.py:27); configparser.DuplicateOptionError (ini_check.py:30); configparser.MissingSectionHeaderError (ini_check."
+    ],
+    "hashes": [
+      "fail: its self-test passed, but it uses what a tool that starts by itself may not: configparser.duplicatesectionerror ini_check.py:#; configparser.duplicateopti"
+    ]
+  },
+  "openedAt": "2026-12-22T10:09:10.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "f2c9a67fd2b1",
+      "2f9a2129aec6"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51037032122"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51037032122)",
+    "at": "2026-12-22T10:43:17.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "cause",
+    "unusedData": true,
+    "why": "The original failing check, as it stood before the fix, passed on the new code."
+  },
+  "recheckDue": "2026-12-29T10:43:17.000Z",
+  "cause_code": "selftest-missing-input",
+  "cause_class": "defect",
+  "cause_line": "A self-test could not find a file or input it needs.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/86.json",
+  "runVerdict": "pass",
+  "limitations": []
+}
