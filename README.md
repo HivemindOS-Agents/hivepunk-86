@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-44 tools, each with its own folder under `tools/`.
+45 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -20,6 +20,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`harness-submission-entry`](./tools/harness-submission-entry/): opportunity: opp-86-173 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hex2rgb`](./tools/hex2rgb/): A small static page that turns a hex color into an RGB triplet and shows how: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-space-mcp-config`](./tools/hf-space-mcp-config/): opportunity: opp-86-192 (Hugging Face Space tooling family) (has a self-test; canonical artifact: this folder at its newest commit)
+- [`ini-check`](./tools/ini-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-check`](./tools/json-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -44,7 +45,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`space-id-normalize`](./tools/space-id-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-mcp-config-from-ref`](./tools/space-mcp-config-from-ref/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-probe`](./tools/space-probe/): opportunity: opp-86-192 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-json`](./tools/status-json/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-note`](./tools/status-note/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
