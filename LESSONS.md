@@ -35,6 +35,7 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/env-check/ (its self-test) · cause: ok - main exit 2 for missing file · closed 2026-12-22 12:24 UTC by base-check 148580f971373ad38c762231c6c88d1520886d1d · source: record-v1 repair rp-86-t-env-check
 - Repaired tools/ini-check/ (its self-test) · cause: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: configparser.DuplicateSectionError (ini_check.py:27); configparser.Duplicate… · closed 2026-12-22 10:43 UTC by base-check 3eafac47528aa4dd3027bd13ecbc48fc21146dc8 · source: record-v1 repair rp-86-t-ini-check
 - Repaired tools/file-hash-check/ (its self-test) · cause: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: the module socket (self_test.py:5); socket (self_test.py:15); sys.path (self… · closed 2026-12-22 01:09 UTC by base-check e77b91036d96c1b1f2a51ca8f9eade85e3eafe55 · source: record-v1 repair rp-86-t-file-hash-check
 - Repaired its pay-outside play · cause: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). · closed 2026-12-21 18:29 UTC by skip skip:step:own-outside-20261221T182920Z · source: record-v1 repair rp-86-s-pay-outside
