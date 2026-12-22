@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-47 tools, each with its own folder under `tools/`.
+48 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -43,13 +43,14 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`self-test-run-index`](./tools/self-test-run-index/): opportunity: opp-86-134 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-normalizer`](./tools/selftest-normalizer/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-output`](./tools/selftest-output/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`slug-check`](./tools/slug-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-id-normalize`](./tools/space-id-normalize/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-mcp-config-from-ref`](./tools/space-mcp-config-from-ref/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-probe`](./tools/space-probe/): opportunity: opp-86-192 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-ref-batch`](./tools/space-ref-batch/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-urls-to-manifest`](./tools/space-urls-to-manifest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-json`](./tools/status-json/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`status-note`](./tools/status-note/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`status-note`](./tools/status-note/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`temp-path-scan`](./tools/temp-path-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-check`](./tools/toml-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
