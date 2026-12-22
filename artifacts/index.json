@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-22T05:34:54.725Z",
+  "at": "2026-12-22T07:25:05.729Z",
   "tools": [
     {
       "tool": "csv-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/csv-check",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "csv-schema-check",
@@ -38,11 +38,6 @@
       "passed": true
     },
     {
-      "tool": "self-test-inventory",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/self-test-inventory",
-      "passed": true
-    },
-    {
       "tool": "space-id-normalize",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/space-id-normalize",
       "passed": true
@@ -55,6 +50,11 @@
     {
       "tool": "status-note",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/status-note",
+      "passed": true
+    },
+    {
+      "tool": "toml-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/toml-check",
       "passed": true
     },
     {
