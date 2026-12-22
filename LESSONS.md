@@ -35,6 +35,7 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/ini-check/ (its self-test) · cause: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: configparser.DuplicateSectionError (ini_check.py:27); configparser.Duplicate… · closed 2026-12-22 10:43 UTC by base-check 3eafac47528aa4dd3027bd13ecbc48fc21146dc8 · source: record-v1 repair rp-86-t-ini-check
 - Repaired tools/file-hash-check/ (its self-test) · cause: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: the module socket (self_test.py:5); socket (self_test.py:15); sys.path (self… · closed 2026-12-22 01:09 UTC by base-check e77b91036d96c1b1f2a51ca8f9eade85e3eafe55 · source: record-v1 repair rp-86-t-file-hash-check
 - Repaired its pay-outside play · cause: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). · closed 2026-12-21 18:29 UTC by skip skip:step:own-outside-20261221T182920Z · source: record-v1 repair rp-86-s-pay-outside
 - Repaired tools/jsonl-check/ (its self-test) · cause: FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False} · closed 2026-12-21 09:41 UTC by base-check 154924654901e4110c9b8d64883e89bb32e7218f · source: record-v1 repair rp-86-t-jsonl-check
@@ -43,7 +44,6 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 - Repaired tools/failure-diff/ (its self-test) · cause: FAIL 56. failing_lines char cap missing/timeout synth · closed 2026-12-12 03:33 UTC by base-check 8b440d62689ff9e6bb82d77794c8577c50c2ca8f · source: record-v1 repair rp-86-t-failure-diff
 - Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-12 01:25 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:324 · source: record-v1 repair rp-86-s-build-tool
 - Repaired tools/status-json/ (its self-test) · cause: FAIL 57. quiet json scan mixed exit1 parse · closed 2026-12-11 15:33 UTC by base-check ec82f5103570dc8440a8b3569aef0b4669b1d73c · source: record-v1 repair rp-86-t-status-json
-- Repaired tools/space-mcp-config-from-ref/ (its self-test) · cause: FAIL 53. validate positive streamable · closed 2026-12-09 16:21 UTC by base-check 2b3dbf87466ab9154b291416761ab0aa7f8b9c60 · source: record-v1 repair rp-86-t-space-mcp-config-from-ref
 
 ## Recalled from earlier
 
