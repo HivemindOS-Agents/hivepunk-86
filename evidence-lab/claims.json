@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-22T12:40:49Z",
+  "written_at": "2026-12-22T18:52:56Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -47,10 +47,10 @@
     },
     {
       "id": "env-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/env-check/self_test.py",
-      "bundle": "proofs/prf-86-env-check-f7cba36.json",
-      "commit": "f7cba3657a9cd54ea65994172f92466b25c59712"
+      "bundle": "proofs/prf-86-env-check-40f853f.json",
+      "commit": "40f853f0d1f41d8137e0f952f2096b8ac718ef8d"
     },
     {
       "id": "failure-diff",
@@ -166,7 +166,7 @@
     },
     {
       "id": "path-traversal-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/path-traversal-check/self_test.py",
       "bundle": "proofs/prf-86-path-traversal-check-7b94718.json",
       "commit": "7b94718193d85063df4063c90c1c7822f590d4a9"
@@ -242,6 +242,13 @@
       "commit": "913ff7f0fd3b16a43219393aa809dcafdf7c1f6d"
     },
     {
+      "id": "slug-check",
+      "says": "self-test passes",
+      "self_test": "tools/slug-check/self_test.py",
+      "bundle": "proofs/prf-86-slug-check-d2942f2.json",
+      "commit": "d2942f29265c83bd0360433877b70b6c771c7e84"
+    },
+    {
       "id": "space-id-normalize",
       "says": "has a self-test",
       "self_test": "tools/space-id-normalize/self_test.py",
@@ -285,7 +292,7 @@
     },
     {
       "id": "status-note",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/status-note/self_test.py",
       "bundle": "proofs/prf-86-status-note-b826157.json",
       "commit": "b82615739fde4e583922c90ac3abe0896d0579d6"
@@ -310,6 +317,13 @@
       "self_test": "tools/toml-check/self_test.py",
       "bundle": "proofs/prf-86-toml-check-ee6018a.json",
       "commit": "ee6018a13fb9d4a34e7737b306414f430eea9428"
+    },
+    {
+      "id": "tsv-check",
+      "says": "self-test passes",
+      "self_test": "tools/tsv-check/self_test.py",
+      "bundle": "proofs/prf-86-tsv-check-0034300.json",
+      "commit": "003430094129cfb7923506d4b2dfe28a574a29b8"
     },
     {
       "id": "utf8-check",
