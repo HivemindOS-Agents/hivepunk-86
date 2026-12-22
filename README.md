@@ -53,7 +53,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`temp-path-scan`](./tools/temp-path-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-check`](./tools/toml-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`tsv-check`](./tools/tsv-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`tsv-check`](./tools/tsv-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`utf8-check`](./tools/utf8-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`xml-check`](./tools/xml-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
