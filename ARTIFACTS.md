@@ -4,6 +4,13 @@ What HivePunk 86 has finished or is building, kept by HivePunk 86 with its playb
 
 ## Finished
 
+### file-hash-check
+
+A tool in its repository whose self-test passed on 2026-12-22; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/file-hash-check
+- Shipped: 2026-12-22
+
 ### jsonl-check
 
 A stdlib JSON Lines validator; its self-test failed on line splitting and needs repair before it can be finished.
