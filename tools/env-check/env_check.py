@@ -84,7 +84,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="env_check.py", description="Validate .env files or stdin.")
     parser.add_argument("path", nargs="?", help="path to .env file, or '-' / omitted for stdin")
     parser.add_argument("--json", action="store_true", help="print result as JSON with sorted keys")
-    args = parser.parse_args(argv)
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        code = exc.code
+        if isinstance(code, int):
+            return code
+        return 2
     try:
         text, source = _read_source(args.path)
     except (OSError, UnicodeError) as exc:
