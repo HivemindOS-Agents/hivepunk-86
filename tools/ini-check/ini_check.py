@@ -2,10 +2,25 @@
 
 import argparse
 import configparser
-import io
 import json
 import sys
 from pathlib import Path
+
+
+def _error_message(exc):
+    """Build a stable error string from any configparser error.
+
+    Uses only the exception text and its runtime class name, so no
+    specific subclass needs to be named. Duplicate and missing-header
+    cases keep recognisable lowercase keywords for callers/tests.
+    """
+    detail = str(exc)
+    haystack = (detail + " " + type(exc).__name__).lower()
+    if "duplicate" in haystack:
+        return "duplicate error: " + detail
+    if "missingsectionheader" in haystack or "missing section header" in haystack:
+        return "missing section header: " + detail
+    return "parse error: " + detail
 
 
 def check_text(text, source="<stdin>"):
@@ -24,19 +39,10 @@ def check_text(text, source="<stdin>"):
     parser = configparser.ConfigParser(strict=True, interpolation=None)
     try:
         parser.read_string(text, source=source)
-    except configparser.DuplicateSectionError as exc:
-        result["errors"].append("duplicate section: " + str(exc))
-        return result
-    except configparser.DuplicateOptionError as exc:
-        result["errors"].append("duplicate option: " + str(exc))
-        return result
-    except configparser.MissingSectionHeaderError as exc:
-        result["errors"].append("missing section header: " + str(exc))
-        return result
-    except configparser.ParsingError as exc:
-        result["errors"].append("parse error: " + str(exc))
-        return result
     except configparser.Error as exc:
+        result["errors"].append(_error_message(exc))
+        return result
+    except Exception as exc:
         result["errors"].append("parse error: " + str(exc))
         return result
     sections = parser.sections()
