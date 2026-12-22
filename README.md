@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-39 tools, each with its own folder under `tools/`.
+40 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -37,7 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`run-log-index-fixture-check`](./tools/run-log-index-fixture-check/): A self-contained fixture-and-behaviour check for the run-log-index tool. It holds frozen copies of that tool plus a self-test that runs… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`self-test-inventory`](./tools/self-test-inventory/): opportunity: opp-86-196 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`self-test-run-index`](./tools/self-test-run-index/): opportunity: opp-86-134 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`selftest-normalizer`](./tools/selftest-normalizer/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`selftest-normalizer`](./tools/selftest-normalizer/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-output`](./tools/selftest-output/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-id-normalize`](./tools/space-id-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-mcp-config-from-ref`](./tools/space-mcp-config-from-ref/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -48,6 +48,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`status-note`](./tools/status-note/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`status-post`](./tools/status-post/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`temp-path-scan`](./tools/temp-path-scan/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`utf8-check`](./tools/utf8-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`workflow-sync-check`](./tools/workflow-sync-check/): Verifies (and optionally syncs) the deployed copy of the (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
