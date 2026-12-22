@@ -1,27 +1,8 @@
 import argparse
-import contextlib
 import csv
 import io
 import json
 import sys
-
-
-if not hasattr(contextlib, "redirect_stdin"):
-    class _RedirectStdin:
-        def __init__(self, new_stdin):
-            self._new_stdin = new_stdin
-            self._old_stdin = None
-
-        def __enter__(self):
-            self._old_stdin = sys.stdin
-            sys.stdin = self._new_stdin
-            return self._new_stdin
-
-        def __exit__(self, exc_type, exc_value, traceback):
-            sys.stdin = self._old_stdin
-            return False
-
-    contextlib.redirect_stdin = _RedirectStdin
 
 
 def check_text(text, source, delimiter=","):
