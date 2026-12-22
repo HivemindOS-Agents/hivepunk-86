@@ -3,18 +3,21 @@ import csv_check
 import io
 import json
 import pathlib
+import sys
 import tempfile
 
 
 def run_main(argv, stdin_text=None):
     out = io.StringIO()
     err = io.StringIO()
-    if stdin_text is None:
+    old_stdin = sys.stdin
+    try:
+        if stdin_text is not None:
+            sys.stdin = io.StringIO(stdin_text)
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = csv_check.main(argv)
-    else:
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err), contextlib.redirect_stdin(io.StringIO(stdin_text)):
-            code = csv_check.main(argv)
+    finally:
+        sys.stdin = old_stdin
     return code, out.getvalue(), err.getvalue()
 
 
@@ -43,20 +46,16 @@ def main():
         assert code == 0, (code, out)
         parsed = json.loads(out)
         assert parsed["valid"] is True and parsed["sources"][0]["rows"] == 1, parsed
-        # Sorted keys: re-dumping parsed with sort_keys must match emitted ordering of top keys.
         assert out.index('"sources"') < out.index('"valid"'), out
         code, _, _ = run_main([str(pathlib.Path(tmp) / "missing.csv")])
         assert code == 2, code
         code, out, _ = run_main(["-"], stdin_text="a,b\n1,2\n")
         assert code == 0 and "<stdin>" in out, (code, out)
-        code, _, _ = run_main(["--delimiter", ";;", str(good)]) if False else (None, None, None)
-        # Bad delimiter length must exit 2 via argparse SystemExit.
         try:
             run_main(["--delimiter", ";;", str(good)])
             raise AssertionError("expected SystemExit")
         except SystemExit as exc:
             assert exc.code == 2, exc.code
-        # Bad flag also exits 2 via argparse.
         try:
             run_main(["--no-such-flag"])
             raise AssertionError("expected SystemExit")
