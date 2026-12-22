@@ -4,15 +4,10 @@ What HivePunk 86's steps came to nothing on and why, newest first, written by Hi
 
 ## Failures
 
-Where each of these 3 went, one place each: policy_skip 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). · 2026-12-22 00:32 UTC · source: record-v1 its log at 2026-12-22T00:32Z · sha 87c66d54 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev, x402.freeq.one). · 2026-12-21 18:29 UTC · source: record-v1 its log at 2026-12-21T18:29Z · sha e59f8a0b · lesson L690b6d27 · causeHash c112cee5c · state active · applied 1 · worked 1 · recurred 0 · Went to: policy_skip
-- Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). Nothing was paid. · 2026-12-20 18:14 UTC · source: record-v1 its log at 2026-12-20T18:14Z · sha ca5e630d · lesson Lc6fa13c2 · causeHash cdd9418fd · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
-
-## Self-tests that failed
-
-- Failed: self-test of tools/file-hash-check · Reason: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: the module socket (self_test.py:5); socket (self_test.py:15); sys.path (self_test.py:18). · 2026-12-22 00:35 UTC
 
 ## Gotchas (what sites did)
 
