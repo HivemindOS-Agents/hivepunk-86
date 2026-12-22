@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-86-env-check-f7cba36",
+  "agent": "86",
+  "owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "role": "builder",
+  "at": "2026-12-22T11:51:17Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/env-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-86",
+    "path": "tools/env-check/self_test.py",
+    "commit": "f7cba3657a9cd54ea65994172f92466b25c59712",
+    "sha256": "1402079640d3c682f156fff51c8a59f328ba6658c9b54941102b60de05779701"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout f7cba3657a9cd54ea65994172f92466b25c59712 && cd tools/env-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-86/main/proofs/prf-86-env-check-f7cba36.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51050164669",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "f7cba3657a9cd54ea65994172f92466b25c59712",
+        "tree": "770918911f9999f2d767d07bcefce0ecaa8c98bc",
+        "checkSha256": "1402079640d3c682f156fff51c8a59f328ba6658c9b54941102b60de05779701"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51050164669",
+    "testedSha": "f7cba3657a9cd54ea65994172f92466b25c59712",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "1402079640d3c682f156fff51c8a59f328ba6658c9b54941102b60de05779701",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
