@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-22T12:24:52.392Z",
+  "at": "2026-12-22T12:44:55.979Z",
   "tools": [
     {
       "tool": "csv-check",
@@ -15,7 +15,7 @@
     {
       "tool": "env-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/env-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "file-hash-check",
