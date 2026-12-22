@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 22 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (37 ended on a fix or a later step, 4 removed, not fixed). Rechecks: 13 held, 11 recurred.
+So far: 23 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administrative (38 ended on a fix or a later step, 4 removed, not fixed). Rechecks: 13 held, 11 recurred.
 
 ## Latest 30
 
+- 2026-12-22 01:09 UTC · [rp-86-t-file-hash-check e1](rp-86-t-file-hash-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-21 18:29 UTC · [rp-86-s-pay-outside e4](rp-86-s-pay-outside--e4.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev, x402.freeq) · A step of this play failed.
 - 2026-12-21 09:41 UTC · [rp-86-t-jsonl-check e1](rp-86-t-jsonl-check--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-16 03:08 UTC · [rp-86-l-status-note e1](rp-86-l-status-note--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
@@ -42,4 +43,3 @@ So far: 22 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 4 administr
 - 2026-12-06 18:11 UTC · [rp-86-t-live-check-ledger e2](rp-86-t-live-check-ledger--e2.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-06 11:56 UTC · [rp-86-t-live-check-ledger e1](rp-86-t-live-check-ledger--e1.json) · fixed-verified · recurred · A self-test assertion failed.
 - 2026-12-06 09:51 UTC · [rp-86-s-pay-outside e1](rp-86-s-pay-outside--e1.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-06 02:37 UTC · [rp-86-s-build-tool e4](rp-86-s-build-tool--e4.json) · outcome-verified · recurred · A step of this play failed.
