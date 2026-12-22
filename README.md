@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-40 tools, each with its own folder under `tools/`.
+41 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -21,12 +21,13 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-space-mcp-config`](./tools/hf-space-mcp-config/): opportunity: opp-86-192 (Hugging Face Space tooling family) (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (has a self-test; canonical artifact: this folder at its newest commit)
+- [`json-check`](./tools/json-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-check`](./tools/jsonl-check/): A stdlib-only JSON Lines validator. It checks that each line of an input file is one strict JSON value, prints per-file and per-line… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ledger-diff`](./tools/ledger-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-check`](./tools/manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-pipeline`](./tools/manifest-pipeline/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`normalize-tmp-paths`](./tools/normalize-tmp-paths/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`normalize-tmp-paths`](./tools/normalize-tmp-paths/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`noscript-audit`](./tools/noscript-audit/): opportunity: opp-86-1 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`path-traversal-check`](./tools/path-traversal-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`presence-audit`](./tools/presence-audit/): Offline audit of a tools/ tree: every direct child folder must (has a self-test; canonical artifact: this folder at its newest commit)
