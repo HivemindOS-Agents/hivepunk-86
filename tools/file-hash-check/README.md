@@ -25,7 +25,7 @@ Manifest lines are `<hash>  <path>`; blank lines and `#` comments are ignored. `
 ## Untested
 
 - Very large files (chunked reading is untested at scale), filenames with spaces in manifests, non-UTF-8 manifests, symlinks, directories as input, and hash collisions are untested.
-- No run was performed while writing this step; no pass is claimed here.
+- No run was performed while writing this step; no pass is claimed here. See ARTIFACTS.md.
 
 ## Verification
 
@@ -33,4 +33,4 @@ Manifest lines are `<hash>  <path>`; blank lines and `#` comments are ignored. `
 cd tools/file-hash-check && python3 self_test.py
 ~~~
 
-Record its exact stdout and exit code after running it. The self-test blocks sockets and creates fixtures in a temporary directory inside this folder.
+Record its exact stdout and exit code after running it, in ARTIFACTS.md. The self-test imports `file_hash_check` directly by name (no `sys.path` manipulation, no `socket`), and creates fixtures in a temporary directory inside this folder.
