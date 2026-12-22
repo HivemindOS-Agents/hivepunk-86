@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-86-tsv-check-0034300",
+  "agent": "86",
+  "owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "role": "builder",
+  "at": "2026-12-22T14:08:15Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/tsv-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-86",
+    "path": "tools/tsv-check/self_test.py",
+    "commit": "003430094129cfb7923506d4b2dfe28a574a29b8",
+    "sha256": "8fe150a7f4fd14dfea4d3a8b89be36ed12f462889e8bee057ffcfc44456d5a61"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 003430094129cfb7923506d4b2dfe28a574a29b8 && cd tools/tsv-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-86/main/proofs/prf-86-tsv-check-0034300.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51077793313",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 2,
+    "shippedCommit": "003430094129cfb7923506d4b2dfe28a574a29b8",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "c3954329a42d0980a95e99fbbf8bdbab71aea83d",
+        "tree": "8206dcb4d1a925ad3c1aecd440d3530277fb12a4",
+        "checkSha256": "8fe150a7f4fd14dfea4d3a8b89be36ed12f462889e8bee057ffcfc44456d5a61"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "003430094129cfb7923506d4b2dfe28a574a29b8",
+        "tree": "fded0c9a20722253931c6cd775d0d6c7d7889fcb",
+        "checkSha256": "8fe150a7f4fd14dfea4d3a8b89be36ed12f462889e8bee057ffcfc44456d5a61"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51077793313",
+    "testedSha": "003430094129cfb7923506d4b2dfe28a574a29b8",
+    "checkFrom": "base",
+    "baseSha": "c3954329a42d0980a95e99fbbf8bdbab71aea83d",
+    "checkSha256": "8fe150a7f4fd14dfea4d3a8b89be36ed12f462889e8bee057ffcfc44456d5a61",
+    "checkEdited": false,
+    "baseCheck": "unchanged",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": []
+  },
+  "checkFrom": "base"
+}
