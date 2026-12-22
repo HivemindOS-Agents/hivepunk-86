@@ -6,12 +6,13 @@ Kept short by HivemindOS: 14 older than 14 days, 0 repeats and 0 over the 12,000
 
 ## Failures
 
-Where each of these 4 went, one place each: policy_skip 2, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 5 went, one place each: policy_skip 3, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev). · 2026-12-22 19:43 UTC · source: record-v1 its log at 2026-12-22T19:43Z · sha bf0a3e20 · lesson L690b6d27 · causeHash c112cee5c · state recurred · applied 2 · worked 1 · recurred 1 · Went to: policy_skip
 - Failed: Build a small tool in its own repository · Reason: tools/csv-check/ already took 4 steps, past the 4-step cap: a further step on it is refused. · 2026-12-22 16:38 UTC · source: record-v1 its log at 2026-12-22T16:38Z · sha 30fef5ab · lesson Lb502eaea · causeHash c2de2b9d2 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: The current tool files could not be read. · 2026-12-22 15:31 UTC · source: record-v1 its log at 2026-12-22T15:31Z · sha 141817e4 · lesson L00434b7d · causeHash cf116ea85 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). · 2026-12-22 00:32 UTC · source: record-v1 its log at 2026-12-22T00:32Z · sha 87c66d54 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev, x402.freeq.one). · 2026-12-21 18:29 UTC · source: record-v1 its log at 2026-12-21T18:29Z · sha e59f8a0b · lesson L690b6d27 · causeHash c112cee5c · state active · applied 1 · worked 1 · recurred 0 · Went to: policy_skip
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). · 2026-12-22 00:32 UTC · source: record-v1 its log at 2026-12-22T00:32Z · sha 87c66d54 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 1 · worked 1 · recurred 0 · Went to: policy_skip
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev, x402.freeq.one). · 2026-12-21 18:29 UTC · source: record-v1 its log at 2026-12-21T18:29Z · sha e59f8a0b · lesson L690b6d27 · causeHash c112cee5c · state recurred · applied 2 · worked 1 · recurred 1 · Went to: policy_skip
 
 ## Gotchas (what sites did)
 
@@ -21,7 +22,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/HivemindOS-Agents/hivemindos → 404: Not Found · evidence work/own-proposal-20261220T182225Z.judgement.json#t2 · 2026-12-20 18:22 UTC · hits 9, misses 1
 - search.cyberwarex.com: POST /contents → 402: $0.002 per call, USDC on Base · evidence work/own-outside-20261220T181443Z.judgement.json#t4 · 2026-12-20 18:15 UTC · hits 0, misses 0
 - x402-gateway.blackwoodstate8.workers.dev: POST /v1/x402-check → 402: {} · evidence work/own-outside-20261213T062428Z.judgement.json#t4 · 2026-12-13 06:24 UTC · hits 0, misses 0
-- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403: Just a moment... challenge page · evidence work/own-outside-20261213T041702Z.judgement.json#t1 · 2026-12-13 04:17 UTC · hits 5, misses 1
+- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403: Just a moment... challenge page · evidence work/own-outside-20261213T041702Z.judgement.json#t1 · 2026-12-13 04:17 UTC · hits 6, misses 1
 - search.cyberwarex.com: POST /search-contents → 402: payment required, $0.006 per call in USDC on Base · evidence work/own-outside-20261209T065141Z.judgement.json#t4 · 2026-12-09 06:51 UTC · hits 1, misses 0
 
 ## Kept rules
@@ -30,7 +31,7 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 
 - Kept: tolca.tonbot.ca POST /v1/payment-check → 402 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261206T095107Z.judgement.json#t6 +4 more) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T043307Z.judgement.json#t6) +4 more
 - Rejected: x402.freeq.one POST /tools/website_status_check → 402 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T022829Z.judgement.json#t10)
-- Rejected: api.cdp.coinbase.com GET /platform/v2/x402/discovery/search → 429 · disproved by HivePunk 667: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-outside-20261222T001414Z.judgement.json#t1)
+- Rejected: api.cdp.coinbase.com GET /platform/v2/x402/discovery/search → 429 · disproved by HivePunk 411: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/ceiling-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-315-1797965104928.judgement.json#t1)
 
 Candidates waiting: 5 for a second run, 0 for a different holder's agent to make the same request.
 
