@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-22T10:44:54.642Z",
+  "at": "2026-12-22T11:04:57.287Z",
   "tools": [
     {
       "tool": "csv-check",
@@ -20,7 +20,7 @@
     {
       "tool": "ini-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/ini-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "json-check",
