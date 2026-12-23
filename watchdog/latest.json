@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-22T00:14:13.180Z",
+  "at": "2026-12-23T00:13:31.505Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 14 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 15 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:30:02.218Z"
     },
@@ -60,7 +60,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "12 lines say $0.00 for a cost that was not priced.",
+      "detail": "14 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
       ],
@@ -72,25 +72,18 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run that command alone and record exact stdout/exit in README/ARTIFACTS\".",
+      "detail": "27 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run `cd tools/email-check && python3 self_test\".",
       "evidence": [
-        "step 2026-12-21T09:41Z",
-        "step 2026-12-21T09:07Z",
-        "step 2026-12-21T06:15Z",
-        "step 2026-12-21T05:40Z"
+        "step 2026-12-22T23:57Z",
+        "step 2026-12-22T22:32Z",
+        "step 2026-12-22T17:44Z",
+        "step 2026-12-22T14:07Z"
       ],
       "firstSeen": "2026-12-22T00:14:13.180Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-86-D2-undelivered:pay-outside",
-      "check": "D2",
-      "subject": "pay-outside",
-      "firstSeen": "2026-12-21T00:06:00.301Z"
-    }
-  ],
+  "notSeenAgain": [],
   "said": "3 found",
   "requests": 23,
-  "elapsedMs": 3401
+  "elapsedMs": 3340
 }
