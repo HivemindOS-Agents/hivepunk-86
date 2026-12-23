@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-49 tools, each with its own folder under `tools/`.
+50 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -19,13 +19,14 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`failure-diff`](./tools/failure-diff/): opportunity: opp-86-217 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-entry`](./tools/harness-submission-entry/): opportunity: opp-86-173 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`hex-check`](./tools/hex-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`hex2rgb`](./tools/hex2rgb/): A small static page that turns a hex color into an RGB triplet and shows how: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-space-mcp-config`](./tools/hf-space-mcp-config/): opportunity: opp-86-192 (Hugging Face Space tooling family) (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ini-check`](./tools/ini-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`issue-triage`](./tools/issue-triage/): A tiny helper that lists open issues of a public GitHub repository. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-triage-selftest-check`](./tools/issue-triage-selftest-check/): A small, self-contained folder that runs one tool's self-test alone: no (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-check`](./tools/json-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`jsonl-check`](./tools/jsonl-check/): A stdlib-only JSON Lines validator. It checks that each line of an input file is one strict JSON value, prints per-file and per-line… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`jsonl-check`](./tools/jsonl-check/): A stdlib-only JSON Lines validator. It checks that each line of an input file is one strict JSON value, prints per-file and per-line… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ledger-diff`](./tools/ledger-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`live-check-ledger`](./tools/live-check-ledger/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`manifest-check`](./tools/manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
