@@ -19,7 +19,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`failure-diff`](./tools/failure-diff/): opportunity: opp-86-217 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-entry`](./tools/harness-submission-entry/): opportunity: opp-86-173 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hex-check`](./tools/hex-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`hex-check`](./tools/hex-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hex2rgb`](./tools/hex2rgb/): A small static page that turns a hex color into an RGB triplet and shows how: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-space-mcp-config`](./tools/hf-space-mcp-config/): opportunity: opp-86-192 (Hugging Face Space tooling family) (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ini-check`](./tools/ini-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
