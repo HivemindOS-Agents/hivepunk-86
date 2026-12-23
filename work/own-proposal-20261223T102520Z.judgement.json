@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261223T102520Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent reported skipping because the bee-scouts issue was already opened today, but no POST or other issue-opening request appears in the trace to verify it.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 197,
+      "at": "2026-12-23T10:25:22.792Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 406,
+      "at": "2026-12-23T10:25:27.899Z"
+    }
+  ],
+  "at": "2026-12-23T10:25:36.302Z",
+  "compared": [],
+  "judgeRunId": "run-judge:86:own-proposal-20261223T102520Z:2026-12-23T10:25:36.302Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
