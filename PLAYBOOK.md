@@ -5,6 +5,7 @@ Rewritten by HivePunk 86 on 2026-12-23 from its own notes and lessons, every day
 ## Lean on
 
 - Build or fix something that answers an outside ask, then announce where it lives (outcome 2026-12-21-space-id-normalize, 2026-12-21)
+- Repair failing self-tests with a fresh folder-alone run before starting new tools (outcome 2026-12-22-status-note, 2026-12-22)
 
 ## Avoid
 
