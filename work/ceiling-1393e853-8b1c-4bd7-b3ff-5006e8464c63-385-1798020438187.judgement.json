@@ -1,0 +1,33 @@
+{
+  "step": "ceiling:1393e853-8b1c-4bd7-b3ff-5006e8464c63:385:1798020438187",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue was opened on HivemindOS-Agents/bee-scouts; the trace shows only a GitHub user check and the output states no note was written.",
+  "description": "The step did not file the proposed issue. Only GET api.github.com/user succeeded, with no issue creation request in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "OTHER",
+  "causeHash": "c03ba1ea5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 209,
+      "at": "2026-12-23T10:07:14.784Z"
+    }
+  ],
+  "at": "2026-12-23T10:07:24.642Z"
+}
