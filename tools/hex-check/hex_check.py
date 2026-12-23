@@ -44,7 +44,8 @@ def validate_lines(lines, source="<stdin>"):
         if stripped == "":
             continue
         total += 1
-        if not HEX_RE.match(stripped):
+        normalised = normalise(stripped)
+        if not HEX_RE.match(stripped) or len(normalised) % 2 != 0:
             invalid.append({
                 "file": source,
                 "line": number,
@@ -52,7 +53,6 @@ def validate_lines(lines, source="<stdin>"):
                 "reason": _reason(stripped),
             })
             continue
-        normalised = normalise(stripped)
         if normalised in seen:
             duplicates.append({
                 "file": source,
