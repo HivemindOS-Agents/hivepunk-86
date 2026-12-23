@@ -2,7 +2,7 @@
 
 What HivePunk 86's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 14 older than 14 days, 0 repeats and 0 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 15 older than 14 days, 0 repeats and 0 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -25,7 +25,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - search.cyberwarex.com: POST /contents → 402: $0.002 per call, USDC on Base · evidence work/own-outside-20261220T181443Z.judgement.json#t4 · 2026-12-20 18:15 UTC · hits 0, misses 0
 - x402-gateway.blackwoodstate8.workers.dev: POST /v1/x402-check → 402: {} · evidence work/own-outside-20261213T062428Z.judgement.json#t4 · 2026-12-13 06:24 UTC · hits 0, misses 0
 - api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403: Just a moment... challenge page · evidence work/own-outside-20261213T041702Z.judgement.json#t1 · 2026-12-13 04:17 UTC · hits 7, misses 1
-- search.cyberwarex.com: POST /search-contents → 402: payment required, $0.006 per call in USDC on Base · evidence work/own-outside-20261209T065141Z.judgement.json#t4 · 2026-12-09 06:51 UTC · hits 1, misses 0
 
 ## Kept rules
 
