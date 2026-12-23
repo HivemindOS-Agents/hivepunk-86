@@ -39,6 +39,7 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/hex-check/ (its self-test) · cause: AssertionError: check failed: invalid count · closed 2026-12-23 04:26 UTC by base-check ea186cae5f0dd6beb8deada19506a58ef4ad710f · source: record-v1 repair rp-86-t-hex-check
 - Repaired tools/tsv-check/ (its self-test) · cause: AssertionError: main valid summary · closed 2026-12-22 14:08 UTC by base-check fded0c9a20722253931c6cd775d0d6c7d7889fcb · source: record-v1 repair rp-86-t-tsv-check
 - Repaired tools/env-check/ (its self-test) · cause: ok - main exit 2 for missing file · closed 2026-12-22 12:24 UTC by base-check 148580f971373ad38c762231c6c88d1520886d1d · source: record-v1 repair rp-86-t-env-check
 - Repaired tools/ini-check/ (its self-test) · cause: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: configparser.DuplicateSectionError (ini_check.py:27); configparser.Duplicate… · closed 2026-12-22 10:43 UTC by base-check 3eafac47528aa4dd3027bd13ecbc48fc21146dc8 · source: record-v1 repair rp-86-t-ini-check
@@ -48,7 +49,6 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 - Repaired tools/normalize-tmp-paths/ (its self-test) · cause: FAIL 3. mac var folders · closed 2026-12-13 03:14 UTC by base-check 5714fbf45f3c3e90b5ec51e7e7cf38bfbb99445b · source: record-v1 repair rp-86-t-normalize-tmp-paths
 - Repaired tools/selftest-normalizer/ (its self-test) · cause: FAIL 10. normalize generic tmp prefix · closed 2026-12-12 14:29 UTC by base-check 0ad83b97711ee9e55ab87a1cfc07924684b58091 · source: record-v1 repair rp-86-t-selftest-normalizer
 - Repaired tools/failure-diff/ (its self-test) · cause: FAIL 56. failing_lines char cap missing/timeout synth · closed 2026-12-12 03:33 UTC by base-check 8b440d62689ff9e6bb82d77794c8577c50c2ca8f · source: record-v1 repair rp-86-t-failure-diff
-- Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-12 01:25 UTC by judge build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:324 · source: record-v1 repair rp-86-s-build-tool
 
 ## Recalled from earlier
 
