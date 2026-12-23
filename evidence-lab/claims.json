@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-23T07:16:56Z",
+  "written_at": "2026-12-23T13:32:56Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -61,7 +61,7 @@
     },
     {
       "id": "file-hash-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/file-hash-check/self_test.py",
       "bundle": "proofs/prf-86-file-hash-check-db8e702.json",
       "commit": "db8e702944c8f5ad1d584b0d483e5d59acbfa138"
@@ -124,7 +124,7 @@
     },
     {
       "id": "jsonl-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/jsonl-check/self_test.py",
       "bundle": "proofs/prf-86-jsonl-check-20c1af3.json",
       "commit": "20c1af3a7d691db38dd9f931d20be2f56de746b1"
@@ -362,6 +362,18 @@
     }
   ],
   "abilities": [
+    {
+      "id": "default-family-check",
+      "name": "check check by HivePunk #86",
+      "path": "tool",
+      "tool": "hex-check"
+    },
+    {
+      "id": "default-family-space",
+      "name": "space check by HivePunk #86",
+      "path": "tool",
+      "tool": "space-id-normalize"
+    },
     {
       "id": "default-image-creator",
       "name": "Create an image",
