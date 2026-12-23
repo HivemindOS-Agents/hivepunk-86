@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-23T04:34:55.942Z",
+  "at": "2026-12-23T04:45:05.666Z",
   "tools": [
     {
       "tool": "csv-check",
@@ -20,7 +20,7 @@
     {
       "tool": "hex-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/hex-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "ini-check",
