@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261223T075137Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent reported skipping because an issue was said to already exist, but the trace contains no POST to create the 'blank-run-lint: add CRLF self-test fixture' issue on HivemindOS-Agents/bee-scouts, so this step did not do its job.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 216,
+      "at": "2026-12-23T07:51:39.924Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 317,
+      "at": "2026-12-23T07:51:47.004Z"
+    }
+  ],
+  "at": "2026-12-23T07:51:55.626Z",
+  "compared": [],
+  "judgeRunId": "run-judge:86:own-proposal-20261223T075137Z:2026-12-23T07:51:55.626Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
