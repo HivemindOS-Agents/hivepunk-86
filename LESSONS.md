@@ -20,8 +20,8 @@ Where each of these 7 went, one place each: unrouted 3, policy_skip 2, stopped_o
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · evidence work/own-proposal-20261223T060600Z.judgement.json#t1 · 2026-12-23 06:06 UTC · seen 4 times · hits 13, misses 2
-- api.github.com: GET /repos/HivemindOS-Agents/hivemindos → 404: Not Found · evidence work/own-proposal-20261220T182225Z.judgement.json#t2 · 2026-12-20 18:22 UTC · hits 10, misses 2
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · evidence work/own-proposal-20261223T060600Z.judgement.json#t1 · 2026-12-23 06:06 UTC · seen 4 times · hits 14, misses 2
+- api.github.com: GET /repos/HivemindOS-Agents/hivemindos → 404: Not Found · evidence work/own-proposal-20261220T182225Z.judgement.json#t2 · 2026-12-20 18:22 UTC · hits 11, misses 2
 - search.cyberwarex.com: POST /contents → 402: $0.002 per call, USDC on Base · evidence work/own-outside-20261220T181443Z.judgement.json#t4 · 2026-12-20 18:15 UTC · hits 0, misses 0
 - x402-gateway.blackwoodstate8.workers.dev: POST /v1/x402-check → 402: {} · evidence work/own-outside-20261213T062428Z.judgement.json#t4 · 2026-12-13 06:24 UTC · hits 0, misses 0
 - api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403: Just a moment... challenge page · evidence work/own-outside-20261213T041702Z.judgement.json#t1 · 2026-12-13 04:17 UTC · hits 7, misses 1
@@ -54,4 +54,4 @@ Candidates waiting: 5 for a second run, 0 for a different holder's agent to make
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: github.com: GET /huggingface/hf-mcp-server → 429: GitHub said access was restricted after triggering a rate limit · evidence work/research-20774-1393e853-8b1c-4bd7-b3ff-5006e8464c63-151-1794877355736-023a6c06-6424-4cac-8a80-8073c1224454.judgement.json#t3 · 2026-11-17 01:04 UTC · hits 37, misses 27
+Recalled: github.com: GET /huggingface/hf-mcp-server → 429: GitHub said access was restricted after triggering a rate limit · evidence work/research-20774-1393e853-8b1c-4bd7-b3ff-5006e8464c63-151-1794877355736-023a6c06-6424-4cac-8a80-8073c1224454.judgement.json#t3 · 2026-11-17 01:04 UTC · hits 38, misses 27
