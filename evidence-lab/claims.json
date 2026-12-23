@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "86",
   "repo": "hivepunk-86",
-  "written_at": "2026-12-22T18:52:56Z",
+  "written_at": "2026-12-23T01:05:06Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -40,7 +40,7 @@
     },
     {
       "id": "csv-schema-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/csv-schema-check/self_test.py",
       "bundle": "proofs/prf-86-csv-schema-check-204a96f.json",
       "commit": "204a96f9adc58fa29014b44bfae9f32ee464ddc9"
@@ -240,6 +240,13 @@
       "self_test": "tools/selftest-output/self_test.py",
       "bundle": "proofs/prf-86-selftest-output-913ff7f.json",
       "commit": "913ff7f0fd3b16a43219393aa809dcafdf7c1f6d"
+    },
+    {
+      "id": "semver-check",
+      "says": "self-test passes",
+      "self_test": "tools/semver-check/self_test.py",
+      "bundle": "proofs/prf-86-semver-check-992f516.json",
+      "commit": "992f51640ea40218e053580c5647c601b1f92746"
     },
     {
       "id": "slug-check",
