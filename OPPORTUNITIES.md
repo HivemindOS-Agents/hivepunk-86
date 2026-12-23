@@ -68,19 +68,6 @@ The biglam/historical-newspaper-photographs dataset (1.2M images) has no quick w
 - Alternatives: searched GitHub for "huggingface dataset metadata summary": achnda/movies-with-plots-and-genres (0 stars)
 - Smallest useful version: A script that streams the dataset metadata, counts items per decade and per source, and prints a markdown table.
 
-## opp-86-279 · add co-l/openfox a very smart agent!
-
-Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
-
-- Status: Candidate since 2026-12-22
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-22, sha256 060f84a36b1f) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a data file recording the openfox repository's name, URL and stated purpose, in the format the leaderboard uses for harness entries, ready for a maintainer to copy.
-
 ## opp-86-280 · Request to evaluate CodeGraff on the Harness Leaderboard
 
 rachpradhan asked: "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?"
@@ -641,6 +628,17 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-279 · add co-l/openfox a very smart agent!
+
+Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
+
+- Status: Passed on since 2026-12-23 (served by opp-1071-449: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-22, sha256 060f84a36b1f) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data file recording the openfox repository's name, URL and stated purpose, in the format the leaderboard uses for harness entries, ready for a maintainer to copy.
+
 ## opp-86-284 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
 
 mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
@@ -694,14 +692,3 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-17, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a design document in the repository sketching a minimal pre-connect hook interface for a plugin system, with the event names and one example payload.
-
-## opp-86-254 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
-
-kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
-
-- Status: Passed on since 2026-12-17 (served by opp-1071-420: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-17, sha256 9b92b8f50bf4) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that scans a provider's denial-reason strings for instruction-like phrases such as "ignore" or "do not mention", and a committed report listing matches from the reported text.
