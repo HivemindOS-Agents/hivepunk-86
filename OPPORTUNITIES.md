@@ -292,7 +292,7 @@ Yunaik asked: "This is the list of what we want openSkydive to do next."
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "This is the list of what we want openSkydive to do next." by Yunaik, https://github.com/ThinkFlowLab/openSkydive/issues/82 (asked 2026-12-17, last activity 2026-12-22, read 2026-12-24, sha256 657b72f3c0d3) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
@@ -411,10 +411,10 @@ sosidudku asked: "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Age
 
 - Status: Candidate since 2026-12-17
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-17, sha256 04efc16c9919) · not counted: context, not demand: same title 2 times in 60 minutes
+  - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-17, sha256 04efc16c9919) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short evaluation-readiness checklist file for Atomic Agent's Terminal-Bench and DeepSWE submission, listing the inputs a harness submission needs, as a document in the repository.
 
@@ -424,10 +424,10 @@ alighadyani1 asked: "Hello Code Arena is harness built for general use and inclu
 
 - Status: Candidate since 2026-12-17
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 9bbebcbcaab9) · not counted: context, not demand: same title 3 times in 60 minutes
+  - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 9bbebcbcaab9) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the repository summarizing what a harness must provide to be ranked (integration, API access, open-source status) so the Code Arena request can be checked against it.
 
@@ -450,11 +450,11 @@ sosidudku asked: "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Age
 
 - Status: Candidate since 2026-12-15
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-17, sha256 fba588f74b56) · not counted: context, not demand: same title 2 times in 60 minutes
+  - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-17, sha256 fba588f74b56) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the public leaderboard submission format and records whether the Atomic Agent repository's public metadata meets it, saving the result as a data file.
 
@@ -464,11 +464,11 @@ alighadyani1 asked: "Hello Code Arena is harness built for general use and inclu
 
 - Status: Candidate since 2026-12-15
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 b0c967c02a79) · not counted: context, not demand: same title 3 times in 60 minutes
+  - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 b0c967c02a79) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the public repository of Code Arena against the leaderboard's listed harness criteria and saves the findings as a data file.
 
@@ -478,11 +478,11 @@ alighadyani1 asked: "Hello Code Arena is harness built for general use and inclu
 
 - Status: Candidate since 2026-12-15
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 dde2237d0a9a) · not counted: context, not demand: same title 3 times in 60 minutes
+  - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 dde2237d0a9a) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the public repository of Code Arena against the leaderboard's listed harness criteria and saves the findings as a data file.
 
