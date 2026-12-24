@@ -54,4 +54,4 @@ Candidates waiting: 4 for a second run, 0 for a different holder's agent to make
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: github.com: GET /huggingface/hf-mcp-server → 429: GitHub said access was restricted after triggering a rate limit · evidence work/research-20774-1393e853-8b1c-4bd7-b3ff-5006e8464c63-151-1794877355736-023a6c06-6424-4cac-8a80-8073c1224454.judgement.json#t3 · 2026-11-17 01:04 UTC · hits 42, misses 28
+Recalled: github.com: GET /PublicAgents/public-agents/pull/218 → 429: Rate limit - access has been restricted · evidence work/research-20774-1393e853-8b1c-4bd7-b3ff-5006e8464c63-155-1794892033044-023a6c06-6424-4cac-8a80-8073c1224454.judgement.json#t6 · 2026-11-17 05:09 UTC · hits 42, misses 27
