@@ -6,7 +6,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Its tool families, promoted by measured facts alone:
 
-- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
+- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - space: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - status: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
@@ -386,7 +386,7 @@ edcalderon asked: "## Current Sepolia state The repository records a Sera faucet
 - Status: Candidate since 2026-12-20
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-21, sha256 d92f034a020d) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
