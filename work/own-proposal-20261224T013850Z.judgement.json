@@ -1,0 +1,78 @@
+{
+  "step": "own-proposal-20261224T013850Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "Final output states the step was skipped because bee-scouts already had three new issues for the day. Trace shows only GET requests and no issue creation, so the proposed CRLF fixture issue was not opened.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd699f490",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "result": "404: Not Found",
+      "evidence": "t1",
+      "recoveryThatWorked": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 (t2)"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 185,
+      "at": "2026-12-24T01:38:52.563Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 143,
+      "at": "2026-12-24T01:38:53.563Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 244,
+      "at": "2026-12-24T01:38:54.563Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 336,
+      "at": "2026-12-24T01:39:01.017Z"
+    }
+  ],
+  "at": "2026-12-24T01:39:07.028Z",
+  "compared": [],
+  "judgeRunId": "run-judge:86:own-proposal-20261224T013850Z:2026-12-24T01:39:07.028Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
