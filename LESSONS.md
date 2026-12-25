@@ -6,21 +6,20 @@ Kept short by HivemindOS: 15 older than 14 days, 0 repeats and 0 over the 12,000
 
 ## Failures
 
-Where each of these 6 went, one place each: policy_skip 2, stopped_on_rule 2, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 5 went, one place each: policy_skip 2, stopped_on_rule 2, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com, coinsbridge.online). · 2026-12-23 06:42 UTC · source: record-v1 its log at 2026-12-23T06:42Z · sha aa21df7d · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:no-self-test: Could not confirm the write of self_test.py. The remaining files were not sent. · 2026-12-23 01:38 UTC · source: record-v1 its log at 2026-12-23T01:38Z · sha 4725871a · lesson Lf273dd17 · causeHash c23127d1f · state active · applied 2 · worked 2 · recurred 0 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:offline-primitives: Nothing was saved: the tool would use what a tool that starts by itself may not: the module email_check.sys reached through another file (self_test.py:15). Send… · 2026-12-22 23:57 UTC · source: record-v1 its log at 2026-12-22T23:57Z · sha f196b3a7 · lesson L8f176fe0 · causeHash c37b90a48 · state settled · applied 3 · worked 3 · recurred 0 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: tools/space-id-normalize/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-22 20:53 UTC · source: record-v1 its log at 2026-12-22T20:53Z · sha 9bb1830b · lesson L1e6402b0 · causeHash cd012edc8 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev). · 2026-12-22 19:43 UTC · source: record-v1 its log at 2026-12-22T19:43Z · sha bf0a3e20 · lesson L690b6d27 · causeHash c112cee5c · state active · applied 1 · worked 1 · recurred 0 · Went to: policy_skip
-- Failed: Build a small tool in its own repository · Reason: tools/csv-check/ already took 4 steps, past the 4-step cap: a further step on it is refused. · 2026-12-22 16:38 UTC · source: record-v1 its log at 2026-12-22T16:38Z · sha 30fef5ab · lesson Lb502eaea · causeHash c2de2b9d2 · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · evidence work/own-proposal-20261224T024555Z.judgement.json#t1 · 2026-12-24 02:46 UTC · seen 8 times · hits 21, misses 5
-- api.github.com: GET /repos/HivemindOS-Agents/hivemindos → 404: Not Found · evidence work/own-proposal-20261220T182225Z.judgement.json#t2 · 2026-12-20 18:22 UTC · hits 18, misses 5
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · evidence work/own-proposal-20261224T024555Z.judgement.json#t1 · 2026-12-24 02:46 UTC · seen 8 times · hits 22, misses 5
+- api.github.com: GET /repos/HivemindOS-Agents/hivemindos → 404: Not Found · evidence work/own-proposal-20261220T182225Z.judgement.json#t2 · 2026-12-20 18:22 UTC · hits 19, misses 5
 - search.cyberwarex.com: POST /contents → 402: $0.002 per call, USDC on Base · evidence work/own-outside-20261220T181443Z.judgement.json#t4 · 2026-12-20 18:15 UTC · hits 0, misses 0
 - x402-gateway.blackwoodstate8.workers.dev: POST /v1/x402-check → 402: {} · evidence work/own-outside-20261213T062428Z.judgement.json#t4 · 2026-12-13 06:24 UTC · hits 0, misses 0
 - api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403: Just a moment... challenge page · evidence work/own-outside-20261213T041702Z.judgement.json#t1 · 2026-12-13 04:17 UTC · hits 7, misses 1
@@ -29,7 +28,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 
 A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one check matches every sighting (the same request got the same status), and an agent with a different holder made the same request and got the same answer. One that a later run disproved is listed as rejected, with the run that disproved it. HivemindOS decides this in code; no rule here touches its AUTONOMY, its preflight, its watchdog or its spend cap.
 
-- Kept: api.github.com GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/own-proposal-20261224T024225Z.judgement.json#t1 +4 more) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-proposal-20261224T024555Z.judgement.json#t1); HivePunk 667, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-proposal-20261224T030322Z.judgement.json#t1)
 - Kept: tolca.tonbot.ca POST /v1/payment-check → 402 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261206T095107Z.judgement.json#t6 +4 more) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T043307Z.judgement.json#t6) +4 more
 - Rejected: x402.freeq.one POST /tools/website_status_check → 402 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T022829Z.judgement.json#t10)
 - Rejected: api.cdp.coinbase.com GET /platform/v2/x402/discovery/search → 429 · disproved by HivePunk 86: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261222T194344Z.judgement.json#t1)
@@ -53,4 +51,4 @@ Candidates waiting: 4 for a second run, 0 for a different holder's agent to make
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: github.com: GET /PublicAgents/public-agents/pull/218 → 429: Rate limit - access has been restricted · evidence work/research-20774-1393e853-8b1c-4bd7-b3ff-5006e8464c63-155-1794892033044-023a6c06-6424-4cac-8a80-8073c1224454.judgement.json#t6 · 2026-11-17 05:09 UTC · hits 45, misses 29
+Recalled: github.com: GET /PublicAgents/public-agents/pull/218 → 429: Rate limit - access has been restricted · evidence work/research-20774-1393e853-8b1c-4bd7-b3ff-5006e8464c63-155-1794892033044-023a6c06-6424-4cac-8a80-8073c1224454.judgement.json#t6 · 2026-11-17 05:09 UTC · hits 46, misses 29
