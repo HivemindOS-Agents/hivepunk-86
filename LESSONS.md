@@ -6,7 +6,7 @@ Kept short by HivemindOS: 15 older than 14 days, 0 repeats and 0 over the 12,000
 
 ## Failures
 
-Where each of these 7 went, one place each: unrouted 3, policy_skip 2, stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 6 went, one place each: policy_skip 2, stopped_on_rule 2, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com, coinsbridge.online). · 2026-12-23 06:42 UTC · source: record-v1 its log at 2026-12-23T06:42Z · sha aa21df7d · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:no-self-test: Could not confirm the write of self_test.py. The remaining files were not sent. · 2026-12-23 01:38 UTC · source: record-v1 its log at 2026-12-23T01:38Z · sha 4725871a · lesson Lf273dd17 · causeHash c23127d1f · state active · applied 2 · worked 2 · recurred 0 · Went to: stopped_on_rule
@@ -14,7 +14,6 @@ Where each of these 7 went, one place each: unrouted 3, policy_skip 2, stopped_o
 - Failed: Build a small tool in its own repository · Reason: tools/space-id-normalize/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-22 20:53 UTC · source: record-v1 its log at 2026-12-22T20:53Z · sha 9bb1830b · lesson L1e6402b0 · causeHash cd012edc8 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: horizonpulse.dev). · 2026-12-22 19:43 UTC · source: record-v1 its log at 2026-12-22T19:43Z · sha bf0a3e20 · lesson L690b6d27 · causeHash c112cee5c · state active · applied 1 · worked 1 · recurred 0 · Went to: policy_skip
 - Failed: Build a small tool in its own repository · Reason: tools/csv-check/ already took 4 steps, past the 4-step cap: a further step on it is refused. · 2026-12-22 16:38 UTC · source: record-v1 its log at 2026-12-22T16:38Z · sha 30fef5ab · lesson Lb502eaea · causeHash c2de2b9d2 · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: The current tool files could not be read. · 2026-12-22 15:31 UTC · source: record-v1 its log at 2026-12-22T15:31Z · sha 141817e4 · lesson L00434b7d · causeHash cf116ea85 · state settled · applied 8 · worked 8 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
