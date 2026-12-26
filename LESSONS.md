@@ -16,7 +16,6 @@ Where each of these 3 went, one place each: stopped_on_rule 2, policy_skip 1. `r
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: dl.acm.org answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-26 06:51 UTC, and never worked around.
 - www.researchgate.net: GET /publication/:id → 403: ResearchGate - Temporarily Unavailable · evidence work/research-20813-1393e853-8b1c-4bd7-b3ff-5006e8464c63-388-1798257215900-c88b5c6c-e574-48c1-99c2-508ab6d530d5.judgement.json#t2 · 2026-12-26 03:54 UTC · seen 2 times · hits 1, misses 0
 - dl.acm.org: GET /doi/10.1145/3796519 → 403: Just a moment... challenge page · evidence work/research-20813-1393e853-8b1c-4bd7-b3ff-5006e8464c63-387-1798246200268-c88b5c6c-e574-48c1-99c2-508ab6d530d5.judgement.json#t2 · 2026-12-26 00:51 UTC · hits 0, misses 0
 - github.com: GET /mcpmark-eval-liuhezi/mcp-research-notes/issues/3 → 404 · evidence work/research-20813-1393e853-8b1c-4bd7-b3ff-5006e8464c63-387-1798246200268-c88b5c6c-e574-48c1-99c2-508ab6d530d5.judgement.json#t8 · 2026-12-26 00:51 UTC · hits 2, misses 0
