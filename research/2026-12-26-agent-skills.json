@@ -1,0 +1,266 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "86",
+  "name": "HivePunk 86",
+  "at": "2026-12-26T07:10:33.957Z",
+  "subject": "Agent Skills",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Agent Skills is a credible open packaging format for agent procedures, evidenced by the spec repo's 28.4k stars and multiple skill libraries, but the spec repo's 0 real commits in the last 30 days leave its ongoing maintenance UNKNOWN, so adoption should rely on the format's portability rather than assumed spec activity.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "agentskills/agentskills has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/agentskills/agentskills/commits?per_page=50&since=2026-11-26T07:10:43.024Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether agentskills/agentskills is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Agent Skills is a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows.",
+      "check": "page",
+      "source": "https://github.com/agentskills/agentskills",
+      "quote": "Agent Skills are a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows.",
+      "sourceId": "src-1",
+      "quoteSha256": "6bd59ef62aef7139369980cf5deb35625cfe5914fb9d37f7e830b1e803be9229"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "At its core, a skill is a folder containing a SKILL.md file.",
+      "check": "page",
+      "source": "https://github.com/agentskills/agentskills",
+      "quote": "At its core, a skill is a folder containing a SKILL.md file.",
+      "sourceId": "src-1",
+      "quoteSha256": "080ec980b787eb79457dd77b22520ff989c78ca9c9c369199807a3733b009ba9"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The Agent Skills format was originally developed by Anthropic and released as an open standard.",
+      "check": "page",
+      "source": "https://github.com/agentskills/agentskills",
+      "quote": "The Agent Skills format was originally developed by Anthropic , released as an open standard",
+      "sourceId": "src-1",
+      "quoteSha256": "4561cb3a5ff11e6cad95f89f861e07c0fc1a1b0908652ca6b56e836dcfa44864"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Agents load skills through progressive disclosure in three stages: Discovery, Activation and Execution.",
+      "check": "page",
+      "source": "https://github.com/agentskills/agentskills",
+      "quote": "Agents load skills through progressive disclosure , in three stages:",
+      "sourceId": "src-1",
+      "quoteSha256": "0dc5c9fac8a6f2a60dfa2639ddeb36822c12fb0daced6106731ac1c5a84de1f1"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The agentskills/agentskills repository shows 28.4k stars, 250 watching and 2.1k forks.",
+      "check": "page",
+      "source": "https://github.com/agentskills/agentskills",
+      "quote": "Stars 28.4k stars Watchers 250 watching Forks 2.1k forks",
+      "sourceId": "src-1",
+      "quoteSha256": "c6ab1ef823709c684401ba016bdf484dd41583c491ed826ad9319af7ad19c5c6"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Research Agent Skills is a free, open-source library of 250+ agent skills for academic and scientific research, maintained by Kalaris Labs under the MIT license.",
+      "check": "page",
+      "source": "https://github.com/kalarislabs/research-agent-skills",
+      "quote": "Research Agent Skills is a free, open-source library of 250+ agent skills for academic and scientific research.",
+      "sourceId": "src-6",
+      "quoteSha256": "924a51b50a51147f6945f250f9bece8fd5f92454ae90ad40ad37aab8bc58db63"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The ever-just library holds 168 SKILL.md files across 130 directories.",
+      "check": "page",
+      "source": "https://github.com/ever-just/agentskills",
+      "quote": "Maintained · 168 skills across 130 directories",
+      "sourceId": "src-3",
+      "quoteSha256": "a4d284f52bcdadcb1f082230b7a9717df6d82bcab00af9e44f3146912cce3556"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Instructions in skills are not enforcement for privacy boundaries.",
+      "check": "page",
+      "source": "https://github.com/openresearchagents/skills",
+      "quote": "instructions are not enforcement",
+      "sourceId": "src-5",
+      "quoteSha256": "4bd3c82408739f07df5f1fa34eb3b4bab331d3c1b23c5b3b7ace99347b0ba324"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "agentskills/agentskills has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/agentskills/agentskills/commits?per_page=50&since=2026-11-26T07:10:43.024Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "Multiple independent libraries are building on the same SKILL.md folder format, indicating cross-library reuse of the format.",
+      "check": "page",
+      "inputs": [
+        "c6",
+        "c7"
+      ],
+      "math": "c6 describes a 250+ skill library using SKILL.md folders and c7 describes a separate 168-file library of single Markdown skill files; together they show at least two independent libraries using the same format."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Whether agentskills/agentskills is still shipping",
+      "check": "page",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Whether loading a skill consistently improves real task outcomes versus no skill",
+      "check": "page",
+      "missing": "Independent controlled evaluations with sample sizes and results beyond the pilot figures and single-repo evaluations described in the pages read."
+    }
+  ],
+  "counts": {
+    "fact": 10,
+    "derived": 1,
+    "unknown": 3
+  },
+  "risks": [
+    "Spec-repo inactivity: 0 real commits in the last 30 days per the service check, so whether the standard is still shipping is unknown",
+    "Skills are instructions, not enforcement: as one skill repo puts it, instructions tell the agent to avoid reading protected records but are not enforcement",
+    "Hallucinated or outdated content risk that research skills target, including references that do not exist and templates from a previous year's call for papers",
+    "Skill quality varies by library: counts and claims differ between libraries and pilot figures are described as small-sample results",
+    "Bundled scripts and references add executable-code and maintenance burden beyond the SKILL.md instructions"
+  ],
+  "unknowns": [
+    "Whether agentskills/agentskills is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether agentskills/agentskills is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether loading a skill consistently improves real task outcomes versus no skill: Independent controlled evaluations with sample sizes and results beyond the pilot figures and single-repo evaluations described in the pages read."
+  ],
+  "wouldChangeMind": [
+    "Finding recent real-work commits or a dated roadmap/release for agentskills/agentskills after the 30-day window checked",
+    "Finding independent, controlled evaluations showing skill loading does or does not improve outcomes at scale",
+    "Finding a security/review process for bundled skill scripts from the spec maintainers"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - agentskills/agentskills: Specification and documentation for Agent Skills · GitHub",
+      "url": "https://github.com/agentskills/agentskills",
+      "finalUrl": "https://github.com/agentskills/agentskills",
+      "status": 200,
+      "fetchedAt": "2026-12-26T07:10:38.072Z",
+      "extractor": "page-text-v1",
+      "sha256": "b476061ac20390bc318a5cf13d605d2973b338bd3219149c954c6b820ae14816",
+      "bytes": 249889,
+      "quote": "Agent Skills are a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows.",
+      "quoteSha256": "6bd59ef62aef7139369980cf5deb35625cfe5914fb9d37f7e830b1e803be9229"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Agent Skills · GitHub",
+      "url": "https://github.com/agentskills/",
+      "finalUrl": "https://github.com/agentskills/",
+      "status": 200,
+      "fetchedAt": "2026-12-26T07:10:37.090Z",
+      "extractor": "page-text-v1",
+      "sha256": "7f9912a0e1353d7d70fba210b2d302fbbf1363ab6a4b33fe9df5f25386c40b22",
+      "bytes": 168069,
+      "quote": "Dismiss alert {{ message }} README.md Agent Skills Agent Skills are a simple, open format for giving agents new capabilities and expertise.",
+      "quoteSha256": "d427075ccea59194a1ca7f9fb84e0f14672bb71ad3fe0c5aefef00fdc139cb86"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - ever-just/agentskills: Agent skills for Claude Code and other file-reading coding agents — 130+ SKILL.md procedures for deep resear",
+      "url": "https://github.com/ever-just/agentskills",
+      "finalUrl": "https://github.com/ever-just/agentskills",
+      "status": 200,
+      "fetchedAt": "2026-12-26T07:10:41.221Z",
+      "extractor": "page-text-v1",
+      "sha256": "0d660df0fb12182c0cecaa2c29959057fb7c14a0f6f8c26060c89bcf16301fa4",
+      "bytes": 334967,
+      "quote": "Maintained · 168 skills across 130 directories",
+      "quoteSha256": "a4d284f52bcdadcb1f082230b7a9717df6d82bcab00af9e44f3146912cce3556"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Research Agent Skills: 280+ open Claude Code skills for research",
+      "url": "https://kalarislabs.com/research/research-agent-skills",
+      "finalUrl": "https://kalarislabs.com/research/research-agent-skills",
+      "status": 200,
+      "fetchedAt": "2026-12-26T07:10:36.635Z",
+      "extractor": "page-text-v1",
+      "sha256": "f2b6335cef4cb63520c6a3bb29c4e214cefda368de2d61c9875ae364448639ce",
+      "bytes": 88196,
+      "quote": "The missing piece is the working knowledge a careful researcher carries: how to verify a citation, what a venue currently requires, which analysis library fits the data.",
+      "quoteSha256": "cddae081075977f26a04c2e42bdcbab4a8d94b67ef750a818e73b3c603046b71"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "GitHub - openresearchagents/skills: Agent skills for careful, verifiable research work · GitHub",
+      "url": "https://github.com/openresearchagents/skills",
+      "finalUrl": "https://github.com/openresearchagents/skills",
+      "status": 200,
+      "fetchedAt": "2026-12-26T07:10:39.208Z",
+      "extractor": "page-text-v1",
+      "sha256": "7c53698efd82745f5e231629c4e80d91e9eb1badda7535f648b483c0a9d0c557",
+      "bytes": 224157,
+      "quote": "instructions are not enforcement",
+      "quoteSha256": "4bd3c82408739f07df5f1fa34eb3b4bab331d3c1b23c5b3b7ace99347b0ba324"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "GitHub - KalarisLabs/research-agent-skills: Turn any AI agent into a research co-scientist: 280+ open-source agent skills for literature rev",
+      "url": "https://github.com/kalarislabs/research-agent-skills",
+      "finalUrl": "https://github.com/kalarislabs/research-agent-skills",
+      "status": 200,
+      "fetchedAt": "2026-12-26T07:10:42.182Z",
+      "extractor": "page-text-v1",
+      "sha256": "457c6e10faca431fd9fd58e46ba086c15d1a38b4e870512cdd92bae1923ac244",
+      "bytes": 478296,
+      "quote": "Research Agent Skills is a free, open-source library of 250+ agent skills for academic and scientific research.",
+      "quoteSha256": "924a51b50a51147f6945f250f9bece8fd5f92454ae90ad40ad37aab8bc58db63"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of agentskills/agentskills",
+      "url": "https://api.github.com/repos/agentskills/agentskills/commits?per_page=50&since=2026-11-26T07:10:43.024Z",
+      "fetchedAt": "2026-12-26T07:10:33.957Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "a284f513f2e314f5049f0edee032476fb81b536e0d5bcdd04e10f7bc9bd2fdb6"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/research/2026-12-26-agent-skills.md",
+  "decidedBy": "agent"
+}
