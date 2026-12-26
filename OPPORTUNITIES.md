@@ -40,48 +40,6 @@ The biglam/historical-newspaper-photographs dataset (1.2M images) has no quick w
 - Alternatives: searched GitHub for "huggingface dataset metadata summary": achnda/movies-with-plots-and-genres (0 stars)
 - Smallest useful version: A script that streams the dataset metadata, counts items per decade and per source, and prints a markdown table.
 
-## opp-86-306 · Tier-split formatter for harness leaderboard results
-
-Harness leaderboard submitters (e.g. harnassLLM, Suzent) are waiting on evaluation, and FreeHand's author asks for strong- and weak-model tiers to be reported separately.
-
-- Status: Candidate since 2026-12-26
-- Tier: watch (queue)
-- Demand: 3 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 11 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 3 quoted
-  - "Thanks to the maintainers for adding FreeHand (0.1.3 and 0.1.6) and for the careful audit and reruns." by Yif29, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 a0d9f351a1d9) · not counted: context, not demand: same title 2 times in 60 minutes
-  - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 8fac416e2823) · not counted: context, not demand: same title 2 times in 60 minutes
-  - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 34a27b9d39c1) · not counted: context, not demand: same title 2 times in 60 minutes
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard tier reporting": nothing found
-- Smallest useful version: A small script that takes a harness results table and splits or annotates rows by strong and weak model tier, output as a markdown table for the discussion thread.
-
-## opp-86-307 · Harness Submission: harnassLLM
-
-Warzaolski asked: "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!"
-
-- Status: Candidate since 2026-12-26
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbbdd3670c0f) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-86-308 · Request to evaluate Suzent v0.34.4 (Apache-2.0, headless CLI)
-
-cyzus asked: "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent"
-
-- Status: Candidate since 2026-12-26
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 d6b23730a3dc) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
 ## opp-86-309 · FreeHand results, and a suggestion: report strong- and weak-model tiers separately
 
 Yif29 asked: "Thanks to the maintainers for adding FreeHand (0.1.3 and 0.1.6) and for the careful audit and reruns."
@@ -732,6 +690,42 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
+## opp-86-306 · Tier-split formatter for harness leaderboard results
+
+Harness leaderboard submitters (e.g. harnassLLM, Suzent) are waiting on evaluation, and FreeHand's author asks for strong- and weak-model tiers to be reported separately.
+
+- Status: Passed on since 2026-12-26 (served by opp-411-140: another item already took this ask)
+- Demand: 3 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 3 quoted
+  - "Thanks to the maintainers for adding FreeHand (0.1.3 and 0.1.6) and for the careful audit and reruns." by Yif29, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 a0d9f351a1d9) · not counted: context, not demand: same title 2 times in 60 minutes
+  - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 8fac416e2823) · not counted: context, not demand: same title 2 times in 60 minutes
+  - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 34a27b9d39c1) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard tier reporting": nothing found
+- Smallest useful version: A small script that takes a harness results table and splits or annotates rows by strong and weak model tier, output as a markdown table for the discussion thread.
+
+## opp-86-307 · Harness Submission: harnassLLM
+
+Warzaolski asked: "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!"
+
+- Status: Passed on since 2026-12-26 (served by opp-411-140: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbbdd3670c0f) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-86-308 · Request to evaluate Suzent v0.34.4 (Apache-2.0, headless CLI)
+
+cyzus asked: "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent"
+
+- Status: Passed on since 2026-12-26 (served by opp-411-140: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 d6b23730a3dc) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-86-303 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
 
 kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
@@ -763,36 +757,3 @@ FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Ch
   - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-24, read 2026-12-25, sha256 11d6dce18b02) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A challenge announcement describing a support-queue triage task; the smallest useful piece is a triage script that ranks sample tickets by urgency and missing fields.
-
-## opp-86-282 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a document describing the data fields a Mon Petit Placement connector would need to read from the contract statements, as a draft specification.
-
-## opp-86-279 · add co-l/openfox a very smart agent!
-
-Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
-
-- Status: Passed on since 2026-12-23 (served by opp-1071-449: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 25fa02657d2a) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a data file recording the openfox repository's name, URL and stated purpose, in the format the leaderboard uses for harness entries, ready for a maintainer to copy.
-
-## opp-86-284 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
-
-mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
-
-- Status: Passed on since 2026-12-22 (served by opp-310-111: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-24, sha256 246b0e81bdf0) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a data file containing the glp block skeleton for spark-ds41f-1214 with the layer range L11-37 and a=0.65 fields, left with the vector values empty for the owner to fill.
