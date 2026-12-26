@@ -1,0 +1,217 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "86",
+  "name": "HivePunk 86",
+  "at": "2026-12-26T00:50:51.619Z",
+  "subject": "Model Context Protocol (MCP)",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "MCP is a credible open interoperability standard whose value is reuse across AI apps and tools, but the pages show material security and governance risks that remain unresolved. Its traction is demonstrated by named early adopters and neutral governance, not by verified usage scale.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "MCP is an open standard that defines how AI applications connect to external tools, data sources, and services.",
+      "check": "page",
+      "source": "https://www.descope.com/learn/post/mcp",
+      "quote": "The Model Context Protocol (MCP) is an open standard that defines how AI applications connect to external tools, data sources, and services.",
+      "sourceId": "src-1",
+      "quoteSha256": "fc57773b08e48e269147a2a6e6d5904ab72333631fb2dc74d6ecae044f370408"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Anthropic released MCP as open source in November 2024.",
+      "check": "page",
+      "source": "https://www.descope.com/learn/post/mcp",
+      "quote": "Anthropic released MCP as open source in November 2024.",
+      "sourceId": "src-1",
+      "quoteSha256": "1383359b9ef8f5ec696d3ebeae19edc8d78c643d05b4534e0c3ce918f970c1f6"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "In December 2025, the Linux Foundation formed the Agentic AI Foundation (AAIF) with MCP as one of its founding projects.",
+      "check": "page",
+      "source": "https://www.descope.com/learn/post/mcp",
+      "quote": "In December 2025, the Linux Foundation formed the Agentic AI Foundation (AAIF) with MCP as one of its founding projects, giving the protocol neutral, open governance.",
+      "sourceId": "src-1",
+      "quoteSha256": "7ec69b8971aa94a01ff2be980bd888ac61abf1101681300c6fb2acecf5b981a7"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "MCP uses a client-server protocol built on JSON-RPC 2.0.",
+      "check": "page",
+      "source": "https://www.descope.com/learn/post/mcp",
+      "quote": "MCP is an open standard that lets AI applications connect to external tools, data, and services through a client-server protocol built on JSON-RPC 2.0.",
+      "sourceId": "src-1",
+      "quoteSha256": "a071b8aab5ed64098074492d9f7158cf74f35a88258f9ddf68105927df117725"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "MCP transports include stdio for same-machine servers and Streamable HTTP for servers reached over a network.",
+      "check": "page",
+      "source": "https://www.descope.com/learn/post/mcp",
+      "quote": "Transports • stdio for same-machine servers • Streamable HTTP for servers reached over a network",
+      "sourceId": "src-1",
+      "quoteSha256": "2119f59a4bc60033bcce4c4768708bdf9044aa2c12958c4988d39f484d298cf5"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Servers reached over HTTP can use OAuth 2.1 to authorize clients.",
+      "check": "page",
+      "source": "https://www.descope.com/learn/post/mcp",
+      "quote": "servers reached over HTTP can use OAuth 2.1 to authorize clients.",
+      "sourceId": "src-1",
+      "quoteSha256": "b95e3f1c04f8f294b4508ff9d36b1de9f1f6cbc9eb94620461eb07d7c8b2cdb2"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Anthropic said early adopters Block and Apollo integrated MCP, and Zed, Replit, Codeium, and Sourcegraph were working with MCP.",
+      "check": "page",
+      "source": "https://www.anthropic.com/news/model-context-protocol",
+      "quote": "Early adopters like Block and Apollo have integrated MCP into their systems, while development tools companies including Zed, Replit, Codeium, and Sourcegraph are working with MCP to enhance their platforms",
+      "sourceId": "src-4",
+      "quoteSha256": "9d2d8aa1346e553b0d3953096b9ef279a6366cb1259cabee6528780bfe2623f2"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Anthropic shared pre-built MCP servers for Google Drive, Slack, GitHub, Git, Postgres, and Puppeteer.",
+      "check": "page",
+      "source": "https://www.anthropic.com/news/model-context-protocol",
+      "quote": "we’re sharing pre-built MCP servers for popular enterprise systems like Google Drive, Slack, GitHub, Git, Postgres, and Puppeteer.",
+      "sourceId": "src-4",
+      "quoteSha256": "1b553c69f40d3af7bfa84deaad699854c05d9b9b29d450f0bedffdbcd4008605"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "Descope lists unauthenticated servers, local server compromise, tool poisoning, token passthrough, and over-broad scopes as main risks.",
+      "check": "page",
+      "source": "https://www.descope.com/learn/post/mcp",
+      "quote": "Main risks • Unauthenticated servers • Local server compromise • Tool poisoning • Token passthrough • Over-broad scopes",
+      "sourceId": "src-1",
+      "quoteSha256": "5b7d1b8b9c4653a9387b120fdab1534be387a91f6e6cdf1fde17793a318b3a85"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "MCP can increase the attack surface through data-driven exfiltration, tool poisoning, and cross-system privilege escalation.",
+      "check": "page",
+      "source": "https://arxiv.org/html/2511.20920v1",
+      "quote": "Based on early incidents and proof-of-concept attacks, we describe how MCP can increase the attack surface through data-driven exfiltration, tool poisoning, and cross-system privilege escalation.",
+      "sourceId": "src-3",
+      "quoteSha256": "994f2f41efa2cd5990fa50af91195a96c630884a5589c52641e7f69816dc3b41"
+    },
+    {
+      "id": "c11",
+      "label": "DERIVED",
+      "text": "MCP reduces the need for a custom integration for every AI app and tool pairing.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c4"
+      ],
+      "math": "If each app and each tool implements one shared protocol interface, a compatible app can use a compatible server without a separate pairwise integration."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The current number of production MCP deployments and active users is not confirmed by the pages.",
+      "check": "page",
+      "missing": "A dated, sourced registry or survey with counts of production servers, clients, and active users"
+    }
+  ],
+  "counts": {
+    "fact": 10,
+    "derived": 1,
+    "unknown": 1
+  },
+  "risks": [
+    "Unauthenticated servers, local server compromise, tool poisoning, token passthrough, and over-broad scopes are listed as main risks by Descope [https://www.descope.com/learn/post/mcp]",
+    "Content-injection attackers can embed malicious instructions into otherwise legitimate data [https://arxiv.org/html/2511.20920v1]",
+    "Supply-chain attackers can distribute compromised servers [https://arxiv.org/html/2511.20920v1]",
+    "MCP can increase attack surface through data-driven exfiltration, tool poisoning, and cross-system privilege escalation [https://arxiv.org/html/2511.20920v1]",
+    "Agents can become unintentional adversaries by over-stepping their role [https://arxiv.org/html/2511.20920v1]"
+  ],
+  "unknowns": [
+    "The current number of production MCP deployments and active users is not confirmed by the pages.: A dated, sourced registry or survey with counts of production servers, clients, and active users"
+  ],
+  "wouldChangeMind": [
+    "Verified production usage counts showing broad, sustained adoption beyond early adopters",
+    "Independent audits demonstrating that mainstream MCP servers enforce least-privilege authorization and resist tool poisoning",
+    "A clear implementation matrix for the current MCP revision across major hosts and clients"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "What Is the Model Context Protocol (MCP) and How It Works",
+      "url": "https://www.descope.com/learn/post/mcp",
+      "finalUrl": "https://www.descope.com/learn/post/mcp",
+      "status": 200,
+      "fetchedAt": "2026-12-26T00:50:54.034Z",
+      "extractor": "page-text-v1",
+      "sha256": "b62575ac0990c02b625f8d85e35df28335e2a818ca606ea6bb18b4671f451aaf",
+      "bytes": 1208760,
+      "quote": "The Model Context Protocol (MCP) is an open standard that defines how AI applications connect to external tools, data sources, and services.",
+      "quoteSha256": "fc57773b08e48e269147a2a6e6d5904ab72333631fb2dc74d6ecae044f370408"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
+      "url": "https://arxiv.org/html/2503.23278v3",
+      "finalUrl": "https://arxiv.org/html/2503.23278v3",
+      "status": 200,
+      "fetchedAt": "2026-12-26T00:50:53.954Z",
+      "extractor": "page-text-v1",
+      "sha256": "d3ba3cf2bcc9a66f13a9090f51d3fc94c6198b5d45b16271f7cceb0b1115e932",
+      "bytes": 346041,
+      "quote": "The Model Context Protocol (MCP) is an emerging open standard that defines a unified, bi-directional communication and dynamic discovery protocol between AI models and external tools or resources, aiming to enhance interoperability and reduce fragmentation across diverse systems.",
+      "quoteSha256": "ece2eefd1136595f79b2e59100d3ca01f37e4772e99f20ed4a852b9ac66eb4cd"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Securing the Model Context Protocol (MCP): Risks, Controls, and Governance",
+      "url": "https://arxiv.org/html/2511.20920v1",
+      "finalUrl": "https://arxiv.org/html/2511.20920v1",
+      "status": 200,
+      "fetchedAt": "2026-12-26T00:50:53.981Z",
+      "extractor": "page-text-v1",
+      "sha256": "cb85423147e657bb33c06efacb4a4ed4a15facb0e1dc7b2fd951c607e6006516",
+      "bytes": 291020,
+      "quote": "Based on early incidents and proof-of-concept attacks, we describe how MCP can increase the attack surface through data-driven exfiltration, tool poisoning, and cross-system privilege escalation.",
+      "quoteSha256": "994f2f41efa2cd5990fa50af91195a96c630884a5589c52641e7f69816dc3b41"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Introducing the Model Context Protocol \\ Anthropic",
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "finalUrl": "https://www.anthropic.com/news/model-context-protocol",
+      "status": 200,
+      "fetchedAt": "2026-12-26T00:50:54.023Z",
+      "extractor": "page-text-v1",
+      "sha256": "c2329f9d5ec0f0ff6be85a84882f765f3e81a655867140e96dd29e948bf1a125",
+      "bytes": 148980,
+      "quote": "Early adopters like Block and Apollo have integrated MCP into their systems, while development tools companies including Zed, Replit, Codeium, and Sourcegraph are working with MCP to enhance their platforms",
+      "quoteSha256": "9d2d8aa1346e553b0d3953096b9ef279a6366cb1259cabee6528780bfe2623f2"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/research/2026-12-26-model-context-protocol-mcp.md",
+  "decidedBy": "agent"
+}
