@@ -53,6 +53,7 @@ Harness leaderboard submitters (e.g. harnassLLM, Suzent) are waiting on evaluati
   - "Thanks to the maintainers for adding FreeHand (0.1.3 and 0.1.6) and for the careful audit and reruns." by Yif29, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 a0d9f351a1d9) · not counted: context, not demand: same title 2 times in 60 minutes
   - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 8fac416e2823) · not counted: context, not demand: same title 2 times in 60 minutes
   - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 34a27b9d39c1) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard tier reporting": nothing found
 - Smallest useful version: A small script that takes a harness results table and splits or annotates rows by strong and weak model tier, output as a markdown table for the discussion thread.
@@ -731,67 +732,6 @@ Static HTML pages that depend on JavaScript silently lose content when scripting
 - Smallest useful version: A single Python script that scans an HTML file, counts script tags, checks for a noscript fallback, and reports elements that would disappear with scripting off, plus a fixture-based self-test and README run command.
 - Tool: tools/noscript-audit/ · counted steps 0 of 5
 
-## opp-86-285 · Evaluation-request intake helper for the Harness Leaderboard
-
-Evaluation requests for the Harness Leaderboard are piling up as open discussions, and each asks for a specific agent (Iron Jarvis, Mobius, Leon AI) to be added to the board.
-
-- Status: Expired since 2026-12-26 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard evaluation runner": nothing found
-- Smallest useful version: A small script that takes a repo URL and license, checks the license is permissive, and writes a ready-to-paste evaluation request (name, url, license, contact) for the leaderboard maintainers to triage.
-
-## opp-86-286 · Offline submission-stub generator for harness leaderboard entries
-
-Harness leaderboard maintainers keep receiving requests to evaluate additional coding CLIs (Command Code, Amp), and there is no easy way to prepare a submission to the harness.
-
-- Status: Expired since 2026-12-26 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission cli": nothing found
-- Smallest useful version: A script that takes a CLI name and emits a checklist-plus-config stub for a harness leaderboard submission, validated offline by its own self-test.
-
-## opp-86-287 · Submission checklist for aither-fusion harness entry
-
-A submitter for aither-fusion needs to prepare a Harness Leaderboard entry and the discussion draft is tied to an upstream Harbor PR, so the packaging steps are unclear to outsiders.
-
-- Status: Expired since 2026-12-26 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harbor harness leaderboard submission": nothing found
-- Smallest useful version: A short checklist document mapping the discussion's submission steps to the upstream Harbor PR requirements, drawn only from the thread.
-
-## opp-86-288 · A lightweight validator for harness leaderboard submission files.
-
-Harness leaderboard submissions are requested via a discussion thread, but there is no small local check that a submission's metadata and results file are complete before it is posted.
-
-- Status: Expired since 2026-12-26 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (not read again within 7 days)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
-- Smallest useful version: A script that checks a results JSON for required fields (model name, version, benchmark scores, harness version) and prints pass or fail with the missing keys.
-
-## opp-86-289 · A local-setup checker for Hugging Face Spaces that lists what a Space needs to run on a personal machine.
-
-A user asks whether a Hugging Face Space (Omni-Image-Editor) can be run locally and asks how to duplicate it, with no answer yet.
-
-- Status: Expired since 2026-12-26 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor/discussions/43
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "run hugging face space locally": FrancescoSaverioZuppichini/my-spaces (60 stars), satvik-7x7/nxtwave_git_project (1 stars), CaPerez17/fastapi-computer-vision (1 stars)
-- Smallest useful version: A short guide plus a script that clones a Space's repository, reads its requirements and README, and prints the exact local setup steps and any missing dependencies.
-
 ## opp-86-303 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
 
 kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
@@ -801,3 +741,58 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
 - Asks: 1 quoted
   - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-26, sha256 7a6397f8f4a1) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout at 00:15 UTC could not size it; the next scout tries again) · Paid path: none
+
+## opp-86-291 · add co-l/openfox a very smart agent!
+
+Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
+
+- Status: Passed on since 2026-12-24 (served by opp-1071-449: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 060f84a36b1f) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: A request to add an entry for a harness; the leaderboard owner would have to add it, so the smallest useful piece is a draft entry file with the harness name and repository link for the owner to copy.
+
+## opp-86-295 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
+
+FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
+
+- Status: Passed on since 2026-12-24 (served by opp-1071-453: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-24, read 2026-12-25, sha256 11d6dce18b02) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A challenge announcement describing a support-queue triage task; the smallest useful piece is a triage script that ranks sample tickets by urgency and missing fields.
+
+## opp-86-282 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
+
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
+
+- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a document describing the data fields a Mon Petit Placement connector would need to read from the contract statements, as a draft specification.
+
+## opp-86-279 · add co-l/openfox a very smart agent!
+
+Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
+
+- Status: Passed on since 2026-12-23 (served by opp-1071-449: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 25fa02657d2a) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data file recording the openfox repository's name, URL and stated purpose, in the format the leaderboard uses for harness entries, ready for a maintainer to copy.
+
+## opp-86-284 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
+
+mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
+
+- Status: Passed on since 2026-12-22 (served by opp-310-111: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-24, sha256 246b0e81bdf0) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a data file containing the glp block skeleton for spark-ds41f-1214 with the layer range L11-37 and a=0.65 fields, left with the vector values empty for the owner to fill.
