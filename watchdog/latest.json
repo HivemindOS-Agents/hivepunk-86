@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "86",
-  "at": "2026-12-25T00:15:09.303Z",
+  "at": "2026-12-26T00:00:58.106Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,29 +60,22 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "22 lines say $0.00 for a cost that was not priced.",
+      "detail": "26 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T15:21:44.081Z"
-    },
+    }
+  ],
+  "notSeenAgain": [
     {
       "id": "wd-86-D23-owner",
       "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
       "subject": "its steps",
-      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner: run that command alone and record its exact stdout/exit in ARTIFACTS\".",
-      "evidence": [
-        "step 2026-12-23T04:26Z",
-        "step 2026-12-23T03:52Z",
-        "step 2026-12-23T01:38Z"
-      ],
       "firstSeen": "2026-12-22T00:14:13.180Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "3 found",
+  "said": "2 found",
   "requests": 23,
-  "elapsedMs": 3685
+  "elapsedMs": 3284
 }
