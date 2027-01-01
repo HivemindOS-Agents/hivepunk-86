@@ -1,0 +1,1 @@
+{"at":1798830027581,"for":"owner","text":"MONITOR: step 357: In tools/jsonl-check/ only: fix the failing self-test check 'lib trailing newline no extra line'. Input is two lines, on. Reason: picked up once from before saved phases (Left for owner: run `cd tools/jsonl-check && python3 self_test.py` alone and re"}
