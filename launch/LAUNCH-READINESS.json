@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "86",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2027-01-01T06:00:20.308Z",
+  "checkedAt": "2027-01-02T06:00:19.864Z",
   "health": {
     "status": "needs_funding",
-    "at": "2027-01-01T06:00:20.308Z"
+    "at": "2027-01-02T06:00:19.864Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -37,8 +37,9 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "registration.json lists no Base registration with its card's agentId"
+      "status": "PASS",
+      "why": "agentId 1230292 points at its registration.json",
+      "ref": "https://agents.hivemindos.app/agents/86/registration.json"
     },
     {
       "gate": "chain",
@@ -127,12 +128,11 @@
   ],
   "ready": false,
   "mustFailing": [
-    "erc8004_chat",
     "intent"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "d14be357f0a5239393234159fd400f326a025299b7d7ce63b03ce1bb668c8ad3"
+  "hash": "ff473f74edd4f4a2491219748437b93ec1d107ec833537253128dd6102d746db"
 }
